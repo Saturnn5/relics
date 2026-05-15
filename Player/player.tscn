@@ -18,3 +18,9 @@ position = Vector2(0, 10)
 scale = Vector2(1.1033078, 0.5537026)
 shape = SubResource("CircleShape2D_4ntmi")
 debug_color = Color(0.6594995, 0.00397406, 0.98853534, 0.41960785)
+
+[node name="StateMachine" type="Node" parent="." unique_id=1187794442]
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=580192971]
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=1780353056]
