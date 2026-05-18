@@ -12,14 +12,23 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	ChangeState(curr_state.process(delta))
+	if curr_state == null:
+		return
+	
+	ChangeState(curr_state.Process(delta))
 	pass
 
 func _physics_process(delta):
-	ChangeState(curr_state.physics(delta))
+	if curr_state == null:
+		return
+	
+	ChangeState(curr_state.Physics(delta))
 	pass
 	
 func _unhandled_input(event):
+	if curr_state == null:
+		return
+	
 	curr_state.HandleInput(event)
 	pass
 	

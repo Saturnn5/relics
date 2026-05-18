@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bgmqubk55ot0f" path="res://Player/Scripts/Player.gd" id="1_4ntmi"]
 [ext_resource type="Texture2D" uid="uid://b7gqunxce05m5" path="res://Player/Sprites/BCF7081A-3889-4B05-9F90-1158F3272C99.png" id="2_i3pqv"]
+[ext_resource type="Script" uid="uid://d3vj1v1wxows6" path="res://Player/Scripts/player_state_machine.gd" id="3_btcbx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4ntmi"]
 
@@ -20,6 +21,7 @@ shape = SubResource("CircleShape2D_4ntmi")
 debug_color = Color(0.6594995, 0.00397406, 0.98853534, 0.41960785)
 
 [node name="StateMachine" type="Node" parent="." unique_id=1187794442]
+script = ExtResource("3_btcbx")
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=580192971]
 
