@@ -29,7 +29,7 @@ func _unhandled_input(event):
 	if curr_state == null:
 		return
 	
-	curr_state.HandleInput(event)
+	ChangeState(curr_state.HandleInput(event))
 	pass
 	
 
