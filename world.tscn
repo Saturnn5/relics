@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://sva2t06v2cpx"]
+
+[ext_resource type="PackedScene" uid="uid://ccw7ey24w5n6m" path="res://Player/player.tscn" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://c7bmbsfmoryc5" path="res://Props/Ruins/pot.tscn" id="2_fj7yv"]
+
+[node name="Node2D" type="Node2D" unique_id=1653628631]
+y_sort_enabled = true
+
+[node name="Pot" parent="." unique_id=762905893 instance=ExtResource("2_fj7yv")]
+position = Vector2(43, 155)
+
+[node name="Pot2" parent="." unique_id=928196342 instance=ExtResource("2_fj7yv")]
+position = Vector2(76, 181)
+
+[node name="Pot3" parent="." unique_id=889824873 instance=ExtResource("2_fj7yv")]
+position = Vector2(23, 189)
+
+[node name="Pot4" parent="." unique_id=1921891235 instance=ExtResource("2_fj7yv")]
+position = Vector2(48, 180)
+
+[node name="Pot5" parent="." unique_id=1705458517 instance=ExtResource("2_fj7yv")]
+position = Vector2(27, 195)
+
+[node name="Pot6" parent="." unique_id=1729899896 instance=ExtResource("2_fj7yv")]
+position = Vector2(18, 195)
+
+[node name="Player" parent="." unique_id=1545965387 instance=ExtResource("1_f3sb7")]
+position = Vector2(166, 120)

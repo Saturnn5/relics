@@ -1,25 +1,31 @@
 [gd_scene format=3 uid="uid://ccw7ey24w5n6m"]
 
 [ext_resource type="Script" uid="uid://bgmqubk55ot0f" path="res://Player/Scripts/Player.gd" id="1_4ntmi"]
-[ext_resource type="Texture2D" uid="uid://b7gqunxce05m5" path="res://Player/Sprites/BCF7081A-3889-4B05-9F90-1158F3272C99.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://b0l1bpcgyo1av" path="res://Player/Sprites/pixil-frame-0.png" id="2_fhl08"]
 [ext_resource type="Script" uid="uid://d3vj1v1wxows6" path="res://Player/Scripts/player_state_machine.gd" id="3_btcbx"]
 [ext_resource type="Script" uid="uid://lkpngb82lrvq" path="res://Player/Scripts/state_idle.gd" id="4_gwnis"]
 [ext_resource type="Script" uid="uid://ow2rrys8j525" path="res://Player/Scripts/state_walk.gd" id="5_k53q1"]
+[ext_resource type="Script" uid="uid://l7r0sw6pk6d" path="res://Player/Scripts/state_attack.gd" id="6_fhl08"]
+[ext_resource type="Script" uid="uid://yh1ap7hy5un8" path="res://Player/Scripts/PlayerInteractionsHost.gd" id="7_od3ui"]
+[ext_resource type="PackedScene" uid="uid://cda2808csqd22" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="7_vtle1"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_4ntmi"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vtle1"]
+size = Vector2(6, 7)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vtle1"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1545965387]
+position = Vector2(0, -4)
+collision_mask = 16
 script = ExtResource("1_4ntmi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=922458184]
 position = Vector2(0, -2.3841858e-07)
-scale = Vector2(0.03142857, 0.02440591)
-texture = ExtResource("2_i3pqv")
+texture = ExtResource("2_fhl08")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1136959966]
-position = Vector2(0, 10)
-scale = Vector2(1.1033078, 0.5537026)
-shape = SubResource("CircleShape2D_4ntmi")
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_vtle1")
 debug_color = Color(0.6594995, 0.00397406, 0.98853534, 0.41960785)
 
 [node name="StateMachine" type="Node" parent="." unique_id=1187794442]
@@ -30,3 +36,22 @@ script = ExtResource("4_gwnis")
 
 [node name="Walk" type="Node" parent="StateMachine" unique_id=1780353056]
 script = ExtResource("5_k53q1")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=880968950]
+script = ExtResource("6_fhl08")
+
+[node name="Interactions" type="Node2D" parent="." unique_id=1222049877]
+script = ExtResource("7_od3ui")
+
+[node name="HurtBox" parent="Interactions" unique_id=184109479 instance=ExtResource("7_vtle1")]
+position = Vector2(0, 9)
+collision_layer = 0
+collision_mask = 256
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/HurtBox" unique_id=1070152343]
+position = Vector2(-0.001806881, 4.0001163)
+scale = Vector2(1.0000018, 1.0000018)
+shape = SubResource("CircleShape2D_vtle1")
+debug_color = Color(1, 0, 0, 0.41960785)

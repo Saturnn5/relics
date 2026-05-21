@@ -3,6 +3,7 @@ class_name State_Walk extends State
 @export var move_speed : float = 100.0
 
 @onready var idle : State = $"../Idle"
+@onready var attack : State = $"../Attack"
 
 # What happens when the state is entered
 func Enter() -> void:
@@ -27,4 +28,6 @@ func Physics(_delta : float) -> State:
 	
 # Input events in current state 
 func HandleInput(_event : InputEvent) -> State:
+	if _event.is_action_pressed("lmb"):
+		return attack
 	return null

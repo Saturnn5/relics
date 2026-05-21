@@ -5,6 +5,7 @@ var direction : Vector2 = Vector2.ZERO
 
 @onready var state_machine: PlayerStateMachine = $StateMachine
 
+signal DirectionChanged(new_direction: Vector2)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,8 +15,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	direction.x = Input.get_action_strength("right") - Input.get_action_strength("left") 
-	direction.y = Input.get_action_strength("down") - Input.get_action_strength("up")
+	direction.x = Input.get_action_strength("d") - Input.get_action_strength("a") 
+	direction.y = Input.get_action_strength("s") - Input.get_action_strength("w")
+	
+	SetDirection()
 		
 	pass
 
@@ -25,6 +28,7 @@ func _physics_process(_delta):
 
 
 func SetDirection() -> bool:
+	print("func called")
 	if direction == Vector2.ZERO:
 		return false
 	
@@ -34,10 +38,13 @@ func SetDirection() -> bool:
 		new_dir = Vector2.LEFT if direction.x < 0 else Vector2.RIGHT
 	if direction.x == 0:
 		new_dir = Vector2.UP if direction.y < 0 else Vector2.DOWN
+
 	
 	if new_dir == cardinal_direction:
 		return false;
 	
 	cardinal_direction = new_dir
+	DirectionChanged.emit(new_dir)
+	print(new_dir)
 	#sprite.scale.x = -1 if cardinal_direction == Vector2.LEFT else 1
 	return true

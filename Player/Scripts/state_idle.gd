@@ -1,6 +1,8 @@
 class_name State_Idle extends State
 
 @onready var walk : State = $"../Walk"
+@onready var attack : State = $"../Attack"
+
 
 # What happens when the state is entered
 func Enter() -> void:
@@ -25,4 +27,6 @@ func Physics(_delta : float) -> State:
 	
 # Input events in current state 
 func HandleInput(_event : InputEvent) -> State:
+	if _event.is_action_pressed("lmb"):
+		return attack
 	return null
