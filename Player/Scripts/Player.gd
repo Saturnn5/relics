@@ -15,8 +15,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	direction.x = Input.get_action_strength("d") - Input.get_action_strength("a") 
-	direction.y = Input.get_action_strength("s") - Input.get_action_strength("w")
+	direction = Vector2(
+		Input.get_action_strength("d") - Input.get_action_strength("a"),
+		Input.get_action_strength("s") - Input.get_action_strength("w")
+	).normalized()
 	
 	SetDirection()
 		
@@ -28,18 +30,17 @@ func _physics_process(_delta):
 
 
 func SetDirection() -> bool:
-	print("func called")
 	if direction == Vector2.ZERO:
 		return false
 	
 	var new_dir : Vector2 = cardinal_direction
 	
-	if direction.y == 0:
-		new_dir = Vector2.LEFT if direction.x < 0 else Vector2.RIGHT
-	if direction.x == 0:
-		new_dir = Vector2.UP if direction.y < 0 else Vector2.DOWN
+#	if direction.y == 0:
+#		new_dir = Vector2.LEFT if direction.x < 0 else Vector2.RIGHT
+#	if direction.x == 0:
+#		new_dir = Vector2.UP if direction.y < 0 else Vector2.DOWN
+	new_dir = direction
 
-	
 	if new_dir == cardinal_direction:
 		return false;
 	
