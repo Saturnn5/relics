@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://cvf0y4t8cfn6m" path="res://Props/Ruins/pot.gd" id="1_uk6y6"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://GeneralNodes/HitBox/hit_box.tscn" id="2_ockub"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ockub"]
-size = Vector2(7.9972777, 6.0002203)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uk6y6"]
+size = Vector2(7.9972777, 8.000217)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_50rgx"]
 size = Vector2(7.9972777, 6.0020285)
 
 [node name="Pot" type="Node2D" unique_id=762905893]
@@ -20,9 +20,9 @@ texture = ExtResource("1_tl0hh")
 [node name="HitBox" parent="." unique_id=518887654 instance=ExtResource("2_ockub")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=598072386]
-position = Vector2(-0.001806881, 4.0001163)
-scale = Vector2(1.0000018, 1.0000018)
-shape = SubResource("RectangleShape2D_ockub")
+position = Vector2(-0.001806882, 3.000117)
+scale = Vector2(1.0000021, 1.0000021)
+shape = SubResource("RectangleShape2D_uk6y6")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1241472969]
 collision_layer = 16
@@ -31,4 +31,4 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1059026457]
 position = Vector2(-0.0009039869, 4)
 scale = Vector2(1.0000013, 1.0000013)
-shape = SubResource("RectangleShape2D_uk6y6")
+shape = SubResource("RectangleShape2D_50rgx")

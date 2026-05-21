@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://4obct3u0iwfc"]
+
+[ext_resource type="Script" uid="uid://hf4kgqnovx51" path="res://Enemies/Scripts/enemy.gd" id="1_0ae7n"]
+[ext_resource type="Texture2D" uid="uid://dqdkejvubto8g" path="res://Enemies/Slime/slime_temp.png" id="1_hsbk2"]
+[ext_resource type="Script" uid="uid://daun8tpmhxer3" path="res://Enemies/Scripts/enemy_state_machine.gd" id="3_qsqqn"]
+[ext_resource type="Script" uid="uid://c5vrj5g326pvc" path="res://Enemies/Scripts/States/enemy_state_idle.gd" id="4_qsqqn"]
+[ext_resource type="Script" uid="uid://ofccie6bniwo" path="res://Enemies/Scripts/States/enemy_state_wander.gd" id="5_2osmb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
+size = Vector2(10, 4)
+
+[node name="Slime" type="CharacterBody2D" unique_id=1647506384]
+collision_layer = 256
+collision_mask = 16
+script = ExtResource("1_0ae7n")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=603365388]
+texture = ExtResource("1_hsbk2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=724031355]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_hsbk2")
+
+[node name="EnemyStateMachine" type="Node" parent="." unique_id=447571790]
+script = ExtResource("3_qsqqn")
+
+[node name="Idle" type="Node" parent="EnemyStateMachine" unique_id=2108300350 node_paths=PackedStringArray("next")]
+script = ExtResource("4_qsqqn")
+next = NodePath("../Wander")
+
+[node name="Wander" type="Node" parent="EnemyStateMachine" unique_id=2028979301 node_paths=PackedStringArray("next")]
+script = ExtResource("5_2osmb")
+next = NodePath("../Idle")

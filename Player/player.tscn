@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://ccw7ey24w5n6m"]
 
 [ext_resource type="Script" uid="uid://bgmqubk55ot0f" path="res://Player/Scripts/Player.gd" id="1_4ntmi"]
-[ext_resource type="Texture2D" uid="uid://b0l1bpcgyo1av" path="res://Player/Sprites/pixil-frame-0.png" id="2_fhl08"]
+[ext_resource type="Texture2D" uid="uid://c33k1hlf1nf03" path="res://Player/Sprites/nator_temp.png" id="2_od3ui"]
 [ext_resource type="Script" uid="uid://d3vj1v1wxows6" path="res://Player/Scripts/player_state_machine.gd" id="3_btcbx"]
-[ext_resource type="Script" uid="uid://lkpngb82lrvq" path="res://Player/Scripts/state_idle.gd" id="4_gwnis"]
-[ext_resource type="Script" uid="uid://ow2rrys8j525" path="res://Player/Scripts/state_walk.gd" id="5_k53q1"]
-[ext_resource type="Script" uid="uid://l7r0sw6pk6d" path="res://Player/Scripts/state_attack.gd" id="6_fhl08"]
-[ext_resource type="Script" uid="uid://yh1ap7hy5un8" path="res://Player/Scripts/PlayerInteractionsHost.gd" id="7_od3ui"]
+[ext_resource type="Script" uid="uid://lkpngb82lrvq" path="res://Player/Scripts/States/state_idle.gd" id="4_gwnis"]
+[ext_resource type="Script" uid="uid://ow2rrys8j525" path="res://Player/Scripts/States/state_walk.gd" id="5_k53q1"]
+[ext_resource type="Script" uid="uid://l7r0sw6pk6d" path="res://Player/Scripts/States/state_attack.gd" id="6_fhl08"]
+[ext_resource type="Script" uid="uid://yh1ap7hy5un8" path="res://Player/Scripts/player_interactions_host.gd" id="7_od3ui"]
 [ext_resource type="PackedScene" uid="uid://cda2808csqd22" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="7_vtle1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vtle1"]
@@ -16,12 +16,12 @@ size = Vector2(6, 7)
 
 [node name="Player" type="CharacterBody2D" unique_id=1545965387]
 position = Vector2(0, -4)
-collision_mask = 16
+collision_mask = 272
 script = ExtResource("1_4ntmi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=922458184]
 position = Vector2(0, -2.3841858e-07)
-texture = ExtResource("2_fhl08")
+texture = ExtResource("2_od3ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1136959966]
 position = Vector2(0, 4.5)

@@ -10,4 +10,3 @@ func _process(_delta: float) -> void:
 
 func TakeDamage(damage : float) -> void:
 	Damaged.emit(damage)
-	print("TakeDamage: ", damage)

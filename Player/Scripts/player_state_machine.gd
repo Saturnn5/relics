@@ -49,7 +49,6 @@ func Initialize(_player : Player) -> void:
 
 #Changes the state
 func ChangeState(new_state : State) -> void:
-
 	if new_state == null || new_state == curr_state:
 		return 
 		

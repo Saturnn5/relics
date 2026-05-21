@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0l1bpcgyo1av"
-path="res://.godot/imported/pixil-frame-0.png-72c6e9c0e8d2ba1809c8580a1edb4066.ctex"
+uid="uid://dqdkejvubto8g"
+path="res://.godot/imported/slime_temp.png-939f21907d3cf82a8f9b040d3134b117.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Player/Sprites/pixil-frame-0.png"
-dest_files=["res://.godot/imported/pixil-frame-0.png-72c6e9c0e8d2ba1809c8580a1edb4066.ctex"]
+source_file="res://Enemies/Slime/slime_temp.png"
+dest_files=["res://.godot/imported/slime_temp.png-939f21907d3cf82a8f9b040d3134b117.ctex"]
 
 [params]
 
