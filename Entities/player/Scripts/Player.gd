@@ -3,7 +3,8 @@ class_name Player extends CharacterBody2D
 var cardinal_direction : Vector2 = Vector2.DOWN
 var direction : Vector2 = Vector2.ZERO
 
-@onready var state_machine: PlayerStateMachine = $StateMachine
+@onready var state_machine : PlayerStateMachine = $StateMachine
+@onready var attack_component : AttackComponent = $AttackComponent
 
 signal direction_changed(new_direction: Vector2)
 
@@ -11,8 +12,34 @@ signal direction_changed(new_direction: Vector2)
 func _ready() -> void:
 	PlayerManager.player = self
 	state_machine.Initialize(self)
+	
+	var slash = create_slash_attack()
+	attack_component.moves.append(slash)
+	
 	pass
 
+func create_slash_attack() -> AttackMove:
+
+	# gameplay effect
+	var atk = Attack.new()
+	atk.damage = 10.0
+
+	# active phase
+	var action: AttackAction = AttackAction.new(
+		0.1, # foreswing
+		0.15, # active frames
+		0.25, # recovery
+		atk,
+		Vector2(30, 0), # hitbox size
+		Vector2(40, 20)   # hitbox offset
+	)
+
+	# full move
+	var move = AttackMove.new()
+
+	move.add_action(action)
+
+	return move
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:

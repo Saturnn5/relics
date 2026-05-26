@@ -38,7 +38,6 @@ script = ExtResource("5_2osmb")
 next = NodePath("../Idle")
 
 [node name="HitBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("6_pidip")]
-collision_mask = 16
 health_component = NodePath("../HealthComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1392705197]

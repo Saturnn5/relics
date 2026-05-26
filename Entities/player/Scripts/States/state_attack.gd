@@ -4,63 +4,30 @@ class_name State_Attack extends State
 
 @onready var idle : State = $"../Idle"
 @onready var walk : State = $"../Walk"
-@onready var hurt_box : HurtBox = $"../../Interactions/HurtBox"
 
-var attacking : bool = false
-var timerMax : float = 0.5
-var timer : float = 0.0
+@onready var attack_component : AttackComponent = $"../../AttackComponent"
+
+var queued_attack : bool = false
 
 # What happens when the state is entered
 func Enter() -> void:
-	hurt_box.initialize(InitAttack())
-	BeginAttack()
-	pass
-
-func InitAttack() -> Attack:
-	var atk_out : Attack = Attack.new()
-	atk_out.damage = 1
-	return atk_out
-
-# What happens when the state is exited
-func Exit() -> void:
+	queued_attack = false
+	attack_component.attack()
 	pass
 
 # Happens during the _process update in current state
 func Process(_delta : float) -> State:
-	# gradually decelerates the player as they begin attacking.
+	# decelerate during attack
 	player.velocity -= player.velocity * decelerate_speed * _delta
 	
-	timer -= _delta
-	if timer <= 0.0:
-		EndAttack()
-	
-	if attacking == false:
+	# queue combo input
+	if !attack_component.attacking:
+		if queued_attack:
+			attack_component.attack()
+			queued_attack = false
+			return null
 		if player.direction == Vector2.ZERO:
 			return idle
 		else:
 			return walk
-	
 	return null
-	
-# Phsics process update in current state
-func Physics(_delta : float) -> State:
-	return null
-	
-# Input events in current state 
-func HandleInput(_event : InputEvent) -> State:
-	if _event.is_action_pressed("lmb"):
-		BeginAttack()
-	return null
-
-func BeginAttack() -> void:
-	attacking = true
-	timer = 0.5
-	
-	await get_tree().create_timer(0.1).timeout
-	
-	hurt_box.monitoring = true
-
-func EndAttack() -> void:
-	attacking = false
-	
-	hurt_box.monitoring = false

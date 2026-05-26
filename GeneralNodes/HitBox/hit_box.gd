@@ -2,12 +2,9 @@ class_name HitBox extends Area2D
 
 @export var health_component : HealthComponent
 
-func _ready() -> void:
-	pass
+signal HitReceived(attack : Attack)
 
-func _process(_delta: float) -> void:
-	pass
-
-func TakeAttack(attack: Attack) -> void:
+func ApplyAttack(attack: Attack) -> void:
 	if health_component:
+		HitReceived.emit(attack)
 		health_component.attacked(attack)
