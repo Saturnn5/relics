@@ -5,9 +5,14 @@
 [ext_resource type="Script" uid="uid://daun8tpmhxer3" path="res://Entities/Enemies/Scripts/enemy_state_machine.gd" id="3_qsqqn"]
 [ext_resource type="Script" uid="uid://c5vrj5g326pvc" path="res://Entities/Enemies/Scripts/States/enemy_state_idle.gd" id="4_qsqqn"]
 [ext_resource type="Script" uid="uid://ofccie6bniwo" path="res://Entities/Enemies/Scripts/States/enemy_state_wander.gd" id="5_2osmb"]
+[ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://GeneralNodes/HitBox/hit_box.tscn" id="6_pidip"]
+[ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/HealthComponent/health_component.tscn" id="7_w0y6s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
 size = Vector2(10, 4)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ruygb"]
+radius = 4.0000005
 
 [node name="Slime" type="CharacterBody2D" unique_id=1647506384]
 collision_layer = 256
@@ -31,3 +36,14 @@ next = NodePath("../Wander")
 [node name="Wander" type="Node" parent="EnemyStateMachine" unique_id=2028979301 node_paths=PackedStringArray("next")]
 script = ExtResource("5_2osmb")
 next = NodePath("../Idle")
+
+[node name="HitBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("6_pidip")]
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1392705197]
+position = Vector2(-0.0009042837, 1.9999998)
+scale = Vector2(1.506, 0.75)
+shape = SubResource("CircleShape2D_ruygb")
+
+[node name="HealthComponent" parent="." unique_id=651747220 instance=ExtResource("7_w0y6s")]
+max_health = 3.0
