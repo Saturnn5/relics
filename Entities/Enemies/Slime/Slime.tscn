@@ -11,18 +11,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
 size = Vector2(10, 4)
 
-[sub_resource type="GDScript" id="GDScript_pidip"]
-script/source = "class_name HurtBox extends Area2D
-
-@export var health_component : HealthComponent
-
-signal HitReceived(attack : Attack)
-
-func ApplyAttack(attack: Attack) -> void:
-	if health_component:
-		HitReceived.emit(attack)
-		health_component.attacked(attack)"
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pidip"]
 size = Vector2(6.6389036, 5.33936)
 
@@ -50,7 +38,6 @@ script = ExtResource("5_2osmb")
 next = NodePath("../Idle")
 
 [node name="HurtBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("6_pidip")]
-script = SubResource("GDScript_pidip")
 health_component = NodePath("../HealthComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1392705197]

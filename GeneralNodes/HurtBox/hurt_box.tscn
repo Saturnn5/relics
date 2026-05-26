@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://867usui8fyxl"]
 
-[ext_resource type="Script" path="res://GeneralNodes/HurtBox/hurting_box.gd" id="1_328bx"]
+[ext_resource type="Script" uid="uid://5g2pd7wuf6ov" path="res://GeneralNodes/HurtBox/hurting_box.gd" id="1_328bx"]
 
 [node name="HurtBox" type="Area2D" unique_id=518887654]
 rotation = -0.0004521419

@@ -16,7 +16,6 @@ func initialize(p_attack : Attack, offset : Vector2, size : Vector2, direction :
 	
 	position = offset.rotated(rotation - PI / 2)
 	
-	
 	var collider : CollisionShape2D = CollisionShape2D.new()
 	var rect : RectangleShape2D = RectangleShape2D.new()
 	rect.size = size

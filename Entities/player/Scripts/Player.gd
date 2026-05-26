@@ -13,12 +13,12 @@ func _ready() -> void:
 	PlayerManager.player = self
 	state_machine.Initialize(self)
 	
-	var slash: AttackMove = create_slash_attack()
+	var slash: AttackCombo = create_slash_attack()
 	attack_component.moves.append(slash)
 	
 	pass
 
-func create_slash_attack() -> AttackMove:
+func create_slash_attack() -> AttackCombo:
 
 	# gameplay effect
 	var atk: Attack = Attack.new()
@@ -35,7 +35,7 @@ func create_slash_attack() -> AttackMove:
 	)
 
 	# full move
-	var move: AttackMove = AttackMove.new()
+	var move: AttackCombo = AttackCombo.new()
 
 	move.add_action(action)
 

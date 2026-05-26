@@ -2,7 +2,7 @@ class_name AttackComponent extends Node
 
 @export var hitbox_scene : PackedScene
 
-var moves : Array[AttackMove] = []
+var moves : Array[AttackCombo] = []
 
 var current_move : int = 0
 var attacking : bool = false
@@ -17,11 +17,11 @@ func _ready() -> void:
 func update_direction(new_dir : Vector2) -> void:
 	player_direction = new_dir
 
-func attack():
+func attack() -> void:
 	if attacking or moves.is_empty(): return
 	
 	attacking = true
-	var move: AttackMove = moves[current_move]
+	var move: AttackCombo = moves[current_move]
 	await execute_move(move)
 	current_move += 1
 	
@@ -30,11 +30,11 @@ func attack():
 	
 	attacking = false
 
-func execute_move(move : AttackMove):
+func execute_move(move : AttackCombo) -> void:
 	for action in move.actions:
 		await execute_action(action)
 
-func execute_action(action : AttackAction):
+func execute_action(action : AttackAction) -> void:
 	# foreswing
 	await get_tree().create_timer(action.foreswing).timeout
 	
