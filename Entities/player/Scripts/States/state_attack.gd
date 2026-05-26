@@ -12,8 +12,14 @@ var timer : float = 0.0
 
 # What happens when the state is entered
 func Enter() -> void:
+	hurt_box.initialize(InitAttack())
 	BeginAttack()
 	pass
+
+func InitAttack() -> Attack:
+	var atk_out : Attack = Attack.new()
+	atk_out.damage = 1
+	return atk_out
 
 # What happens when the state is exited
 func Exit() -> void:

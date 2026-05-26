@@ -1,13 +1,17 @@
 class_name Pot extends Node2D
 
+@export var max_health : float = 3
+@export var health : float = 0
+
 func _ready() -> void:
-	$HitBox.Damaged.connect(TakeDamage)
+	$HitBox.Attacked.connect(Hit)
+	health = max_health
 	pass
 
 func _process(_delta: float) -> void:
 	pass
 
-func TakeDamage(_damage : float):
-	# queues the node to be destroyed
-	# i.e. pot is obliterated upon taking any damage
-	queue_free()
+func Hit(attack : Attack):
+	health -= attack.damage
+	if health <= 0:
+		queue_free()

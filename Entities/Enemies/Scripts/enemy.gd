@@ -1,7 +1,7 @@
 class_name Enemy extends CharacterBody2D
 
 signal direction_changed(new_direction : Vector2)
-signal enemy_damaged()
+#signal enemy_damaged()
 
 @export var hp : float = 5.0
 

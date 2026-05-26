@@ -1,6 +1,6 @@
 class_name HitBox extends Area2D
 
-signal Damaged(damage : float)
+signal Attacked(attack : Attack)
 
 func _ready() -> void:
 	pass
@@ -8,5 +8,6 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
-func TakeDamage(damage : float) -> void:
-	Damaged.emit(damage)
+func TakeAttack(attack: Attack) -> void:
+	Attacked.emit(attack)
+	

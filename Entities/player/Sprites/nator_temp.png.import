@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqdkejvubto8g"
-path="res://.godot/imported/slime_temp.png-939f21907d3cf82a8f9b040d3134b117.ctex"
+uid="uid://c33k1hlf1nf03"
+path="res://.godot/imported/nator_temp.png-58a41c18e5f5c5d7d8fc1c9b826cbbd8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Enemies/Slime/slime_temp.png"
-dest_files=["res://.godot/imported/slime_temp.png-939f21907d3cf82a8f9b040d3134b117.ctex"]
+source_file="res://Entities/player/Sprites/nator_temp.png"
+dest_files=["res://.godot/imported/nator_temp.png-58a41c18e5f5c5d7d8fc1c9b826cbbd8.ctex"]
 
 [params]
 

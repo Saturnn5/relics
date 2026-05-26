@@ -1,6 +1,6 @@
 class_name HurtBox extends Area2D
 
-@export var damage : float = 1
+var attack : Attack
 
 func _ready() -> void:
 	area_entered.connect(AreaEntered)
@@ -11,5 +11,9 @@ func _process(_delta: float) -> void:
 
 func AreaEntered(a : Area2D) -> void:
 	if a is HitBox:
-		a.TakeDamage(damage)
+		a.TakeAttack(attack)
+	pass
+
+func initialize(in_attack : Attack) -> void:
+	attack = in_attack
 	pass

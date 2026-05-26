@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://4obct3u0iwfc"]
 
-[ext_resource type="Script" uid="uid://hf4kgqnovx51" path="res://Enemies/Scripts/enemy.gd" id="1_0ae7n"]
-[ext_resource type="Texture2D" uid="uid://dqdkejvubto8g" path="res://Enemies/Slime/slime_temp.png" id="1_hsbk2"]
-[ext_resource type="Script" uid="uid://daun8tpmhxer3" path="res://Enemies/Scripts/enemy_state_machine.gd" id="3_qsqqn"]
-[ext_resource type="Script" uid="uid://c5vrj5g326pvc" path="res://Enemies/Scripts/States/enemy_state_idle.gd" id="4_qsqqn"]
-[ext_resource type="Script" uid="uid://ofccie6bniwo" path="res://Enemies/Scripts/States/enemy_state_wander.gd" id="5_2osmb"]
+[ext_resource type="Script" uid="uid://hf4kgqnovx51" path="res://Entities/Enemies/Scripts/enemy.gd" id="1_0ae7n"]
+[ext_resource type="Texture2D" uid="uid://dqdkejvubto8g" path="res://Entities/Enemies/Slime/slime_temp.png" id="1_hsbk2"]
+[ext_resource type="Script" uid="uid://daun8tpmhxer3" path="res://Entities/Enemies/Scripts/enemy_state_machine.gd" id="3_qsqqn"]
+[ext_resource type="Script" uid="uid://c5vrj5g326pvc" path="res://Entities/Enemies/Scripts/States/enemy_state_idle.gd" id="4_qsqqn"]
+[ext_resource type="Script" uid="uid://ofccie6bniwo" path="res://Entities/Enemies/Scripts/States/enemy_state_wander.gd" id="5_2osmb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
 size = Vector2(10, 4)
