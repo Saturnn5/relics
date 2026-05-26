@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c43ulf7aq0hck" path="res://Props/Sprites/pot_temp.png" id="1_tl0hh"]
 [ext_resource type="Script" uid="uid://cvf0y4t8cfn6m" path="res://Props/Ruins/pot.gd" id="1_uk6y6"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://GeneralNodes/HitBox/hit_box.tscn" id="2_ockub"]
+[ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/HealthComponent/health_component.tscn" id="4_50rgx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uk6y6"]
 size = Vector2(7.9972777, 8.000217)
@@ -17,7 +18,8 @@ script = ExtResource("1_uk6y6")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=904405815]
 texture = ExtResource("1_tl0hh")
 
-[node name="HitBox" parent="." unique_id=518887654 instance=ExtResource("2_ockub")]
+[node name="HitBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("2_ockub")]
+health_component = NodePath("../HealthComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=598072386]
 position = Vector2(-0.001806882, 3.000117)
@@ -32,3 +34,6 @@ collision_mask = 0
 position = Vector2(-0.0009039869, 4)
 scale = Vector2(1.0000013, 1.0000013)
 shape = SubResource("RectangleShape2D_50rgx")
+
+[node name="HealthComponent" parent="." unique_id=651747220 instance=ExtResource("4_50rgx")]
+max_health = 1.0
