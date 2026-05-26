@@ -11,8 +11,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
 size = Vector2(10, 4)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ruygb"]
-radius = 4.0000005
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pidip"]
+size = Vector2(6.6389036, 5.33936)
 
 [node name="Slime" type="CharacterBody2D" unique_id=1647506384]
 collision_layer = 256
@@ -38,12 +38,13 @@ script = ExtResource("5_2osmb")
 next = NodePath("../Idle")
 
 [node name="HitBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("6_pidip")]
+collision_mask = 16
 health_component = NodePath("../HealthComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1392705197]
-position = Vector2(-0.0009042837, 1.9999998)
-scale = Vector2(1.506, 0.75)
-shape = SubResource("CircleShape2D_ruygb")
+position = Vector2(-0.0009042842, 2.0000007)
+scale = Vector2(1.5060003, 0.7500001)
+shape = SubResource("RectangleShape2D_pidip")
 
 [node name="HealthComponent" parent="." unique_id=651747220 instance=ExtResource("7_w0y6s")]
 max_health = 3.0
