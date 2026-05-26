@@ -26,8 +26,15 @@ func Process(_delta : float) -> State:
 			attack_component.attack()
 			queued_attack = false
 			return null
+		
 		if player.direction == Vector2.ZERO:
 			return idle
 		else:
 			return walk
+	return null
+
+# Input events in current state 
+func HandleInput(_event : InputEvent) -> State:
+	if _event.is_action_pressed("lmb"):
+		queued_attack = true
 	return null

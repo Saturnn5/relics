@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://lkpngb82lrvq" path="res://Entities/player/Scripts/States/state_idle.gd" id="4_gwnis"]
 [ext_resource type="Script" uid="uid://ow2rrys8j525" path="res://Entities/player/Scripts/States/state_walk.gd" id="5_k53q1"]
 [ext_resource type="Script" uid="uid://l7r0sw6pk6d" path="res://Entities/player/Scripts/States/state_attack.gd" id="6_fhl08"]
-[ext_resource type="PackedScene" uid="uid://cda2808csqd22" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="7_vtle1"]
+[ext_resource type="PackedScene" uid="uid://cda2808csqd22" path="res://GeneralNodes/HitBox/hit_box.tscn" id="8_q735b"]
 [ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://GeneralNodes/AttackComponent/attack_component.tscn" id="9_kyxaw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vtle1"]
@@ -23,7 +23,7 @@ texture = ExtResource("2_od3ui")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1136959966]
 position = Vector2(0, 4.5)
 shape = SubResource("RectangleShape2D_vtle1")
-debug_color = Color(0.6594995, 0.00397406, 0.98853534, 0.41960785)
+debug_color = Color(0.65882355, 0.003921569, 0.9882353, 0.41960785)
 
 [node name="StateMachine" type="Node" parent="." unique_id=1187794442]
 script = ExtResource("3_btcbx")
@@ -38,4 +38,4 @@ script = ExtResource("5_k53q1")
 script = ExtResource("6_fhl08")
 
 [node name="AttackComponent" parent="." unique_id=586112353 instance=ExtResource("9_kyxaw")]
-hurtbox_scene = ExtResource("7_vtle1")
+hitbox_scene = ExtResource("8_q735b")

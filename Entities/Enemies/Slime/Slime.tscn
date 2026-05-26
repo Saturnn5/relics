@@ -5,11 +5,23 @@
 [ext_resource type="Script" uid="uid://daun8tpmhxer3" path="res://Entities/Enemies/Scripts/enemy_state_machine.gd" id="3_qsqqn"]
 [ext_resource type="Script" uid="uid://c5vrj5g326pvc" path="res://Entities/Enemies/Scripts/States/enemy_state_idle.gd" id="4_qsqqn"]
 [ext_resource type="Script" uid="uid://ofccie6bniwo" path="res://Entities/Enemies/Scripts/States/enemy_state_wander.gd" id="5_2osmb"]
-[ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://GeneralNodes/HitBox/hit_box.tscn" id="6_pidip"]
+[ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="6_pidip"]
 [ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/HealthComponent/health_component.tscn" id="7_w0y6s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
 size = Vector2(10, 4)
+
+[sub_resource type="GDScript" id="GDScript_pidip"]
+script/source = "class_name HurtBox extends Area2D
+
+@export var health_component : HealthComponent
+
+signal HitReceived(attack : Attack)
+
+func ApplyAttack(attack: Attack) -> void:
+	if health_component:
+		HitReceived.emit(attack)
+		health_component.attacked(attack)"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pidip"]
 size = Vector2(6.6389036, 5.33936)
@@ -37,10 +49,11 @@ next = NodePath("../Wander")
 script = ExtResource("5_2osmb")
 next = NodePath("../Idle")
 
-[node name="HitBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("6_pidip")]
+[node name="HurtBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("6_pidip")]
+script = SubResource("GDScript_pidip")
 health_component = NodePath("../HealthComponent")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1392705197]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1392705197]
 position = Vector2(-0.0009042842, 2.0000007)
 scale = Vector2(1.5060003, 0.7500001)
 shape = SubResource("RectangleShape2D_pidip")

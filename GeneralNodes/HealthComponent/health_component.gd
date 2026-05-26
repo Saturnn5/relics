@@ -3,8 +3,8 @@ class_name HealthComponent extends Node
 @export var max_health : float = 10.0
 var health : float
 
-signal TakeDamage(damage : float)
-signal OnDeath()
+signal take_damage(damage : float)
+signal on_death()
 
 func _ready() -> void:
 	health = max_health
@@ -12,9 +12,9 @@ func _ready() -> void:
 
 func attacked(attack: Attack) -> void:
 	health -= attack.damage
-	TakeDamage.emit(attack.damage)
+	take_damage.emit(attack.damage)
 	
 	if health <= 0:
-		OnDeath.emit()
+		on_death.emit()
 		get_parent().queue_free()
 	pass

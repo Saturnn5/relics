@@ -1,10 +1,9 @@
-[gd_scene format=3 uid="uid://867usui8fyxl"]
+[gd_scene format=3 uid="uid://cda2808csqd22"]
 
-[ext_resource type="Script" uid="uid://5g2pd7wuf6ov" path="res://GeneralNodes/HitBox/hit_box.gd" id="1_aa2jk"]
+[ext_resource type="Script" uid="uid://c28ud1d3py66k" path="res://GeneralNodes/HitBox/hitting_box.gd" id="1_aa2jk"]
 
-[node name="HitBox" type="Area2D" unique_id=518887654]
-rotation = -0.0004521419
-collision_layer = 256
-collision_mask = 0
-monitoring = false
+[node name="HittingBox" type="Area2D" unique_id=184109479]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
 script = ExtResource("1_aa2jk")

@@ -1,17 +1,27 @@
 class_name AttackComponent extends Node
 
-@export var hurtbox_scene : PackedScene
+@export var hitbox_scene : PackedScene
 
 var moves : Array[AttackMove] = []
 
 var current_move : int = 0
 var attacking : bool = false
+var player_direction : Vector2
+
+@onready var player : Player = $".."
+
+func _ready() -> void:
+	player.direction_changed.connect(update_direction)
+	pass
+
+func update_direction(new_dir : Vector2) -> void:
+	player_direction = new_dir
 
 func attack():
 	if attacking or moves.is_empty(): return
 	
 	attacking = true
-	var move = moves[current_move]
+	var move: AttackMove = moves[current_move]
 	await execute_move(move)
 	current_move += 1
 	
@@ -29,13 +39,15 @@ func execute_action(action : AttackAction):
 	await get_tree().create_timer(action.foreswing).timeout
 	
 	# create hitbox
-	var hurtbox : HurtBox = hurtbox_scene.instantiate()
-	add_child(hurtbox)
+	var hitbox : HittingBox = hitbox_scene.instantiate()
+	add_child(hitbox)
 	
-	hurtbox.initialize(action.attack, action.hitbox_size, action.hitbox_offset)
+	hitbox.initialize(action.attack, action.hitbox_size, action.hitbox_offset, player_direction.normalized())
 	
 	# active time
 	await get_tree().create_timer(action.active_time).timeout
+	
+	hitbox.queue_free()
 	
 	# backswing
 	await get_tree().create_timer(action.backswing).timeout

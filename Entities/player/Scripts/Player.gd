@@ -13,7 +13,7 @@ func _ready() -> void:
 	PlayerManager.player = self
 	state_machine.Initialize(self)
 	
-	var slash = create_slash_attack()
+	var slash: AttackMove = create_slash_attack()
 	attack_component.moves.append(slash)
 	
 	pass
@@ -21,7 +21,7 @@ func _ready() -> void:
 func create_slash_attack() -> AttackMove:
 
 	# gameplay effect
-	var atk = Attack.new()
+	var atk: Attack = Attack.new()
 	atk.damage = 10.0
 
 	# active phase
@@ -30,12 +30,12 @@ func create_slash_attack() -> AttackMove:
 		0.15, # active frames
 		0.25, # recovery
 		atk,
-		Vector2(30, 0), # hitbox size
-		Vector2(40, 20)   # hitbox offset
+		Vector2(0, 10), # hitbox offset
+		Vector2(20, 10)   # hitbox size
 	)
 
 	# full move
-	var move = AttackMove.new()
+	var move: AttackMove = AttackMove.new()
 
 	move.add_action(action)
 

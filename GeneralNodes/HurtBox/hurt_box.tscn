@@ -1,6 +1,10 @@
-[gd_scene format=3 uid="uid://cda2808csqd22"]
+[gd_scene format=3 uid="uid://867usui8fyxl"]
 
-[ext_resource type="Script" uid="uid://c28ud1d3py66k" path="res://GeneralNodes/HurtBox/hurt_box.gd" id="1_328bx"]
+[ext_resource type="Script" path="res://GeneralNodes/HurtBox/hurting_box.gd" id="1_328bx"]
 
-[node name="HurtBox" type="Area2D" unique_id=184109479]
+[node name="HurtBox" type="Area2D" unique_id=518887654]
+rotation = -0.0004521419
+collision_layer = 256
+collision_mask = 0
+monitoring = false
 script = ExtResource("1_328bx")
