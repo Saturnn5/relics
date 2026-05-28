@@ -15,16 +15,19 @@ func _ready() -> void:
 	PlayerManager.player = self
 	state_machine.Initialize(self)
 	
-	var slash: AttackCombo = create_slash_attack()
+	var slash: AttackMove = create_slash_attack()
+	var lunge: AttackMove = create_lunge_attack()
+	var stomp: AttackMove = create_stomp_attack()
 	attack_component.moves.append(slash)
-	
+	attack_component.moves.append(lunge)
+	attack_component.moves.append(stomp)
 	pass
 
-func create_slash_attack() -> AttackCombo:
+func create_slash_attack() -> AttackMove:
 
 	# gameplay effect
 	var atk: Attack = Attack.new()
-	atk.damage = 10.0
+	atk.damage = 1.0
 
 	# active phase
 	var action: AttackAction = AttackAction.new(
@@ -37,7 +40,59 @@ func create_slash_attack() -> AttackCombo:
 	)
 
 	# full move
-	var move: AttackCombo = AttackCombo.new()
+	var move: AttackMove = AttackMove.new()
+
+	move.add_action(action)
+
+	return move
+
+func create_lunge_attack() -> AttackMove:
+	# gameplay effect
+	var atk: Attack = Attack.new()
+	atk.damage = 1.0
+
+	# active phase
+	var action: AttackAction = AttackAction.new(
+		0.05,
+		0.1,
+		0.25,
+		atk,
+		Vector2(0, 10),
+		Vector2(10, 10),		
+		10.0,
+		0.1,
+		null,
+		"foreswing"
+	)
+
+	# full move
+	var move: AttackMove = AttackMove.new()
+
+	move.add_action(action)
+
+	return move
+
+func create_stomp_attack() -> AttackMove:
+	# gameplay effect
+	var atk: Attack = Attack.new()
+	atk.damage = 1.0
+
+	# active phase
+	var action: AttackAction = AttackAction.new(
+		0.2,
+		0.2,
+		0.25,
+		atk,
+		Vector2(0, 0),
+		Vector2(25, 25),		
+		25.0,
+		0.2,
+		null,
+		"foreswing"
+	)
+
+	# full move
+	var move: AttackMove = AttackMove.new()
 
 	move.add_action(action)
 

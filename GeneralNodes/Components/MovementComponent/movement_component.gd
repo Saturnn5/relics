@@ -33,8 +33,28 @@ func _process(delta: float) -> void:
 	if (player.direction == Vector2.ZERO && is_locked == false) || !do_move:
 		velocity -= velocity * friction * delta
 
-func dash(direction : Vector2, speed : float):
+func dash(direction : Vector2, speed : float) -> void:
 	velocity = direction.normalized() * speed
+
+func dash_to(direction : Vector2, distance : float, duration : float, curve : Curve = null) -> void:
+	if distance <= 0 or duration <= 0:
+		return
+
+	var elapsed := 0.0
+	var start_pos := player.global_position
+
+	while elapsed < duration:
+		var delta := get_process_delta_time()
+		elapsed += delta
+
+		var t : Variant = clamp(elapsed / duration, 0.0, 1.0)
+
+		if curve:
+			t = curve.sample_baked(t)
+
+		player.global_position = start_pos + direction * distance * t
+
+		await get_tree().process_frame
 
 func lock_movement() -> void:
 	is_locked = true

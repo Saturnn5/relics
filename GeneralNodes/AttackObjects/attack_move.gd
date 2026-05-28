@@ -1,4 +1,4 @@
-class_name AttackCombo
+class_name AttackMove
 
 var actions : Array[AttackAction] = []
 
