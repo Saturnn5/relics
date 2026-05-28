@@ -1,6 +1,7 @@
 class_name AttackComponent extends Node
 
 @export var hitbox_scene : PackedScene
+@export var projectile_scene : PackedScene
 
 var moves : Array[AttackMove] = []
 
@@ -10,6 +11,7 @@ var player_direction : Vector2
 
 @onready var player : Player = $".."
 @onready var movement_component : MovementComponent = $"../MovementComponent"
+@onready var attack_spawner : AttackSpawnSystem = $AttackSpawnSystem
 
 func _ready() -> void:
 	player.direction_changed.connect(update_direction)
@@ -36,42 +38,31 @@ func execute_move(move : AttackMove) -> void:
 		await execute_action(action)
 
 func execute_action(action : AttackAction) -> void:
-	if action.movement:
-		if action.movement.lock_movement:
+	if action.dash:
+		if action.dash.lock_movement:
 			movement_component.lock_movement()
 		# foreswing dash check
-		if action.movement.dash_phase == AttackDashData.DashPhase.FORESWING:
-			start_dash(action.movement)
+		if action.dash.dash_phase == AttackDashData.DashPhase.FORESWING:
+			start_dash(action.dash)
 			
 	
 	# foreswing
 	await get_tree().create_timer(action.timing.foreswing).timeout
 	
 	# create hitbox
-	var hitbox : HittingBox = hitbox_scene.instantiate()
-	add_child(hitbox)
-	
-	hitbox.initialize(
-		action.hitbox.attack,
-		action.hitbox.offset,
-		action.hitbox.shape_data,
-		player_direction.normalized()
-	)
+	attack_spawner.spawn_hitbox(action)
 	
 	# active time
-	if action.movement:
-		if action.movement.dash_phase == AttackDashData.DashPhase.ACTIVE:
-			start_dash(action.movement)
+	if action.dash:
+		if action.dash.dash_phase == AttackDashData.DashPhase.ACTIVE:
+			start_dash(action.dash)
 	
 	await get_tree().create_timer(action.timing.active_time).timeout
 	
-	if hitbox:
-		hitbox.queue_free()
-	
 	# backswing
-	if action.movement:
-		if action.movement.dash_phase == AttackDashData.DashPhase.BACKSWING:
-			start_dash(action.movement)
+	if action.dash:
+		if action.dash.dash_phase == AttackDashData.DashPhase.BACKSWING:
+			start_dash(action.dash)
 	
 	await get_tree().create_timer(action.timing.backswing).timeout
 	
@@ -87,3 +78,12 @@ func start_dash(movement : AttackDashData) -> void:
 		movement.dash_duration,
 		movement.dash_curve
 	)
+
+func get_hitbox_scene() -> PackedScene:
+	return hitbox_scene
+
+func get_projectile_scene() -> PackedScene:
+	return projectile_scene
+
+func get_player_direction_normalized() -> Vector2:
+	return player_direction.normalized()

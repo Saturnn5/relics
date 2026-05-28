@@ -2,21 +2,32 @@ class_name HittingBox extends Area2D
 
 var attack : Attack
 
+var collider : CollisionShape2D
+
+@onready var lifetime_component : LifetimeComponent = $LifetimeComponent
+
 func _ready() -> void:
 	area_entered.connect(AreaEntered)
 	pass
 
-func initialize(p_attack : Attack, offset : Vector2, shape_data : HitboxShapeData, direction : Vector2):
-	attack = p_attack
+func initialize(action : AttackAction, direction : Vector2) -> void:
+	attack = action.hitbox.attack
 	
+	lifetime_component.start_lifetime(action.hitbox.lifespan)
+	
+	_apply_transform(action.hitbox.offset, direction)
+	_build_shape(action.hitbox.shape_data)
+
+func _apply_transform(offset : Vector2, direction : Vector2) -> void:
 	if direction != Vector2.ZERO:
 		rotation = direction.angle()
 	else:
 		rotation = 0.0
 	
 	position = offset.rotated(rotation - PI / 2)
-	
-	var collider : CollisionShape2D = CollisionShape2D.new()
+
+func _build_shape(shape_data : HitboxShapeData) -> void:
+	collider = CollisionShape2D.new()
 
 	collider.shape = shape_data.create_shape()
 	collider.debug_color = Color(1,0,0,0.5)

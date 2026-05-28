@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cda2808csqd22" path="res://GeneralNodes/HitBox/hit_box.tscn" id="8_q735b"]
 [ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://GeneralNodes/Components/AttackComponent/attack_component.tscn" id="9_kyxaw"]
 [ext_resource type="PackedScene" uid="uid://cwbyllh877bes" path="res://GeneralNodes/Components/MovementComponent/movement_component.tscn" id="9_twsei"]
+[ext_resource type="PackedScene" uid="uid://c52wghsdedh13" path="res://GeneralNodes/Projectile/projectile.tscn" id="10_2xrie"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vtle1"]
 size = Vector2(6, 7)
@@ -44,5 +45,6 @@ script = ExtResource("7_twsei")
 
 [node name="AttackComponent" parent="." unique_id=586112353 instance=ExtResource("9_kyxaw")]
 hitbox_scene = ExtResource("8_q735b")
+projectile_scene = ExtResource("10_2xrie")
 
 [node name="MovementComponent" parent="." unique_id=42382323 instance=ExtResource("9_twsei")]

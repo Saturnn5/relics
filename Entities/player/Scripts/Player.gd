@@ -15,7 +15,7 @@ func _ready() -> void:
 	PlayerManager.player = self
 	state_machine.Initialize(self)
 	
-	var slash: AttackMove = create_slash_attack()
+	var slash: AttackMove = create_shoot_attack()
 	var lunge: AttackMove = create_lunge_attack()
 	var stomp: AttackMove = create_stomp_attack()
 	attack_component.moves.append(slash)
@@ -38,15 +38,13 @@ func create_slash_attack() -> AttackMove:
 	# hitbox
 	var hitbox : AttackHitboxData = AttackHitboxData.new()
 	hitbox.attack = atk
+	hitbox.lifespan = timing.active_time
 	hitbox.offset = Vector2(0, 10)
 	hitbox.shape_data = RectHitboxShapeData.new(Vector2(20, 10))
 
-	# movement
-	var movement : AttackDashData = AttackDashData.new()
-
 	# action
 	var action : AttackAction = AttackAction.new(
-		timing, hitbox, movement
+		timing, hitbox
 	)
 
 	# move
@@ -71,6 +69,7 @@ func create_lunge_attack() -> AttackMove:
 	# hitbox
 	var hitbox : AttackHitboxData = AttackHitboxData.new()
 	hitbox.attack = atk
+	hitbox.lifespan = timing.active_time
 	hitbox.offset = Vector2(0, 10)
 	hitbox.shape_data = RectHitboxShapeData.new(Vector2(15, 15))
 
@@ -107,6 +106,7 @@ func create_stomp_attack() -> AttackMove:
 	# hitbox
 	var hitbox : AttackHitboxData = AttackHitboxData.new()
 	hitbox.attack = atk
+	hitbox.lifespan = timing.active_time
 	hitbox.offset = Vector2.ZERO
 	hitbox.shape_data = CircleHitboxShapeData.new(25)
 
@@ -120,6 +120,44 @@ func create_stomp_attack() -> AttackMove:
 	var action : AttackAction = AttackAction.new(
 		timing, hitbox, movement
 	)
+
+	# move
+	var move : AttackMove = AttackMove.new()
+	move.add_action(action)
+
+	return move
+
+func create_shoot_attack() -> AttackMove:
+
+	# gameplay effect
+	var atk : Attack = Attack.new()
+	atk.damage = 1.0
+
+	# timing
+	var timing : AttackTimingData = AttackTimingData.new()
+	timing.foreswing = 0.3
+	timing.active_time = 0.1
+	timing.backswing = 0.15
+
+	# hitbox
+	var hitbox : AttackHitboxData = AttackHitboxData.new()
+	hitbox.attack = atk
+	hitbox.lifespan = 2
+	hitbox.offset = Vector2(0, 10)
+	hitbox.shape_data = RectHitboxShapeData.new(Vector2(10, 10))
+	hitbox.is_projectile = true
+
+	# action
+	var action : AttackAction = AttackAction.new(
+		timing, hitbox
+	)
+	
+	var move_dat : AttackMovementData = AttackMovementData.new()
+	move_dat.movement_type = AttackMovementData.MovementType.LINEAR
+	move_dat.speed = 100.0
+	move_dat.duration = 1.0
+	
+	action.movement = move_dat
 
 	# move
 	var move : AttackMove = AttackMove.new()

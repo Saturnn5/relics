@@ -5,5 +5,7 @@ const RectHitboxShapeDataScript := preload("res://GeneralNodes/AttackObjects/Att
 @export var shape_data : HitboxShapeData = RectHitboxShapeDataScript.new(Vector2(1, 1))
 
 @export var offset : Vector2 = Vector2.ZERO
+@export var is_projectile : bool = false
 
 var attack : Attack
+var lifespan : float
