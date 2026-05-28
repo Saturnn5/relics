@@ -1,12 +1,11 @@
-class_name State_Attack extends State
-
-@export_range(1,20,0.5) var decelerate_speed : float = 5.0
+class_name StateAttack extends State
 
 @onready var idle : State = $"../Idle"
 @onready var walk : State = $"../Walk"
 @onready var dash : State = $"../Dash"
 
 @onready var attack_component : AttackComponent = $"../../AttackComponent"
+@onready var movement_component : MovementComponent = $"../../MovementComponent"
 
 var queued_attack : bool = false
 
@@ -14,13 +13,11 @@ var queued_attack : bool = false
 func Enter() -> void:
 	queued_attack = false
 	attack_component.attack()
+	movement_component.start_attacking()
 	pass
 
 # Happens during the _process update in current state
 func Process(_delta : float) -> State:
-	# decelerate during attack
-	player.velocity -= player.velocity * decelerate_speed * _delta
-	
 	# queue combo input
 	if !attack_component.attacking:
 		if queued_attack:
@@ -35,7 +32,8 @@ func Process(_delta : float) -> State:
 	return null
 
 func Exit() -> void:
-	#queued_attack = false
+	queued_attack = false
+	movement_component.stop_attacking()
 	pass
 
 # Input events in current state 

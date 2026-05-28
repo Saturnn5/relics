@@ -8,6 +8,8 @@ var attack : Attack
 var hitbox_size : Vector2
 var hitbox_offset : Vector2
 
+
+
 func _init(
 	p_foreswing : float, 
 	p_active_time : float, 

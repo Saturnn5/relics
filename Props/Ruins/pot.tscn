@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c43ulf7aq0hck" path="res://Props/Sprites/pot_temp.png" id="1_tl0hh"]
 [ext_resource type="Script" uid="uid://cvf0y4t8cfn6m" path="res://Props/Ruins/pot.gd" id="1_uk6y6"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="2_ockub"]
-[ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/HealthComponent/health_component.tscn" id="4_50rgx"]
+[ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/Components/HealthComponent/health_component.tscn" id="4_50rgx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uk6y6"]
 size = Vector2(7.9972777, 6.0002213)

@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://c5vrj5g326pvc" path="res://Entities/Enemies/Scripts/States/enemy_state_idle.gd" id="4_qsqqn"]
 [ext_resource type="Script" uid="uid://ofccie6bniwo" path="res://Entities/Enemies/Scripts/States/enemy_state_wander.gd" id="5_2osmb"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="6_pidip"]
-[ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/HealthComponent/health_component.tscn" id="7_w0y6s"]
+[ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/Components/HealthComponent/health_component.tscn" id="7_w0y6s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
 size = Vector2(10, 4)
