@@ -26,74 +26,103 @@ func _ready() -> void:
 func create_slash_attack() -> AttackMove:
 
 	# gameplay effect
-	var atk: Attack = Attack.new()
+	var atk : Attack = Attack.new()
 	atk.damage = 1.0
 
-	# active phase
-	var action: AttackAction = AttackAction.new(
-		0.1, # foreswing
-		0.15, # active frames
-		0.25, # recovery
-		atk,
-		Vector2(0, 10), # hitbox offset
-		Vector2(20, 10)   # hitbox size
+	# timing
+	var timing : AttackTimingData = AttackTimingData.new()
+	timing.foreswing = 0.1
+	timing.active_time = 0.15
+	timing.backswing = 0.25
+
+	# hitbox
+	var hitbox : AttackHitboxData = AttackHitboxData.new()
+	hitbox.attack = atk
+	hitbox.offset = Vector2(0, 10)
+	hitbox.size = Vector2(20, 10)
+
+	# movement
+	var movement : AttackDashData = AttackDashData.new()
+
+	# action
+	var action : AttackAction = AttackAction.new(
+		timing, hitbox, movement
 	)
 
-	# full move
-	var move: AttackMove = AttackMove.new()
-
+	# move
+	var move : AttackMove = AttackMove.new()
 	move.add_action(action)
 
 	return move
+
 
 func create_lunge_attack() -> AttackMove:
+
 	# gameplay effect
-	var atk: Attack = Attack.new()
+	var atk : Attack = Attack.new()
 	atk.damage = 1.0
 
-	# active phase
-	var action: AttackAction = AttackAction.new(
-		0.05,
-		0.1,
-		0.25,
-		atk,
-		Vector2(0, 10),
-		Vector2(10, 10),		
-		10.0,
-		0.1,
-		null,
-		"foreswing"
+	# timing
+	var timing : AttackTimingData = AttackTimingData.new()
+	timing.foreswing = 0.05
+	timing.active_time = 0.1
+	timing.backswing = 0.25
+
+	# hitbox
+	var hitbox : AttackHitboxData = AttackHitboxData.new()
+	hitbox.attack = atk
+	hitbox.offset = Vector2(0, 10)
+	hitbox.size = Vector2(10, 10)
+
+	# movement
+	var movement : AttackDashData = AttackDashData.new()
+	movement.dash_phase = AttackDashData.DashPhase.FORESWING
+	movement.dash_distance = 10.0
+	movement.dash_duration = 0.1
+
+	# action
+	var action : AttackAction = AttackAction.new(
+		timing, hitbox, movement
 	)
 
-	# full move
-	var move: AttackMove = AttackMove.new()
-
+	# move
+	var move : AttackMove = AttackMove.new()
 	move.add_action(action)
 
 	return move
 
+
 func create_stomp_attack() -> AttackMove:
+
 	# gameplay effect
-	var atk: Attack = Attack.new()
+	var atk : Attack = Attack.new()
 	atk.damage = 1.0
 
-	# active phase
-	var action: AttackAction = AttackAction.new(
-		0.2,
-		0.2,
-		0.25,
-		atk,
-		Vector2(0, 0),
-		Vector2(25, 25),		
-		25.0,
-		0.2,
-		null,
-		"foreswing"
+	# timing
+	var timing : AttackTimingData = AttackTimingData.new()
+	timing.foreswing = 0.2
+	timing.active_time = 0.2
+	timing.backswing = 0.25
+
+	# hitbox
+	var hitbox : AttackHitboxData = AttackHitboxData.new()
+	hitbox.attack = atk
+	hitbox.offset = Vector2.ZERO
+	hitbox.size = Vector2(25, 25)
+
+	# movement
+	var movement : AttackDashData = AttackDashData.new()
+	movement.dash_phase = AttackDashData.DashPhase.FORESWING
+	movement.dash_distance = 25.0
+	movement.dash_duration = 0.2
+
+	# action
+	var action : AttackAction = AttackAction.new(
+		timing, hitbox, movement
 	)
 
-	# full move
-	var move: AttackMove = AttackMove.new()
-
+	# move
+	var move : AttackMove = AttackMove.new()
 	move.add_action(action)
 
 	return move

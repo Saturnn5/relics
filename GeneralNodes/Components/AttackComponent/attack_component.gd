@@ -36,44 +36,54 @@ func execute_move(move : AttackMove) -> void:
 		await execute_action(action)
 
 func execute_action(action : AttackAction) -> void:
-	if action.lock_movement:
-		movement_component.lock_movement()
+	if action.movement:
+		if action.movement.lock_movement:
+			movement_component.lock_movement()
+		# foreswing dash check
+		if action.movement.dash_phase == AttackDashData.DashPhase.FORESWING:
+			start_dash(action.movement)
+			
 	
 	# foreswing
-	if action.dash_starts_on == "foreswing":
-		start_dash(action)
-	
-	await get_tree().create_timer(action.foreswing).timeout
+	await get_tree().create_timer(action.timing.foreswing).timeout
 	
 	# create hitbox
 	var hitbox : HittingBox = hitbox_scene.instantiate()
 	add_child(hitbox)
 	
-	hitbox.initialize(action.attack, action.hitbox_size, action.hitbox_offset, player_direction.normalized())
+	hitbox.initialize(
+		action.hitbox.attack,
+		action.hitbox.offset,
+		action.hitbox.size,
+		player_direction.normalized()
+	)
 	
 	# active time
-	if action.dash_starts_on == "active":
-		start_dash(action)
+	if action.movement:
+		if action.movement.dash_phase == AttackDashData.DashPhase.ACTIVE:
+			start_dash(action.movement)
 	
-	await get_tree().create_timer(action.active_time).timeout
+	await get_tree().create_timer(action.timing.active_time).timeout
 	
-	hitbox.queue_free()
+	if hitbox:
+		hitbox.queue_free()
 	
 	# backswing
-	if action.dash_starts_on == "backswing":
-		start_dash(action)
+	if action.movement:
+		if action.movement.dash_phase == AttackDashData.DashPhase.BACKSWING:
+			start_dash(action.movement)
 	
-	await get_tree().create_timer(action.backswing).timeout
+	await get_tree().create_timer(action.timing.backswing).timeout
 	
 	movement_component.unlock_movement()
 
-func start_dash(action : AttackAction) -> void:
-	if action.dash_distance <= 0:
+func start_dash(movement : AttackDashData) -> void:
+	if movement.dash_distance <= 0:
 		return
 
 	player.movement_component.dash_to(
 		player_direction.normalized(),
-		action.dash_distance,
-		action.dash_duration,
-		action.dash_curve
+		movement.dash_distance,
+		movement.dash_duration,
+		movement.dash_curve
 	)
