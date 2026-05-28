@@ -8,7 +8,8 @@ var attack : Attack
 var hitbox_size : Vector2
 var hitbox_offset : Vector2
 
-
+var dash_direction : Vector2
+var dash_speed : float
 
 func _init(
 	p_foreswing : float, 

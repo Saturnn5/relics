@@ -33,7 +33,7 @@ func Process(_delta : float) -> State:
 
 func Exit() -> void:
 	queued_attack = false
-	movement_component.stop_attacking()
+	movement_component.end_attacking()
 	pass
 
 # Input events in current state 

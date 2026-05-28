@@ -8,7 +8,7 @@ class_name StateDash extends State
 var timer : float
 
 func Enter() -> void:
-	player.movement_component.lock_movement()
+	player.movement_component.start_dashing()
 	
 	timer = dash_duration
 	
@@ -18,7 +18,7 @@ func Enter() -> void:
 	)
 
 func Exit() -> void:
-	player.movement_component.unlock_movement()
+	player.movement_component.end_dashing()
 
 
 func Process(delta : float) -> State:

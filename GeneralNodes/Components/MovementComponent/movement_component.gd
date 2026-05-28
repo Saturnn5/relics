@@ -5,9 +5,11 @@ class_name MovementComponent extends Node
 @export var friction : float = 18.0
 
 var velocity : Vector2 = Vector2.ZERO
+
 var is_locked : bool = false
 var is_attacking : bool = false
 var do_move : bool = true
+var is_dashing : bool = false
 
 @onready var player : CharacterBody2D = $".."
 
@@ -23,6 +25,8 @@ func move(direction : Vector2, delta : float) -> void:
 	)
 
 func _process(delta: float) -> void:
+	if is_dashing:
+		is_locked = true
 	if is_attacking:
 		velocity -= velocity * friction * delta / 4
 		return
@@ -47,5 +51,13 @@ func enable_movement() -> void:
 func start_attacking() -> void:
 	is_attacking = true
 
-func stop_attacking() -> void:
+func end_attacking() -> void:
 	is_attacking = false
+
+func start_dashing() -> void:
+	is_dashing = true
+	lock_movement()
+
+func end_dashing() -> void:
+	is_dashing = false
+	unlock_movement()
