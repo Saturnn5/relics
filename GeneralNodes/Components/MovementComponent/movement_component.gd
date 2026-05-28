@@ -36,25 +36,44 @@ func _process(delta: float) -> void:
 func dash(direction : Vector2, speed : float) -> void:
 	velocity = direction.normalized() * speed
 
-func dash_to(direction : Vector2, distance : float, duration : float, curve : Curve = null) -> void:
+func dash_to(direction: Vector2, distance: float, duration: float, curve: Curve = null) -> void:
 	if distance <= 0 or duration <= 0:
 		return
 
-	var elapsed := 0.0
-	var start_pos := player.global_position
+	start_dashing()
+
+	direction = direction.normalized()
+
+	var elapsed : float = 0.0
+	var previous_offset : float = 0.0
 
 	while elapsed < duration:
 		var delta := get_process_delta_time()
 		elapsed += delta
 
-		var t : Variant = clamp(elapsed / duration, 0.0, 1.0)
+		var t : float = clamp(elapsed / duration, 0.0, 1.0)
 
+		var curve_t : float = t
 		if curve:
-			t = curve.sample_baked(t)
+			curve_t = curve.sample_baked(t)
 
-		player.global_position = start_pos + direction * distance * t
+		# Total distance we SHOULD have traveled by now
+		var current_offset : float = distance * curve_t
+
+		# Movement for THIS frame only
+		var frame_distance : float = current_offset - previous_offset
+		previous_offset = current_offset
+
+		var motion : Vector2 = direction * frame_distance
+
+		var collision := player.move_and_collide(motion)
+
+		if collision:
+			break
 
 		await get_tree().process_frame
+
+	end_dashing()
 
 func lock_movement() -> void:
 	is_locked = true
