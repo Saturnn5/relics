@@ -54,7 +54,7 @@ func execute_action(action : AttackAction) -> void:
 	hitbox.initialize(
 		action.hitbox.attack,
 		action.hitbox.offset,
-		action.hitbox.size,
+		action.hitbox.shape_data,
 		player_direction.normalized()
 	)
 	

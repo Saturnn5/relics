@@ -39,7 +39,7 @@ func create_slash_attack() -> AttackMove:
 	var hitbox : AttackHitboxData = AttackHitboxData.new()
 	hitbox.attack = atk
 	hitbox.offset = Vector2(0, 10)
-	hitbox.size = Vector2(20, 10)
+	hitbox.shape_data = RectHitboxShapeData.new(Vector2(20, 10))
 
 	# movement
 	var movement : AttackDashData = AttackDashData.new()
@@ -72,7 +72,7 @@ func create_lunge_attack() -> AttackMove:
 	var hitbox : AttackHitboxData = AttackHitboxData.new()
 	hitbox.attack = atk
 	hitbox.offset = Vector2(0, 10)
-	hitbox.size = Vector2(10, 10)
+	hitbox.shape_data = RectHitboxShapeData.new(Vector2(15, 15))
 
 	# movement
 	var movement : AttackDashData = AttackDashData.new()
@@ -108,7 +108,7 @@ func create_stomp_attack() -> AttackMove:
 	var hitbox : AttackHitboxData = AttackHitboxData.new()
 	hitbox.attack = atk
 	hitbox.offset = Vector2.ZERO
-	hitbox.size = Vector2(25, 25)
+	hitbox.shape_data = CircleHitboxShapeData.new(25)
 
 	# movement
 	var movement : AttackDashData = AttackDashData.new()

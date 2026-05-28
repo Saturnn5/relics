@@ -1,6 +1,9 @@
 class_name AttackHitboxData extends Resource
 
-@export var size : Vector2 = Vector2(4, 4)
+const RectHitboxShapeDataScript := preload("res://GeneralNodes/AttackObjects/AttackShapeResources/rect_hitbox_shape_data.gd")
+
+@export var shape_data : HitboxShapeData = RectHitboxShapeDataScript.new(Vector2(1, 1))
+
 @export var offset : Vector2 = Vector2.ZERO
 
 var attack : Attack

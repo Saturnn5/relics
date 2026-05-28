@@ -6,7 +6,7 @@ func _ready() -> void:
 	area_entered.connect(AreaEntered)
 	pass
 
-func initialize(p_attack : Attack, offset : Vector2, size : Vector2, direction : Vector2):
+func initialize(p_attack : Attack, offset : Vector2, shape_data : HitboxShapeData, direction : Vector2):
 	attack = p_attack
 	
 	if direction != Vector2.ZERO:
@@ -17,9 +17,8 @@ func initialize(p_attack : Attack, offset : Vector2, size : Vector2, direction :
 	position = offset.rotated(rotation - PI / 2)
 	
 	var collider : CollisionShape2D = CollisionShape2D.new()
-	var rect : RectangleShape2D = RectangleShape2D.new()
-	rect.size = size
-	collider.shape = rect
+
+	collider.shape = shape_data.create_shape()
 	collider.debug_color = Color(1,0,0,0.5)
 	# by default, hitboxes check against the player. This disables that
 	# and checks against enemies
