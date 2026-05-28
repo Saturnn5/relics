@@ -6,8 +6,10 @@
 [ext_resource type="Script" uid="uid://lkpngb82lrvq" path="res://Entities/player/Scripts/States/state_idle.gd" id="4_gwnis"]
 [ext_resource type="Script" uid="uid://ow2rrys8j525" path="res://Entities/player/Scripts/States/state_walk.gd" id="5_k53q1"]
 [ext_resource type="Script" uid="uid://l7r0sw6pk6d" path="res://Entities/player/Scripts/States/state_attack.gd" id="6_fhl08"]
+[ext_resource type="Script" uid="uid://cwjk88nfhwhyq" path="res://Entities/player/Scripts/States/state_dash.gd" id="7_twsei"]
 [ext_resource type="PackedScene" uid="uid://cda2808csqd22" path="res://GeneralNodes/HitBox/hit_box.tscn" id="8_q735b"]
 [ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://GeneralNodes/AttackComponent/attack_component.tscn" id="9_kyxaw"]
+[ext_resource type="PackedScene" uid="uid://cwbyllh877bes" path="res://GeneralNodes/MovementComponent/movement_component.tscn" id="9_twsei"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vtle1"]
 size = Vector2(6, 7)
@@ -37,5 +39,10 @@ script = ExtResource("5_k53q1")
 [node name="Attack" type="Node" parent="StateMachine" unique_id=880968950]
 script = ExtResource("6_fhl08")
 
+[node name="Dash" type="Node" parent="StateMachine" unique_id=525381103]
+script = ExtResource("7_twsei")
+
 [node name="AttackComponent" parent="." unique_id=586112353 instance=ExtResource("9_kyxaw")]
 hitbox_scene = ExtResource("8_q735b")
+
+[node name="MovementComponent" parent="." unique_id=42382323 instance=ExtResource("9_twsei")]

@@ -2,9 +2,11 @@ class_name Player extends CharacterBody2D
 
 var cardinal_direction : Vector2 = Vector2.DOWN
 var direction : Vector2 = Vector2.ZERO
+var input_direction : Vector2 = Vector2.DOWN
 
 @onready var state_machine : PlayerStateMachine = $StateMachine
 @onready var attack_component : AttackComponent = $AttackComponent
+@onready var movement_component : MovementComponent = $MovementComponent
 
 signal direction_changed(new_direction: Vector2)
 
@@ -48,12 +50,16 @@ func _process(_delta: float) -> void:
 		Input.get_action_strength("s") - Input.get_action_strength("w")
 	).normalized()
 	
+	if direction != Vector2.ZERO:
+		input_direction = direction
+		
 	SetDirection()
 		
 	pass
 
 
 func _physics_process(_delta):
+	velocity = movement_component.velocity
 	move_and_slide()
 
 

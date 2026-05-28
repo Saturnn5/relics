@@ -4,6 +4,7 @@ class_name State_Attack extends State
 
 @onready var idle : State = $"../Idle"
 @onready var walk : State = $"../Walk"
+@onready var dash : State = $"../Dash"
 
 @onready var attack_component : AttackComponent = $"../../AttackComponent"
 
@@ -33,8 +34,15 @@ func Process(_delta : float) -> State:
 			return walk
 	return null
 
+func Exit() -> void:
+	#queued_attack = false
+	pass
+
 # Input events in current state 
 func HandleInput(_event : InputEvent) -> State:
+	if _event.is_action_pressed("dash"):
+		return dash
+	
 	if _event.is_action_pressed("lmb"):
 		queued_attack = true
 	return null
