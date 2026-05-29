@@ -36,7 +36,7 @@ func _process(delta: float) -> void:
 func dash(direction : Vector2, speed : float) -> void:
 	velocity = direction.normalized() * speed
 
-func dash_to(direction: Vector2, distance: float, duration: float, curve: Curve = null) -> void:
+func attack_dash(direction: Vector2, distance: float, duration: float, curve: Curve = null) -> void:
 	if distance <= 0 or duration <= 0:
 		return
 
@@ -99,4 +99,5 @@ func start_dashing() -> void:
 
 func end_dashing() -> void:
 	is_dashing = false
+	await get_tree().process_frame
 	unlock_movement()

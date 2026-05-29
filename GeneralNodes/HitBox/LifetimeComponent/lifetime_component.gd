@@ -5,6 +5,9 @@ var owner_node : Node
 func _ready() -> void:
 	owner_node = get_parent()
 
+func re_owner(p_owner : Node) -> void:
+	owner_node = p_owner
+
 func start_lifetime(duration : float) -> void:
 	_destroy_after(duration)
 

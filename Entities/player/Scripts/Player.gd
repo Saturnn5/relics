@@ -24,7 +24,6 @@ func _ready() -> void:
 	pass
 
 func create_slash_attack() -> AttackMove:
-
 	# gameplay effect
 	var atk : Attack = Attack.new()
 	atk.damage = 1.0
@@ -55,7 +54,6 @@ func create_slash_attack() -> AttackMove:
 
 
 func create_lunge_attack() -> AttackMove:
-
 	# gameplay effect
 	var atk : Attack = Attack.new()
 	atk.damage = 1.0
@@ -135,7 +133,7 @@ func create_shoot_attack() -> AttackMove:
 
 	# timing
 	var timing : AttackTimingData = AttackTimingData.new()
-	timing.foreswing = 0.3
+	timing.foreswing = 0.15
 	timing.active_time = 0.1
 	timing.backswing = 0.15
 

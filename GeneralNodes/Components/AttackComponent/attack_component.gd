@@ -72,7 +72,7 @@ func start_dash(movement : AttackDashData) -> void:
 	if movement.dash_distance <= 0:
 		return
 
-	player.movement_component.dash_to(
+	player.movement_component.attack_dash(
 		player_direction.normalized(),
 		movement.dash_distance,
 		movement.dash_duration,

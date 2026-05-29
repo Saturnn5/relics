@@ -1,4 +1,4 @@
-class_name AttackMove
+class_name AttackMove extends Resource
 
 var actions : Array[AttackAction] = []
 
