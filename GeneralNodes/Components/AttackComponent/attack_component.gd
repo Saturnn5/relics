@@ -7,22 +7,17 @@ var moves : Array[AttackMove] = []
 
 var current_move : int = 0
 var attacking : bool = false
-var owner_direction : Vector2
+var attack_direction : Vector2 = Vector2.DOWN
 
 @onready var owner_entity : Entity = $".."
 @onready var movement_component : MovementComponent = $"../MovementComponent"
 @onready var attack_spawner : AttackSpawnSystem = $AttackSpawnSystem
 
-func _ready() -> void:
-	owner_entity.direction_changed.connect(update_direction)
-	pass
-
-func update_direction(new_dir : Vector2) -> void:
-	owner_direction = new_dir
-
-func attack() -> void:
-	if attacking or moves.is_empty(): return
+func attack(direction : Vector2) -> void:
+	if attacking or moves.is_empty():
+		return
 	
+	attack_direction = direction
 	attacking = true
 	var move: AttackMove = moves[current_move]
 	await execute_move(move)
@@ -38,6 +33,7 @@ func execute_move(move : AttackMove) -> void:
 		await execute_action(action)
 
 func execute_action(action : AttackAction) -> void:
+	action.initiator = owner_entity
 	if action.dash:
 		if action.dash.lock_movement:
 			movement_component.lock_movement()
@@ -73,7 +69,7 @@ func start_dash(movement : AttackDashData) -> void:
 		return
 
 	owner_entity.movement_component.attack_dash(
-		owner_direction.normalized(),
+		attack_direction.normalized(),
 		movement.dash_distance,
 		movement.dash_duration,
 		movement.dash_curve
@@ -85,5 +81,5 @@ func get_hitbox_scene() -> PackedScene:
 func get_projectile_scene() -> PackedScene:
 	return projectile_scene
 
-func get_owner_direction_normalized() -> Vector2:
-	return owner_direction.normalized()
+func get_attack_direction_normalized() -> Vector2:
+	return attack_direction.normalized()

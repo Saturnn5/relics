@@ -3,7 +3,8 @@ class_name EnemyStateIdle extends State
 @export_category("AI")
 @export var state_duration_min : float = 0.5
 @export var state_duration_max : float = 1.5
-@export var next : State
+
+@onready var wander : State = $"../Wander"
 
 var _timer : float = 0.0
 
@@ -21,7 +22,7 @@ func exit() -> void:
 func process(delta : float) -> State:
 	_timer -= delta
 	if _timer <= 0:
-		return next
+		return wander
 	return null
 
 # called for physics

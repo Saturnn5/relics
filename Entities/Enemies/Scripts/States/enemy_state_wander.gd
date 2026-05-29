@@ -6,7 +6,8 @@ class_name EnemyStateWander extends State
 @export_category("AI")
 @export var state_duration_min : float = 0.5
 @export var state_duration_max : float = 1.5
-@export var next : State
+
+@onready var idle : State = $"../Idle"
 
 var _timer : float = 0.0
 var direction : Vector2
@@ -19,7 +20,6 @@ func enter() -> void:
 	
 	var angle : float = randf_range(0.0, TAU)
 	direction = Vector2(cos(angle), sin(angle))
-	movement_component.dash(direction, wander_speed, dash_duration)
 
 # called on exit state
 func exit() -> void:
@@ -29,7 +29,10 @@ func exit() -> void:
 func process(delta : float) -> State:
 	_timer -= delta
 	if _timer <= 0:
-		return next
+		return idle
+	
+	movement_component.move(direction, delta)
+	
 	return null
 
 # called for physics

@@ -1,19 +1,27 @@
 [gd_scene format=3 uid="uid://4obct3u0iwfc"]
 
-[ext_resource type="Script" uid="uid://hf4kgqnovx51" path="res://Entities/Enemies/Scripts/enemy.gd" id="1_0ae7n"]
+[ext_resource type="Script" uid="uid://hf4kgqnovx51" path="res://Entities/Enemies/Scripts/slime.gd" id="1_0ae7n"]
 [ext_resource type="Texture2D" uid="uid://dqdkejvubto8g" path="res://Entities/Enemies/Slime/slime_temp.png" id="1_hsbk2"]
 [ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://Entities/Entity/Scripts/entity_state_machine.gd" id="3_pidip"]
 [ext_resource type="Script" uid="uid://c5vrj5g326pvc" path="res://Entities/Enemies/Scripts/States/enemy_state_idle.gd" id="4_qsqqn"]
 [ext_resource type="Script" uid="uid://ofccie6bniwo" path="res://Entities/Enemies/Scripts/States/enemy_state_wander.gd" id="5_2osmb"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="6_pidip"]
 [ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/Components/HealthComponent/health_component.tscn" id="7_w0y6s"]
+[ext_resource type="Script" uid="uid://6ivdxa5yiml5" path="res://Entities/Enemies/Scripts/States/enemy_state_attack.gd" id="7_yd57g"]
 [ext_resource type="PackedScene" uid="uid://cwbyllh877bes" path="res://GeneralNodes/Components/MovementComponent/movement_component.tscn" id="8_w0y6s"]
+[ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://GeneralNodes/Components/AttackComponent/attack_component.tscn" id="9_ces4k"]
+[ext_resource type="PackedScene" uid="uid://cda2808csqd22" path="res://GeneralNodes/HitBox/hit_box.tscn" id="10_blurb"]
+[ext_resource type="PackedScene" uid="uid://c52wghsdedh13" path="res://GeneralNodes/Projectile/projectile.tscn" id="11_yd57g"]
+[ext_resource type="Script" uid="uid://b2r4rng2nkm2f" path="res://Entities/Enemies/Scripts/Components/detection_component.gd" id="12_blurb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
-size = Vector2(10, 4)
+size = Vector2(12, 5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pidip"]
-size = Vector2(6.6389036, 5.33936)
+size = Vector2(7.9681253, 6.6732945)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ces4k"]
+radius = 26.0
 
 [node name="Slime" type="CharacterBody2D" unique_id=1647506384]
 collision_layer = 256
@@ -24,30 +32,45 @@ entity_type = 1
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=603365388]
 texture = ExtResource("1_hsbk2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=724031355]
-position = Vector2(0, 2)
+[node name="CollisionHitbox" type="CollisionShape2D" parent="." unique_id=724031355]
+position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_hsbk2")
+
+[node name="HurtBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("6_pidip")]
+scale = Vector2(0.99999994, 0.99999994)
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1392705197]
+position = Vector2(-0.0022610982, 2.5002272)
+scale = Vector2(1.5060005, 0.75000024)
+shape = SubResource("RectangleShape2D_pidip")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1614062728]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=145813721]
+shape = SubResource("CircleShape2D_ces4k")
 
 [node name="StateMachine" type="Node" parent="." unique_id=447571790]
 script = ExtResource("3_pidip")
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=2108300350 node_paths=PackedStringArray("next")]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=2108300350]
 script = ExtResource("4_qsqqn")
-next = NodePath("../Wander")
 
-[node name="Wander" type="Node" parent="StateMachine" unique_id=2028979301 node_paths=PackedStringArray("next")]
+[node name="Wander" type="Node" parent="StateMachine" unique_id=2028979301]
 script = ExtResource("5_2osmb")
-next = NodePath("../Idle")
 
-[node name="HurtBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("6_pidip")]
-health_component = NodePath("../HealthComponent")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1392705197]
-position = Vector2(-0.0009042842, 2.0000007)
-scale = Vector2(1.5060003, 0.7500001)
-shape = SubResource("RectangleShape2D_pidip")
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1141885409]
+script = ExtResource("7_yd57g")
 
 [node name="HealthComponent" parent="." unique_id=651747220 instance=ExtResource("7_w0y6s")]
 max_health = 3.0
 
 [node name="MovementComponent" parent="." unique_id=42382323 instance=ExtResource("8_w0y6s")]
+
+[node name="AttackComponent" parent="." unique_id=586112353 instance=ExtResource("9_ces4k")]
+hitbox_scene = ExtResource("10_blurb")
+projectile_scene = ExtResource("11_yd57g")
+
+[node name="DetectionComponent" type="Node2D" parent="." unique_id=573982282 node_paths=PackedStringArray("detection_area")]
+script = ExtResource("12_blurb")
+detection_area = NodePath("../DetectionArea")

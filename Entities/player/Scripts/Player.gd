@@ -15,7 +15,6 @@ func _ready() -> void:
 	attack_component.moves.append(slash)
 	attack_component.moves.append(lunge)
 	attack_component.moves.append(stomp)
-	pass
 
 func create_slash_attack() -> AttackMove:
 	# gameplay effect
@@ -146,7 +145,7 @@ func create_shoot_attack() -> AttackMove:
 	
 	var move_dat : AttackMovementData = AttackMovementData.new()
 	move_dat.movement_type = AttackMovementData.MovementType.LINEAR
-	move_dat.speed = 100.0
+	move_dat.speed = 200.0
 	move_dat.duration = 1.0
 	
 	action.movement = move_dat

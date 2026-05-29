@@ -23,7 +23,7 @@ var is_dead: bool = false
 
 func _ready() -> void:
 	if state_machine != null:
-		state_machine.initalize()
+		state_machine.initialize()
 
 func _physics_process(_delta):
 	velocity = movement_component.velocity

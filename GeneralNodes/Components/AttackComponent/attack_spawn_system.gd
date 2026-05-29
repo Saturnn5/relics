@@ -23,7 +23,7 @@ func _spawn_static_hitbox(action : AttackAction) -> HittingBox:
 	
 	hitbox.initialize(
 		action,
-		attack_component.get_owner_direction_normalized()
+		attack_component.get_attack_direction_normalized()
 	)
 	
 	return hitbox
@@ -35,7 +35,7 @@ func _spawn_projectile(action : AttackAction) -> HittingBox:
 	
 	projectile.initialize(
 		action,
-		attack_component.get_owner_direction_normalized()
+		attack_component.get_attack_direction_normalized()
 	)
 
 	# configure hitbox
@@ -43,14 +43,14 @@ func _spawn_projectile(action : AttackAction) -> HittingBox:
 
 	hitbox.initialize(
 		action,
-		attack_component.get_owner_direction_normalized()
+		attack_component.get_attack_direction_normalized()
 	)
 
 	# configure movement
 	var move : ProjectileMovementComponent = projectile.get_node("ProjectileMovementComponent")
 
 	move.setup(
-		attack_component.get_owner_direction_normalized(),
+		attack_component.get_attack_direction_normalized(),
 		action.movement
 	)
 	

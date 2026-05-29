@@ -18,7 +18,7 @@ func initialize() -> void:
 	if states.size() > 0:
 		change_state(states[0])
 		process_mode = Node.PROCESS_MODE_INHERIT
-
+	
 func _process(delta: float) -> void:
 	if current_state == null:
 		return

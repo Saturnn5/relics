@@ -1,5 +1,6 @@
 class_name AttackAction extends Resource
 
+var initiator : Entity
 var timing : AttackTimingData
 var hitbox : AttackHitboxData
 var dash : AttackDashData
