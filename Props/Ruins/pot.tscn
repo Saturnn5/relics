@@ -4,20 +4,35 @@
 [ext_resource type="Script" uid="uid://cvf0y4t8cfn6m" path="res://Props/Ruins/pot.gd" id="1_uk6y6"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="2_ockub"]
 [ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/Components/HealthComponent/health_component.tscn" id="4_50rgx"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uk6y6"]
-size = Vector2(7.9972777, 6.0002213)
+[ext_resource type="PackedScene" uid="uid://cwbyllh877bes" path="res://GeneralNodes/Components/MovementComponent/movement_component.tscn" id="5_7yto0"]
+[ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://Entities/Entity/Scripts/entity_state_machine.gd" id="6_605ef"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_50rgx"]
 size = Vector2(7.9972777, 6.0020285)
 
-[node name="Pot" type="Node2D" unique_id=762905893]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uk6y6"]
+size = Vector2(7.9972777, 6.0002213)
+
+[node name="Pot" type="CharacterBody2D" unique_id=1015731849]
+collision_layer = 256
+collision_mask = 16
 script = ExtResource("1_uk6y6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=904405815]
 texture = ExtResource("1_tl0hh")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1059026457]
+position = Vector2(-0.0009039869, 4)
+scale = Vector2(1.0000013, 1.0000013)
+shape = SubResource("RectangleShape2D_50rgx")
+
+[node name="StateMachine" type="Node" parent="." unique_id=252017584]
+script = ExtResource("6_605ef")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=11801494]
+
 [node name="HurtBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("2_ockub")]
+scale = Vector2(0.99999994, 0.99999994)
 health_component = NodePath("../HealthComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=598072386]
@@ -25,14 +40,7 @@ position = Vector2(-0.0018068821, 4.000118)
 scale = Vector2(1.0000023, 1.0000023)
 shape = SubResource("RectangleShape2D_uk6y6")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1241472969]
-collision_layer = 16
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1059026457]
-position = Vector2(-0.0009039869, 4)
-scale = Vector2(1.0000013, 1.0000013)
-shape = SubResource("RectangleShape2D_50rgx")
-
 [node name="HealthComponent" parent="." unique_id=651747220 instance=ExtResource("4_50rgx")]
 max_health = 1.0
+
+[node name="MovementComponent" parent="." unique_id=42382323 instance=ExtResource("5_7yto0")]
