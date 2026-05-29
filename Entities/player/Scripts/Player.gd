@@ -1,19 +1,13 @@
-class_name Player extends CharacterBody2D
+class_name Player extends Entity
 
-var cardinal_direction : Vector2 = Vector2.DOWN
-var direction : Vector2 = Vector2.ZERO
 var input_direction : Vector2 = Vector2.DOWN
 
-@onready var state_machine : PlayerStateMachine = $StateMachine
 @onready var attack_component : AttackComponent = $AttackComponent
-@onready var movement_component : MovementComponent = $MovementComponent
-
-signal direction_changed(new_direction: Vector2)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	PlayerManager.player = self
-	state_machine.Initialize(self)
+	state_machine.initialize()
 	
 	var slash: AttackMove = create_shoot_attack()
 	var lunge: AttackMove = create_lunge_attack()

@@ -1,32 +1,34 @@
-class_name State_Idle extends State
+class_name StateIdle extends State
 
 @onready var walk : State = $"../Walk"
 @onready var attack : State = $"../Attack"
 @onready var dash : State = $"../Dash"
 
+@onready var movement_component : MovementComponent = $"../../MovementComponent"
+
 # What happens when the state is entered
-func Enter() -> void:
+func enter() -> void:
 	pass
 
 # What happens when the state is exited
-func Exit() -> void:
+func exit() -> void:
 	pass
 
 # Happens during the _process update in current state
-func Process(_delta : float) -> State:
-	if player.direction != Vector2.ZERO:
+func process(_delta : float) -> State:
+	if movement_component.owner_entity.direction != Vector2.ZERO:
 		return walk
 	
-	player.velocity = Vector2.ZERO
+	movement_component.velocity = Vector2.ZERO
 	
 	return null
 	
 # Phsics process update in current state
-func Physics(_delta : float) -> State:
+func physics(_delta : float) -> State:
 	return null
 	
 # Input events in current state 
-func HandleInput(_event : InputEvent) -> State:
+func handle_input(_event : InputEvent) -> State:
 	if _event.is_action_pressed("dash"):
 		return dash
 		

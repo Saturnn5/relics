@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://4obct3u0iwfc"]
+
+[ext_resource type="Script" uid="uid://hf4kgqnovx51" path="res://Entities/Enemies/Scripts/enemy.gd" id="1_0ae7n"]
+[ext_resource type="Texture2D" uid="uid://dqdkejvubto8g" path="res://Entities/Enemies/Slime/slime_temp.png" id="1_hsbk2"]
+[ext_resource type="Script" uid="uid://bhy3ckniqyaiw" path="res://Entities/Entity/Scripts/entity_state_machine.gd" id="3_pidip"]
+[ext_resource type="Script" uid="uid://c5vrj5g326pvc" path="res://Entities/Enemies/Scripts/States/enemy_state_idle.gd" id="4_qsqqn"]
+[ext_resource type="Script" uid="uid://ofccie6bniwo" path="res://Entities/Enemies/Scripts/States/enemy_state_wander.gd" id="5_2osmb"]
+[ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="6_pidip"]
+[ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/Components/HealthComponent/health_component.tscn" id="7_w0y6s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
+size = Vector2(10, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pidip"]
+size = Vector2(6.6389036, 5.33936)
+
+[node name="Slime" type="CharacterBody2D" unique_id=1647506384]
+collision_layer = 256
+collision_mask = 16
+script = ExtResource("1_0ae7n")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=603365388]
+texture = ExtResource("1_hsbk2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=724031355]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_hsbk2")
+
+[node name="EnemyStateMachine" type="Node" parent="." unique_id=447571790]
+script = ExtResource("3_pidip")
+
+[node name="Idle" type="Node" parent="EnemyStateMachine" unique_id=2108300350 node_paths=PackedStringArray("next")]
+script = ExtResource("4_qsqqn")
+next = NodePath("../Wander")
+
+[node name="Wander" type="Node" parent="EnemyStateMachine" unique_id=2028979301 node_paths=PackedStringArray("next")]
+script = ExtResource("5_2osmb")
+next = NodePath("../Idle")
+
+[node name="HurtBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("6_pidip")]
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1392705197]
+position = Vector2(-0.0009042842, 2.0000007)
+scale = Vector2(1.5060003, 0.7500001)
+shape = SubResource("RectangleShape2D_pidip")
+
+[node name="HealthComponent" parent="." unique_id=651747220 instance=ExtResource("7_w0y6s")]
+max_health = 3.0

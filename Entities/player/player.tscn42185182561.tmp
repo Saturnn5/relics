@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://ccw7ey24w5n6m"]
+
+[ext_resource type="Script" uid="uid://bgmqubk55ot0f" path="res://Entities/player/Scripts/player.gd" id="1_4ntmi"]
+[ext_resource type="Texture2D" uid="uid://c33k1hlf1nf03" path="res://Entities/player/Sprites/nator_temp.png" id="2_od3ui"]
+[ext_resource type="Script" uid="uid://d3vj1v1wxows6" path="res://Entities/player/Scripts/player_state_machine.gd" id="3_btcbx"]
+[ext_resource type="Script" uid="uid://lkpngb82lrvq" path="res://Entities/player/Scripts/States/state_idle.gd" id="4_gwnis"]
+[ext_resource type="Script" uid="uid://ow2rrys8j525" path="res://Entities/player/Scripts/States/state_walk.gd" id="5_k53q1"]
+[ext_resource type="Script" uid="uid://l7r0sw6pk6d" path="res://Entities/player/Scripts/States/state_attack.gd" id="6_fhl08"]
+[ext_resource type="Script" uid="uid://cwjk88nfhwhyq" path="res://Entities/player/Scripts/States/state_dash.gd" id="7_twsei"]
+[ext_resource type="PackedScene" uid="uid://cda2808csqd22" path="res://GeneralNodes/HitBox/hit_box.tscn" id="8_q735b"]
+[ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://GeneralNodes/Components/AttackComponent/attack_component.tscn" id="9_kyxaw"]
+[ext_resource type="PackedScene" uid="uid://cwbyllh877bes" path="res://GeneralNodes/Components/MovementComponent/movement_component.tscn" id="9_twsei"]
+[ext_resource type="PackedScene" uid="uid://c52wghsdedh13" path="res://GeneralNodes/Projectile/projectile.tscn" id="10_2xrie"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vtle1"]
+size = Vector2(6, 7)
+
+[node name="Player" type="CharacterBody2D" unique_id=1545965387]
+collision_mask = 272
+script = ExtResource("1_4ntmi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=922458184]
+position = Vector2(0, -2.3841858e-07)
+texture = ExtResource("2_od3ui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1136959966]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_vtle1")
+debug_color = Color(0.65882355, 0.003921569, 0.9882353, 0.41960785)
+
+[node name="StateMachine" type="Node" parent="." unique_id=1187794442]
+script = ExtResource("3_btcbx")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=580192971]
+script = ExtResource("4_gwnis")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=1780353056]
+script = ExtResource("5_k53q1")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=880968950]
+script = ExtResource("6_fhl08")
+
+[node name="Dash" type="Node" parent="StateMachine" unique_id=525381103]
+script = ExtResource("7_twsei")
+
+[node name="AttackComponent" parent="." unique_id=586112353 instance=ExtResource("9_kyxaw")]
+hitbox_scene = ExtResource("8_q735b")
+projectile_scene = ExtResource("10_2xrie")
+
+[node name="MovementComponent" parent="." unique_id=42382323 instance=ExtResource("9_twsei")]

@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://d2mymcb382px1"]
 
 [ext_resource type="Script" uid="uid://dyhs2tllfqqxv" path="res://Entities/Entity/entity.gd" id="1_l30ss"]
-[ext_resource type="Script" uid="uid://bhy3ckniqyaiw" path="res://Entities/Entity/Scripts/entity_state_machine.gd" id="2_tfxal"]
+[ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://Entities/Entity/Scripts/entity_state_machine.gd" id="2_tfxal"]
+[ext_resource type="PackedScene" uid="uid://cwbyllh877bes" path="res://GeneralNodes/Components/MovementComponent/movement_component.tscn" id="3_8t2a1"]
 
 [node name="Entity" type="Node2D" unique_id=666498363]
 script = ExtResource("1_l30ss")
 
 [node name="StateMachine" type="Node" parent="." unique_id=257995118]
 script = ExtResource("2_tfxal")
+
+[node name="MovementComponent" parent="." unique_id=42382323 instance=ExtResource("3_8t2a1")]

@@ -7,18 +7,18 @@ var moves : Array[AttackMove] = []
 
 var current_move : int = 0
 var attacking : bool = false
-var player_direction : Vector2
+var owner_direction : Vector2
 
-@onready var player : Player = $".."
+@onready var owner_entity : Entity = $".."
 @onready var movement_component : MovementComponent = $"../MovementComponent"
 @onready var attack_spawner : AttackSpawnSystem = $AttackSpawnSystem
 
 func _ready() -> void:
-	player.direction_changed.connect(update_direction)
+	owner_entity.direction_changed.connect(update_direction)
 	pass
 
 func update_direction(new_dir : Vector2) -> void:
-	player_direction = new_dir
+	owner_direction = new_dir
 
 func attack() -> void:
 	if attacking or moves.is_empty(): return
@@ -72,8 +72,8 @@ func start_dash(movement : AttackDashData) -> void:
 	if movement.dash_distance <= 0:
 		return
 
-	player.movement_component.attack_dash(
-		player_direction.normalized(),
+	owner_entity.movement_component.attack_dash(
+		owner_direction.normalized(),
 		movement.dash_distance,
 		movement.dash_duration,
 		movement.dash_curve
@@ -85,5 +85,5 @@ func get_hitbox_scene() -> PackedScene:
 func get_projectile_scene() -> PackedScene:
 	return projectile_scene
 
-func get_player_direction_normalized() -> Vector2:
-	return player_direction.normalized()
+func get_owner_direction_normalized() -> Vector2:
+	return owner_direction.normalized()

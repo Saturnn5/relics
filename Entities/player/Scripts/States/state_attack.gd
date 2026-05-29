@@ -10,14 +10,14 @@ class_name StateAttack extends State
 var queued_attack : bool = false
 
 # What happens when the state is entered
-func Enter() -> void:
+func enter() -> void:
 	queued_attack = false
 	attack_component.attack()
 	movement_component.start_attacking()
 	pass
 
 # Happens during the _process update in current state
-func Process(_delta : float) -> State:
+func process(_delta : float) -> State:
 	# queue combo input
 	if !attack_component.attacking:
 		if queued_attack:
@@ -25,19 +25,19 @@ func Process(_delta : float) -> State:
 			queued_attack = false
 			return null
 		
-		if player.direction == Vector2.ZERO:
+		if attack_component.get_owner_direction_normalized() == Vector2.ZERO:
 			return idle
 		else:
 			return walk
 	return null
 
-func Exit() -> void:
+func exit() -> void:
 	queued_attack = false
 	movement_component.end_attacking()
 	pass
 
 # Input events in current state 
-func HandleInput(_event : InputEvent) -> State:
+func handleInput(_event : InputEvent) -> State:
 	if _event.is_action_pressed("dash"):
 		return dash
 	

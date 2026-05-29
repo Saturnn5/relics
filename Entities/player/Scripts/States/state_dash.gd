@@ -4,24 +4,25 @@ class_name StateDash extends State
 @export var dash_duration : float = 0.15
 
 @onready var walk : State = $"../Walk"
+@onready var movement_component : MovementComponent = $"../../MovementComponent"
 
 var timer : float
 
-func Enter() -> void:
-	player.movement_component.start_dashing()
+func enter() -> void:
+	movement_component.start_dashing()
 	
 	timer = dash_duration
 	
-	player.movement_component.dash(
-		player.input_direction,
+	movement_component.dash(
+		movement_component.owner_entity.direction,
 		dash_speed
 	)
 
-func Exit() -> void:
-	player.movement_component.end_dashing()
+func exit() -> void:
+	movement_component.end_dashing()
 
 
-func Process(delta : float) -> State:
+func process(delta : float) -> State:
 	timer -= delta
 
 	if timer <= 0.0:

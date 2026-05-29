@@ -9,28 +9,28 @@ class_name StateWalk extends State
 @onready var movement_component : MovementComponent = $"../../MovementComponent"
 
 # What happens when the state is entered
-func Enter() -> void:
+func enter() -> void:
 	pass
 
 # What happens when the state is exited
-func Exit() -> void:
+func exit() -> void:
 	pass
 
 # Happens during the _process update in current state
-func Process(delta : float) -> State:
-	if player.direction == Vector2.ZERO:
+func process(delta : float) -> State:
+	if movement_component.owner_entity.direction == Vector2.ZERO:
 		return idle;
 	
-	movement_component.move(player.direction, delta)
+	movement_component.move(movement_component.owner_entity.direction, delta)
 	
 	return null
 	
 # Phsics process update in current state
-func Physics(_delta : float) -> State:
+func physics(_delta : float) -> State:
 	return null
 	
 # Input events in current state 
-func HandleInput(_event : InputEvent) -> State:
+func handle_input(_event : InputEvent) -> State:
 	if _event.is_action_pressed("dash"):
 		return dash
 

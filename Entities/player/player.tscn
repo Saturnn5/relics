@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ccw7ey24w5n6m"]
 
-[ext_resource type="Script" uid="uid://bgmqubk55ot0f" path="res://Entities/player/Scripts/Player.gd" id="1_4ntmi"]
+[ext_resource type="Script" uid="uid://bgmqubk55ot0f" path="res://Entities/player/Scripts/player.gd" id="1_4ntmi"]
 [ext_resource type="Texture2D" uid="uid://c33k1hlf1nf03" path="res://Entities/player/Sprites/nator_temp.png" id="2_od3ui"]
-[ext_resource type="Script" uid="uid://d3vj1v1wxows6" path="res://Entities/player/Scripts/player_state_machine.gd" id="3_btcbx"]
+[ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://Entities/Entity/Scripts/entity_state_machine.gd" id="3_2xrie"]
 [ext_resource type="Script" uid="uid://lkpngb82lrvq" path="res://Entities/player/Scripts/States/state_idle.gd" id="4_gwnis"]
 [ext_resource type="Script" uid="uid://ow2rrys8j525" path="res://Entities/player/Scripts/States/state_walk.gd" id="5_k53q1"]
 [ext_resource type="Script" uid="uid://l7r0sw6pk6d" path="res://Entities/player/Scripts/States/state_attack.gd" id="6_fhl08"]
@@ -29,7 +29,7 @@ shape = SubResource("RectangleShape2D_vtle1")
 debug_color = Color(0.65882355, 0.003921569, 0.9882353, 0.41960785)
 
 [node name="StateMachine" type="Node" parent="." unique_id=1187794442]
-script = ExtResource("3_btcbx")
+script = ExtResource("3_2xrie")
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=580192971]
 script = ExtResource("4_gwnis")

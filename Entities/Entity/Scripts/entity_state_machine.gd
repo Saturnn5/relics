@@ -1,11 +1,53 @@
-extends Node
+class_name EntityStateMachine extends Node
 
+var states: Array[State] = []
 
-# Called when the node enters the scene tree for the first time.
+var previous_state: State
+var current_state: State
+
 func _ready() -> void:
-	pass # Replace with function body.
+	process_mode = Node.PROCESS_MODE_DISABLED
 
+func initialize() -> void:
+	states.clear()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+	for child in get_children():
+		if child is State:
+			states.append(child)
+
+	if states.size() > 0:
+		change_state(states[0])
+		process_mode = Node.PROCESS_MODE_INHERIT
+
 func _process(delta: float) -> void:
-	pass
+	if current_state == null:
+		return
+
+	change_state(current_state.process(delta))
+
+func _physics_process(delta: float) -> void:
+	if current_state == null:
+		return
+
+	change_state(current_state.physics(delta))
+
+func _unhandled_input(event: InputEvent) -> void:
+	if current_state == null:
+		return
+
+	change_state(current_state.handle_input(event))
+
+func change_state(new_state: State) -> void:
+	if new_state == null:
+		return
+
+	if new_state == current_state:
+		return
+
+	if current_state:
+		current_state.exit()
+
+	previous_state = current_state
+	current_state = new_state
+
+	current_state.enter()

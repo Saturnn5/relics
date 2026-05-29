@@ -5,13 +5,14 @@ class_name MovementComponent extends Node
 @export var friction : float = 18.0
 
 var velocity : Vector2 = Vector2.ZERO
+var dash_timer : float = 0.0
 
 var is_locked : bool = false
 var is_attacking : bool = false
 var do_move : bool = true
 var is_dashing : bool = false
 
-@onready var player : CharacterBody2D = $".."
+@onready var owner_entity : Entity = $".."
 
 func move(direction : Vector2, delta : float) -> void:
 	if is_locked == true:
@@ -25,15 +26,22 @@ func move(direction : Vector2, delta : float) -> void:
 	)
 
 func _process(delta: float) -> void:
-	if is_dashing:
-		is_locked = true
+	if dash_timer > 0:
+		dash_timer -= delta
+		if dash_timer <= 0:
+			is_dashing = false
+			unlock_movement()
+		return
+	
 	if is_attacking:
 		velocity -= velocity * friction * delta / 4
 		return
-	if (player.direction == Vector2.ZERO && is_locked == false) || !do_move:
+	if (owner_entity.direction == Vector2.ZERO && !is_locked) || !do_move:
 		velocity -= velocity * friction * delta
 
-func dash(direction : Vector2, speed : float) -> void:
+func dash(direction : Vector2, speed : float, duration : float = 0.2) -> void:
+	start_dashing()
+	dash_timer = duration
 	velocity = direction.normalized() * speed
 
 func attack_dash(direction: Vector2, distance: float, duration: float, curve: Curve = null) -> void:
@@ -66,7 +74,7 @@ func attack_dash(direction: Vector2, distance: float, duration: float, curve: Cu
 
 		var motion : Vector2 = direction * frame_distance
 
-		var collision := player.move_and_collide(motion)
+		var collision := owner_entity.move_and_collide(motion)
 
 		if collision:
 			break
