@@ -3,7 +3,6 @@ class_name DetectionComponent extends Node
 var target : Entity = null
 
 @export var detection_area : Area2D
-@onready var attack : State = $"../StateMachine/Attack"
 @onready var state_machine : EntityStateMachine = $"../StateMachine"
 
 func _ready():
@@ -13,7 +12,7 @@ func _ready():
 func _on_body_entered(body):
 	if body is Entity:
 		target = body
-		state_machine.change_state(attack)
+		state_machine.switch_state(StateType.Type.ATTACK)
 
 func _on_body_exited(body):
 	if body == target:

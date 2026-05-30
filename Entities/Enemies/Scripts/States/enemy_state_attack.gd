@@ -13,6 +13,9 @@ class_name EnemyStateAttack extends State
 @export var pause_time_max : float = 0.75
 @export var pause_time : float = 0.0
 
+func _ready() -> void:
+	state_type = StateType.Type.ATTACK
+
 # What happens when the state is entered
 func enter() -> void:
 	if !detection_component.has_target():
@@ -23,7 +26,7 @@ func enter() -> void:
 	pass
 
 # Happens during the _process update in current state
-func process(_delta : float) -> State:
+func process(_delta : float) -> int:
 	if !attack_component.attacking:
 		if detection_component.has_target():
 			pause_time += _delta
@@ -32,10 +35,8 @@ func process(_delta : float) -> State:
 		else:
 			search_time += _delta
 			if search_time > search_time_max:
-				return idle
-			
-			return
-	return null
+				return StateType.Type.IDLE
+	return StateType.Type.NULL
 
 func exit() -> void:
 	movement_component.end_attacking()

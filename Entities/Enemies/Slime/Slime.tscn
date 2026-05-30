@@ -61,6 +61,10 @@ script = ExtResource("5_2osmb")
 
 [node name="Attack" type="Node" parent="StateMachine" unique_id=1141885409]
 script = ExtResource("7_yd57g")
+search_time_max = null
+search_time = null
+pause_time_max = null
+pause_time = null
 
 [node name="HealthComponent" parent="." unique_id=651747220 instance=ExtResource("7_w0y6s")]
 max_health = 3.0

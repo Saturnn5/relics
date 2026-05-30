@@ -1,53 +1,61 @@
 class_name EntityStateMachine extends Node
 
-var states: Array[State] = []
+var states : Dictionary = {}
+var current_state : State
 
-var previous_state: State
-var current_state: State
+@export var starting_state : StateType.Type = StateType.Type.IDLE
 
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_DISABLED
+	_collect_states()
+	initialize(starting_state)
 
-func initialize() -> void:
-	states.clear()
-
+func _collect_states() -> void:
 	for child in get_children():
 		if child is State:
-			states.append(child)
+			states[child.state_type] = child
+			#child.state_machine = self
 
-	if states.size() > 0:
-		change_state(states[0])
-		process_mode = Node.PROCESS_MODE_INHERIT
-	
+func initialize(start_state_type : int) -> void:
+	var start_state : State = states.get(start_state_type)
+
+	if start_state == null:
+		push_error("Invalid start state")
+		return
+
+	current_state = start_state
+	current_state.enter()
+
 func _process(delta: float) -> void:
 	if current_state == null:
 		return
 
-	change_state(current_state.process(delta))
+	var next_type := current_state.process(delta)
+
+	if next_type != StateType.Type.NULL:
+		switch_state(next_type)
 
 func _physics_process(delta: float) -> void:
 	if current_state == null:
 		return
 
-	change_state(current_state.physics(delta))
+	current_state.physics(delta)
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if current_state == null:
 		return
 
-	change_state(current_state.handle_input(event))
+	current_state.handle_input(event)
 
-func change_state(new_state: State) -> void:
-	if new_state == null:
+func switch_state(next_type : int) -> void:
+	if not states.has(next_type):
+		push_warning("State not found: %s" % next_type)
 		return
 
-	if new_state == current_state:
+	var next_state : State = states[next_type]
+
+	if next_state == current_state:
 		return
 
-	if current_state:
-		current_state.exit()
-
-	previous_state = current_state
-	current_state = new_state
-
+	current_state.exit()
+	current_state = next_state
 	current_state.enter()

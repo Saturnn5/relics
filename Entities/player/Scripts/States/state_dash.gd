@@ -3,10 +3,12 @@ class_name StateDash extends State
 @export var dash_speed : float = 200.0
 @export var dash_duration : float = 0.15
 
-@onready var walk : State = $"../Walk"
 @onready var movement_component : MovementComponent = $"../../MovementComponent"
 
 var timer : float
+
+func _ready() -> void:
+	state_type = StateType.Type.DASH
 
 func enter() -> void:
 	movement_component.start_dashing()
@@ -21,11 +23,10 @@ func enter() -> void:
 func exit() -> void:
 	movement_component.end_dashing()
 
-
-func process(delta : float) -> State:
+func process(delta : float) -> int:
 	timer -= delta
 
 	if timer <= 0.0:
-		return walk
+		return StateType.Type.WALK
 
-	return null
+	return StateType.Type.NULL

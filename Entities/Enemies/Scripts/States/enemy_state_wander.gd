@@ -14,6 +14,9 @@ var direction : Vector2
 
 @onready var movement_component : MovementComponent = $"../../MovementComponent"
 
+func _ready() -> void:
+	state_type = StateType.Type.WALK
+
 # called on enter state
 func enter() -> void:
 	_timer = randf_range(state_duration_min, state_duration_max)
@@ -21,20 +24,12 @@ func enter() -> void:
 	var angle : float = randf_range(0.0, TAU)
 	direction = Vector2(cos(angle), sin(angle))
 
-# called on exit state
-func exit() -> void:
-	pass
-
 # called every update
-func process(delta : float) -> State:
+func process(delta : float) -> int:
 	_timer -= delta
 	if _timer <= 0:
-		return idle
+		return StateType.Type.IDLE
 	
 	movement_component.move(direction, delta)
 	
-	return null
-
-# called for physics
-func physics(_delta : float) -> State:
-	return null
+	return StateType.Type.NULL

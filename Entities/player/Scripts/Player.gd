@@ -7,7 +7,7 @@ var input_direction : Vector2 = Vector2.DOWN
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	PlayerManager.player = self
-	state_machine.initialize()
+	state_machine.initialize(StateType.Type.IDLE)
 	
 	var slash: AttackMove = create_shoot_attack()
 	var lunge: AttackMove = create_lunge_attack()

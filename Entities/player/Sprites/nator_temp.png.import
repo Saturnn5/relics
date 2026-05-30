@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c33k1hlf1nf03"
-path="res://.godot/imported/nator_temp.png-58a41c18e5f5c5d7d8fc1c9b826cbbd8.ctex"
+path="res://.godot/imported/nator_temp.png-0aec9c3c2efccf8a6932d225e5ab6809.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Entities/player/Sprites/nator_temp.png"
-dest_files=["res://.godot/imported/nator_temp.png-58a41c18e5f5c5d7d8fc1c9b826cbbd8.ctex"]
+source_file="res://Entities/Player/Sprites/nator_temp.png"
+dest_files=["res://.godot/imported/nator_temp.png-0aec9c3c2efccf8a6932d225e5ab6809.ctex"]
 
 [params]
 

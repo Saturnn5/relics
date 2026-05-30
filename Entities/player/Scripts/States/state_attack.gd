@@ -1,15 +1,14 @@
 class_name StateAttack extends State
 
-@onready var idle : State = $"../Idle"
-@onready var walk : State = $"../Walk"
-@onready var dash : State = $"../Dash"
+var queued_attack : bool = false
 
 @onready var attack_component : AttackComponent = $"../../AttackComponent"
 @onready var movement_component : MovementComponent = $"../../MovementComponent"
 
 @onready var owner_entity : Entity = $"../.."
 
-var queued_attack : bool = false
+func _ready() -> void:
+	state_type = StateType.Type.ATTACK
 
 # What happens when the state is entered
 func enter() -> void:
@@ -19,34 +18,29 @@ func enter() -> void:
 	pass
 
 # Happens during the _process update in current state
-func process(_delta : float) -> State:
+func process(_delta : float) -> int:
+	if action_buffer.consume(Action.Type.DASH):
+		return StateType.Type.DASH
+	
+	if action_buffer.consume(Action.Type.ATTACK):
+		queued_attack = true
+
 	# queue combo input
 	if !attack_component.attacking:
 		if queued_attack:
 			do_attack()
 			queued_attack = false
-			return null
-		
+			return StateType.Type.NULL
 		if attack_component.get_attack_direction_normalized() == Vector2.ZERO:
-			return idle
+			return StateType.Type.IDLE
 		else:
-			return walk
-	return null
+			return StateType.Type.WALK
+	return StateType.Type.NULL
 
 func exit() -> void:
 	queued_attack = false
 	movement_component.end_attacking()
 	pass
 
-# Input events in current state 
-func handleInput(_event : InputEvent) -> State:
-	if _event.is_action_pressed("dash"):
-		return dash
-	
-	if _event.is_action_pressed("lmb"):
-		queued_attack = true
-	return null
-
 func do_attack() -> void:
-	var dir: Vector2 = (get_viewport().get_mouse_position() - owner_entity.global_position).normalized()
-	attack_component.attack(dir)
+	attack_component.attack(action_buffer.aim_direction)
