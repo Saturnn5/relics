@@ -1,35 +1,18 @@
 class_name EnemyStateWander extends State
 
-@export var wander_speed : float = 20.0
-@export var dash_duration : float = 0.5
-
-@export_category("AI")
-@export var state_duration_min : float = 0.5
-@export var state_duration_max : float = 1.5
-
-@onready var idle : State = $"../Idle"
-
-var _timer : float = 0.0
-var direction : Vector2
-
 @onready var movement_component : MovementComponent = $"../../MovementComponent"
 
-func _ready() -> void:
+func _ready():
 	state_type = StateType.Type.WALK
 
-# called on enter state
-func enter() -> void:
-	_timer = randf_range(state_duration_min, state_duration_max)
-	
-	var angle : float = randf_range(0.0, TAU)
-	direction = Vector2(cos(angle), sin(angle))
+func process(delta: float) -> int:
+	movement_component.move(
+		action_buffer.move_direction,
+		delta
+	)
 
-# called every update
-func process(delta : float) -> int:
-	_timer -= delta
-	if _timer <= 0:
-		return StateType.Type.IDLE
-	
-	movement_component.move(direction, delta)
-	
+	# transitions only
+	if action_buffer.has(Action.Type.ATTACK):
+		return StateType.Type.ATTACK
+
 	return StateType.Type.NULL

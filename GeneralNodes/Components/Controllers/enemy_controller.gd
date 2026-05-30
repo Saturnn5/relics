@@ -1,22 +1,55 @@
 class_name EnemyController extends ControllerComponent
 
-var direction : Vector2
+@export_category("Wander AI")
+@export var wander_time : float = 1.0
 
-func _process(_delta : float) -> void:
+@export_category("Combat AI")
+@export var attack_range : float = 30.0
+@export var search_time_max : float = 1.5
 
-	action_buffer.move_direction = Input.get_vector(
-		"a",
-		"d",
-		"w",
-		"s"
-	)
+@onready var detection : DetectionComponent = $"../DetectionComponent"
 
-	direction = (
-		get_viewport().get_mouse_position()
-		- entity.global_position
-	).normalized()
+var _wander_timer : float = 0.0
+var _search_timer : float = 0.0
 
+func _process(delta: float) -> void:
+	_update_target_memory(delta)
 
-func _input(event : InputEvent) -> void:
-	if event.is_action_pressed("lmb") : action_buffer.push(Action.Type.ATTACK, direction)
-	if event.is_action_pressed("dash") : action_buffer.push(Action.Type.DASH, direction)
+	if _has_effective_target():
+		_handle_combat()
+	else:
+		_handle_wander(delta)
+
+func _update_target_memory(delta: float) -> void:
+	if detection.has_target():
+		_search_timer = 0.0
+	else:
+		_search_timer += delta
+
+func _has_effective_target() -> bool:
+	return detection.has_target() or _search_timer < search_time_max
+
+func _handle_combat() -> void:
+	var target : Entity = detection.get_target()
+	if target == null:
+		return
+
+	var dir : Vector2 = (target.global_position - entity.global_position).normalized()
+	var dist : float = target.global_position.distance_to(entity.global_position)
+
+	# continuous intent
+	action_buffer.move_direction = dir
+	action_buffer.aim_direction = dir
+
+	# discrete intent
+	if dist <= attack_range:
+		action_buffer.push(Action.Type.ATTACK)
+
+func _handle_wander(delta: float) -> void:
+	_wander_timer -= delta
+
+	if _wander_timer <= 0:
+		_wander_timer = wander_time
+
+		var angle := randf_range(0.0, TAU)
+		action_buffer.move_direction = Vector2(cos(angle), sin(angle))

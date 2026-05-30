@@ -1,23 +1,20 @@
 class_name EnemyStateIdle extends State
 
-@export_category("AI")
-@export var state_duration_min : float = 0.5
-@export var state_duration_max : float = 1.5
+var timer : float = 0.0
 
-var _timer : float = 0.0
-
-@onready var movement_component : MovementComponent = $"../../MovementComponent"
-
-func _ready() -> void:
+func _ready():
 	state_type = StateType.Type.IDLE
 
-# called on enter state
-func enter() -> void:
-	_timer = randf_range(state_duration_min, state_duration_max)
+func enter():
+	timer = randf_range(0.5, 1.5)
 
-# called every update
-func process(delta : float) -> int:
-	_timer -= delta
-	if _timer <= 0:
+func process(delta: float) -> int:
+
+	timer -= delta
+	if timer <= 0:
 		return StateType.Type.WALK
+
+	if action_buffer.has(Action.Type.ATTACK):
+		return StateType.Type.ATTACK
+
 	return StateType.Type.NULL

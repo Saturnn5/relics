@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://cda2808csqd22" path="res://GeneralNodes/HitBox/hit_box.tscn" id="10_blurb"]
 [ext_resource type="PackedScene" uid="uid://c52wghsdedh13" path="res://GeneralNodes/Projectile/projectile.tscn" id="11_yd57g"]
 [ext_resource type="Script" uid="uid://b2r4rng2nkm2f" path="res://Entities/Enemies/Scripts/Components/detection_component.gd" id="12_blurb"]
+[ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://GeneralNodes/Components/action_buffer_component.gd" id="14_ysnbw"]
+[ext_resource type="Script" uid="uid://bycspl565kjbl" path="res://GeneralNodes/Components/Controllers/enemy_controller.gd" id="15_ysnbw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
 size = Vector2(12, 5)
@@ -61,10 +63,6 @@ script = ExtResource("5_2osmb")
 
 [node name="Attack" type="Node" parent="StateMachine" unique_id=1141885409]
 script = ExtResource("7_yd57g")
-search_time_max = null
-search_time = null
-pause_time_max = null
-pause_time = null
 
 [node name="HealthComponent" parent="." unique_id=651747220 instance=ExtResource("7_w0y6s")]
 max_health = 3.0
@@ -78,3 +76,9 @@ projectile_scene = ExtResource("11_yd57g")
 [node name="DetectionComponent" type="Node2D" parent="." unique_id=573982282 node_paths=PackedStringArray("detection_area")]
 script = ExtResource("12_blurb")
 detection_area = NodePath("../DetectionArea")
+
+[node name="ActionBufferComponent" type="Node" parent="." unique_id=1447715128]
+script = ExtResource("14_ysnbw")
+
+[node name="EnemyController" type="Node" parent="." unique_id=1750151151]
+script = ExtResource("15_ysnbw")

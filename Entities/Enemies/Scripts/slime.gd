@@ -16,14 +16,14 @@ func create_stomp_attack() -> AttackMove:
 	var timing : AttackTimingData = AttackTimingData.new()
 	timing.foreswing = 0.2
 	timing.active_time = 0.2
-	timing.backswing = 0.25
+	timing.backswing = 0.5
 
 	# hitbox
 	var hitbox : AttackHitboxData = AttackHitboxData.new()
 	hitbox.attack = atk
 	hitbox.lifespan = timing.active_time
 	hitbox.offset = Vector2.ZERO
-	hitbox.shape_data = CircleHitboxShapeData.new(25)
+	hitbox.shape_data = CircleHitboxShapeData.new(12)
 
 	# movement
 	var movement : AttackDashData = AttackDashData.new()
