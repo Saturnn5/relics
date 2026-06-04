@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://hf4kgqnovx51" path="res://Entities/Enemies/Scripts/slime.gd" id="1_0ae7n"]
 [ext_resource type="Texture2D" uid="uid://dqdkejvubto8g" path="res://Entities/Enemies/Slime/slime_temp.png" id="1_hsbk2"]
 [ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://Entities/Entity/Scripts/entity_state_machine.gd" id="3_pidip"]
-[ext_resource type="Script" uid="uid://c5vrj5g326pvc" path="res://Entities/Enemies/Scripts/States/enemy_state_idle.gd" id="4_qsqqn"]
-[ext_resource type="Script" uid="uid://ofccie6bniwo" path="res://Entities/Enemies/Scripts/States/enemy_state_wander.gd" id="5_2osmb"]
+[ext_resource type="Script" uid="uid://dpmq4vxwjwukn" path="res://Entities/Entity/Scripts/state_idle.gd" id="5_ysnbw"]
+[ext_resource type="Script" uid="uid://b5v1y8cg7o42k" path="res://Entities/Entity/Scripts/state_walk.gd" id="6_g7g2s"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="6_pidip"]
+[ext_resource type="Script" uid="uid://cr580bxnyg2g" path="res://Entities/Entity/Scripts/state_attack.gd" id="7_rxsab"]
 [ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/Components/HealthComponent/health_component.tscn" id="7_w0y6s"]
-[ext_resource type="Script" uid="uid://6ivdxa5yiml5" path="res://Entities/Enemies/Scripts/States/enemy_state_attack.gd" id="7_yd57g"]
 [ext_resource type="PackedScene" uid="uid://cwbyllh877bes" path="res://GeneralNodes/Components/MovementComponent/movement_component.tscn" id="8_w0y6s"]
 [ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://GeneralNodes/Components/AttackComponent/attack_component.tscn" id="9_ces4k"]
 [ext_resource type="PackedScene" uid="uid://cda2808csqd22" path="res://GeneralNodes/HitBox/hit_box.tscn" id="10_blurb"]
@@ -56,13 +56,13 @@ shape = SubResource("CircleShape2D_ces4k")
 script = ExtResource("3_pidip")
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=2108300350]
-script = ExtResource("4_qsqqn")
+script = ExtResource("5_ysnbw")
 
 [node name="Wander" type="Node" parent="StateMachine" unique_id=2028979301]
-script = ExtResource("5_2osmb")
+script = ExtResource("6_g7g2s")
 
 [node name="Attack" type="Node" parent="StateMachine" unique_id=1141885409]
-script = ExtResource("7_yd57g")
+script = ExtResource("7_rxsab")
 
 [node name="HealthComponent" parent="." unique_id=651747220 instance=ExtResource("7_w0y6s")]
 max_health = 3.0

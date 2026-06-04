@@ -14,7 +14,7 @@ func process(delta: float) -> int:
 	if timer <= 0:
 		return StateType.Type.WALK
 
-	if action_buffer.has(Action.Type.ATTACK):
+	if action_buffer.consume(Action.Type.ATTACK):
 		return StateType.Type.ATTACK
 
 	return StateType.Type.NULL

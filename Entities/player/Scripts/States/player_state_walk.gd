@@ -1,4 +1,4 @@
-class_name StateWalk extends State
+class_name PlayerStateWalk extends State
 
 @export var move_speed : float = 100.0
 

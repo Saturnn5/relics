@@ -1,4 +1,4 @@
-class_name StateDash extends State
+class_name PlayerStateDash extends State
 
 @export var dash_speed : float = 200.0
 @export var dash_duration : float = 0.15

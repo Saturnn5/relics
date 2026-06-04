@@ -18,14 +18,24 @@ var direction: Vector2 = Vector2.ZERO
 
 var is_dead: bool = false
 
-@onready var state_machine: Node = $StateMachine if has_node("StateMachine") else null
-@onready var movement_component: Node = $MovementComponent if has_node("MovementComponent") else null
+@onready var movement_component : MovementComponent = get_node_or_null("MovementComponent")
+@onready var state_machine : EntityStateMachine = get_node_or_null("StateMachine")
+@onready var action_buffer : ActionBufferComponent = get_node_or_null("ActionBufferComponent")
 
 func _ready() -> void:
 	if state_machine != null:
 		state_machine.initialize(StateType.Type.IDLE)
 
 func _physics_process(_delta):
+	state_machine._physics_process(_delta)
+
+	movement_component.update(_delta)
+	
+	movement_component.move(
+		action_buffer.move_direction,
+		_delta
+	)
+	
 	velocity = movement_component.velocity
 	move_and_slide()
 

@@ -6,17 +6,19 @@ class_name EnemyController extends ControllerComponent
 @export_category("Combat AI")
 @export var attack_range : float = 30.0
 @export var search_time_max : float = 1.5
+@export var think_attack_interval : float = 0.5
 
 @onready var detection : DetectionComponent = $"../DetectionComponent"
 
 var _wander_timer : float = 0.0
 var _search_timer : float = 0.0
+var _attack_timer : float = 0.0
 
 func _process(delta: float) -> void:
 	_update_target_memory(delta)
 
 	if _has_effective_target():
-		_handle_combat()
+		_handle_combat(delta)
 	else:
 		_handle_wander(delta)
 
@@ -29,7 +31,7 @@ func _update_target_memory(delta: float) -> void:
 func _has_effective_target() -> bool:
 	return detection.has_target() or _search_timer < search_time_max
 
-func _handle_combat() -> void:
+func _handle_combat(delta : float) -> void:
 	var target : Entity = detection.get_target()
 	if target == null:
 		return
@@ -42,7 +44,8 @@ func _handle_combat() -> void:
 	action_buffer.aim_direction = dir
 
 	# discrete intent
-	if dist <= attack_range:
+	_attack_timer -= delta
+	if dist <= attack_range and _attack_timer > think_attack_interval:
 		action_buffer.push(Action.Type.ATTACK)
 
 func _handle_wander(delta: float) -> void:

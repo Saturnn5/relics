@@ -36,7 +36,7 @@ func execute_action(action : AttackAction) -> void:
 	action.initiator = owner_entity
 	if action.dash:
 		if action.dash.lock_movement:
-			movement_component.lock_movement()
+			movement_component.disable_movement()
 		# foreswing dash check
 		if action.dash.dash_phase == AttackDashData.DashPhase.FORESWING:
 			start_dash(action.dash)
@@ -62,13 +62,13 @@ func execute_action(action : AttackAction) -> void:
 	
 	await get_tree().create_timer(action.timing.backswing).timeout
 	
-	movement_component.unlock_movement()
+	movement_component.enable_movement()
 
 func start_dash(movement : AttackDashData) -> void:
 	if movement.dash_distance <= 0:
 		return
 
-	owner_entity.movement_component.attack_dash(
+	owner_entity.movement_component.dash_to(
 		attack_direction.normalized(),
 		movement.dash_distance,
 		movement.dash_duration,

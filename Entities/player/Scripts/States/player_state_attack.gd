@@ -1,4 +1,4 @@
-class_name StateAttack extends State
+class_name PlayerStateAttack extends State
 
 var queued_attack : bool = false
 

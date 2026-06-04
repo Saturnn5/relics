@@ -13,7 +13,7 @@ func enter():
 
 func process(_delta: float) -> int:
 	# allow buffered follow-up attacks
-	if action_buffer.has(Action.Type.ATTACK):
+	if action_buffer.consume(Action.Type.ATTACK):
 		queued = true
 
 	if !attack_component.attacking:			

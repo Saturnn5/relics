@@ -1,8 +1,4 @@
-class_name StateIdle extends State
-
-@onready var walk : State = $"../Walk"
-@onready var attack : State = $"../Attack"
-@onready var dash : State = $"../Dash"
+class_name PlayerStateIdle extends State
 
 @onready var movement_component : MovementComponent = $"../../MovementComponent"
 

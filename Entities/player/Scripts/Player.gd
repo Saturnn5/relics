@@ -171,9 +171,9 @@ func _process(_delta: float) -> void:
 	pass
 
 
-func _physics_process(_delta):
-	velocity = movement_component.velocity
-	move_and_slide()
+#func _physics_process(_delta):
+#	velocity = movement_component.velocity
+#	move_and_slide()
 
 
 func SetDirection() -> bool:
