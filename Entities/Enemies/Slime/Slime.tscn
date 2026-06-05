@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://hf4kgqnovx51" path="res://Entities/Enemies/Scripts/slime.gd" id="1_0ae7n"]
 [ext_resource type="Texture2D" uid="uid://dqdkejvubto8g" path="res://Entities/Enemies/Slime/slime_temp.png" id="1_hsbk2"]
 [ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://Entities/Entity/Scripts/entity_state_machine.gd" id="3_pidip"]
-[ext_resource type="Script" uid="uid://dpmq4vxwjwukn" path="res://Entities/Entity/Scripts/state_idle.gd" id="5_ysnbw"]
-[ext_resource type="Script" uid="uid://b5v1y8cg7o42k" path="res://Entities/Entity/Scripts/state_walk.gd" id="6_g7g2s"]
+[ext_resource type="Script" uid="uid://dpmq4vxwjwukn" path="res://Entities/Entity/Scripts/States/state_idle.gd" id="5_ysnbw"]
+[ext_resource type="Script" uid="uid://b5v1y8cg7o42k" path="res://Entities/Entity/Scripts/States/state_walk.gd" id="6_g7g2s"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="6_pidip"]
-[ext_resource type="Script" uid="uid://cr580bxnyg2g" path="res://Entities/Entity/Scripts/state_attack.gd" id="7_rxsab"]
+[ext_resource type="Script" uid="uid://cr580bxnyg2g" path="res://Entities/Entity/Scripts/States/state_attack.gd" id="7_rxsab"]
 [ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/Components/HealthComponent/health_component.tscn" id="7_w0y6s"]
 [ext_resource type="PackedScene" uid="uid://cwbyllh877bes" path="res://GeneralNodes/Components/MovementComponent/movement_component.tscn" id="8_w0y6s"]
 [ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://GeneralNodes/Components/AttackComponent/attack_component.tscn" id="9_ces4k"]
@@ -68,6 +68,7 @@ script = ExtResource("7_rxsab")
 max_health = 3.0
 
 [node name="MovementComponent" parent="." unique_id=42382323 instance=ExtResource("8_w0y6s")]
+move_speed = 10.0
 
 [node name="AttackComponent" parent="." unique_id=586112353 instance=ExtResource("9_ces4k")]
 hitbox_scene = ExtResource("10_blurb")

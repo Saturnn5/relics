@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://du3w0ylc3v4yp" path="res://Entities/Props/Scripts/pot_state_idle.gd" id="4_68oek"]
 [ext_resource type="PackedScene" uid="uid://cwbyllh877bes" path="res://GeneralNodes/Components/MovementComponent/movement_component.tscn" id="5_7yto0"]
 [ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://Entities/Entity/Scripts/entity_state_machine.gd" id="6_605ef"]
+[ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://GeneralNodes/Components/action_buffer_component.gd" id="8_oicna"]
+[ext_resource type="Script" uid="uid://c5nvijkl40gys" path="res://GeneralNodes/Components/Controllers/pot_controller.gd" id="9_doyop"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_50rgx"]
 size = Vector2(7.9972777, 6.0020285)
@@ -46,3 +48,9 @@ shape = SubResource("RectangleShape2D_uk6y6")
 max_health = 1.0
 
 [node name="MovementComponent" parent="." unique_id=42382323 instance=ExtResource("5_7yto0")]
+
+[node name="ActionBufferComponent" type="Node" parent="." unique_id=1926424033]
+script = ExtResource("8_oicna")
+
+[node name="PotController" type="Node" parent="." unique_id=1441997082]
+script = ExtResource("9_doyop")

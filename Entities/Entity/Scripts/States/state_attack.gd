@@ -15,6 +15,9 @@ func enter() -> void:
 	)
 
 func process(_delta : float) -> int:
+	if action_buffer.consume(Action.Type.DASH):
+		return StateType.Type.DASH
+	
 	if action_buffer.consume(Action.Type.ATTACK):
 		queued_attack = true
 

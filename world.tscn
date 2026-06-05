@@ -1,9 +1,17 @@
 [gd_scene format=3 uid="uid://sva2t06v2cpx"]
 
 [ext_resource type="PackedScene" uid="uid://ccw7ey24w5n6m" path="res://Entities/Player/player.tscn" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://4obct3u0iwfc" path="res://Entities/Enemies/Slime/Slime.tscn" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://c7bmbsfmoryc5" path="res://Entities/Props/pot.tscn" id="3_tlwt5"]
 
 [node name="Node2D" type="Node2D" unique_id=1653628631]
 y_sort_enabled = true
 
+[node name="Slime" parent="." unique_id=1647506384 instance=ExtResource("2_fj7yv")]
+position = Vector2(90, 84)
+
 [node name="Player" parent="." unique_id=1545965387 instance=ExtResource("1_f3sb7")]
-position = Vector2(166, 120)
+position = Vector2(164, 114)
+
+[node name="Pot" parent="." unique_id=1015731849 instance=ExtResource("3_tlwt5")]
+position = Vector2(110, 150)

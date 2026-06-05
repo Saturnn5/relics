@@ -22,7 +22,6 @@ func move(direction : Vector2, delta : float) -> void:
 		return
 
 	has_input = direction != Vector2.ZERO
-
 	var target_velocity : Vector2 = direction * move_speed
 
 	velocity = velocity.lerp(
@@ -37,7 +36,6 @@ func update(delta : float) -> void:
 
 		if dash_timer <= 0.0:
 			end_dashing()
-
 		return
 
 	# Attack drag
