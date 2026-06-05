@@ -1,9 +1,11 @@
 class_name EntityStateMachine extends Node
 
+@export var starting_state : StateType.Type = StateType.Type.IDLE
+
 var states : Dictionary = {}
 var current_state : State
 
-@export var starting_state : StateType.Type = StateType.Type.IDLE
+@onready var action_buffer : ActionBufferComponent = $"../ActionBufferComponent" if $"..".has_node("ActionBufferComponent") else null
 
 func _ready() -> void:
 	_collect_states()
@@ -26,8 +28,16 @@ func initialize(start_state_type : int) -> void:
 	current_state.enter()
 
 func _process(delta: float) -> void:
-	if current_state == null:
-		return
+	if action_buffer.consume(Action.Type.DASH):
+		switch_state(StateType.Type.DASH)
+	
+	if action_buffer.consume(Action.Type.ATTACK):
+		switch_state(StateType.Type.ATTACK)
+
+	if action_buffer.move_direction != Vector2.ZERO:
+		switch_state(StateType.Type.WALK)
+	
+	switch_state(StateType.Type.IDLE)
 
 	var next_type := current_state.process(delta)
 

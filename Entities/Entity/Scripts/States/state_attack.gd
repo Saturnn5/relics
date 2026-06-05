@@ -15,9 +15,6 @@ func enter() -> void:
 	)
 
 func process(_delta : float) -> int:
-	if action_buffer.consume(Action.Type.DASH):
-		return StateType.Type.DASH
-	
 	if action_buffer.consume(Action.Type.ATTACK):
 		queued_attack = true
 
@@ -32,8 +29,5 @@ func process(_delta : float) -> int:
 		)
 
 		return StateType.Type.NULL
-
-	if action_buffer.move_direction != Vector2.ZERO:
-		return StateType.Type.WALK
 
 	return StateType.Type.IDLE

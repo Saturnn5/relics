@@ -57,7 +57,7 @@ func _update_target_memory(delta: float) -> void:
 func _has_effective_target() -> bool:
 	return detection.has_target() or _search_timer < search_time_max
 
-func _handle_investigate(delta : float) -> void:
+func _handle_investigate(_delta : float) -> void:
 	var target : Entity = detection.get_target()
 	if target == null:
 		return
