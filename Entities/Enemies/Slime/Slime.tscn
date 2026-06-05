@@ -58,7 +58,7 @@ script = ExtResource("3_pidip")
 [node name="Idle" type="Node" parent="StateMachine" unique_id=2108300350]
 script = ExtResource("5_ysnbw")
 
-[node name="Wander" type="Node" parent="StateMachine" unique_id=2028979301]
+[node name="Walk" type="Node" parent="StateMachine" unique_id=2028979301]
 script = ExtResource("6_g7g2s")
 
 [node name="Attack" type="Node" parent="StateMachine" unique_id=1141885409]
