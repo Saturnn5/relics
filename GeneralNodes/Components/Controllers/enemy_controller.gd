@@ -96,6 +96,7 @@ func _handle_wander(delta: float) -> void:
 
 			if _last_known_target_direction != Vector2.ZERO:
 				action_buffer.move_direction = _last_known_target_direction
+				_last_known_target_direction = Vector2.ZERO
 			else:
 				var angle := randf_range(0.0, TAU)
 				action_buffer.move_direction = Vector2(cos(angle), sin(angle))

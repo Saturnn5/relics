@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://c1o7mbtva1tm7"]
 
 [ext_resource type="Script" uid="uid://dn3tyxf18plbc" path="res://GeneralNodes/Components/AttackComponent/attack_component.gd" id="1_6xnk6"]
+[ext_resource type="PackedScene" uid="uid://cda2808csqd22" path="res://GeneralNodes/HitBox/hit_box.tscn" id="2_7qael"]
 [ext_resource type="Script" uid="uid://cpu0iko7rg6xp" path="res://GeneralNodes/Components/AttackComponent/attack_spawn_system.gd" id="2_irdjy"]
+[ext_resource type="PackedScene" uid="uid://c52wghsdedh13" path="res://GeneralNodes/Projectile/projectile.tscn" id="3_kkj1b"]
 
 [node name="AttackComponent" type="Node2D" unique_id=586112353]
 script = ExtResource("1_6xnk6")
+hitbox_scene = ExtResource("2_7qael")
+projectile_scene = ExtResource("3_kkj1b")
 
 [node name="AttackSpawnSystem" type="Node2D" parent="." unique_id=1676646023]
 script = ExtResource("2_irdjy")

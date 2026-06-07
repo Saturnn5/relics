@@ -10,8 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/Components/HealthComponent/health_component.tscn" id="7_w0y6s"]
 [ext_resource type="PackedScene" uid="uid://cwbyllh877bes" path="res://GeneralNodes/Components/MovementComponent/movement_component.tscn" id="8_w0y6s"]
 [ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://GeneralNodes/Components/AttackComponent/attack_component.tscn" id="9_ces4k"]
-[ext_resource type="PackedScene" uid="uid://cda2808csqd22" path="res://GeneralNodes/HitBox/hit_box.tscn" id="10_blurb"]
-[ext_resource type="PackedScene" uid="uid://c52wghsdedh13" path="res://GeneralNodes/Projectile/projectile.tscn" id="11_yd57g"]
 [ext_resource type="Script" uid="uid://b2r4rng2nkm2f" path="res://Entities/Enemies/Scripts/Components/detection_component.gd" id="12_blurb"]
 [ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://GeneralNodes/Components/action_buffer_component.gd" id="14_ysnbw"]
 [ext_resource type="Script" uid="uid://bycspl565kjbl" path="res://GeneralNodes/Components/Controllers/enemy_controller.gd" id="15_ysnbw"]
@@ -48,6 +46,7 @@ scale = Vector2(1.5060005, 0.75000024)
 shape = SubResource("RectangleShape2D_pidip")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1614062728]
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=145813721]
 shape = SubResource("CircleShape2D_ces4k")
@@ -71,8 +70,6 @@ max_health = 3.0
 move_speed = 10.0
 
 [node name="AttackComponent" parent="." unique_id=586112353 instance=ExtResource("9_ces4k")]
-hitbox_scene = ExtResource("10_blurb")
-projectile_scene = ExtResource("11_yd57g")
 
 [node name="DetectionComponent" type="Node2D" parent="." unique_id=573982282 node_paths=PackedStringArray("detection_area")]
 script = ExtResource("12_blurb")
