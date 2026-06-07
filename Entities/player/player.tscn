@@ -7,10 +7,8 @@
 [ext_resource type="Script" uid="uid://b5v1y8cg7o42k" path="res://Entities/Entity/Scripts/States/state_walk.gd" id="5_nhbkt"]
 [ext_resource type="Script" uid="uid://cr580bxnyg2g" path="res://Entities/Entity/Scripts/States/state_attack.gd" id="6_vskfa"]
 [ext_resource type="Script" uid="uid://dotfn7ye11w7e" path="res://Entities/Entity/Scripts/States/state_dash.gd" id="7_pjcup"]
-[ext_resource type="PackedScene" uid="uid://cda2808csqd22" path="res://GeneralNodes/HitBox/hit_box.tscn" id="8_q735b"]
 [ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://GeneralNodes/Components/AttackComponent/attack_component.tscn" id="9_kyxaw"]
 [ext_resource type="PackedScene" uid="uid://cwbyllh877bes" path="res://GeneralNodes/Components/MovementComponent/movement_component.tscn" id="9_twsei"]
-[ext_resource type="PackedScene" uid="uid://c52wghsdedh13" path="res://GeneralNodes/Projectile/projectile.tscn" id="10_2xrie"]
 [ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/Components/HealthComponent/health_component.tscn" id="12_v3hes"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="13_5udp2"]
 [ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://GeneralNodes/Components/action_buffer_component.gd" id="14_3xavr"]
@@ -51,8 +49,6 @@ script = ExtResource("6_vskfa")
 script = ExtResource("7_pjcup")
 
 [node name="AttackComponent" parent="." unique_id=586112353 instance=ExtResource("9_kyxaw")]
-hitbox_scene = ExtResource("8_q735b")
-projectile_scene = ExtResource("10_2xrie")
 
 [node name="MovementComponent" parent="." unique_id=42382323 instance=ExtResource("9_twsei")]
 

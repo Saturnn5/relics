@@ -2,6 +2,7 @@ class_name HittingBox extends Area2D
 
 var attack : Attack
 var action : AttackAction
+var initiator : Entity
 
 var collider : CollisionShape2D
 
@@ -11,13 +12,15 @@ func _ready() -> void:
 	area_entered.connect(AreaEntered)
 	pass
 
-func initialize(p_action : AttackAction, direction : Vector2) -> void:
+func initialize(p_action : AttackAction, context : AttackContextData) -> void:
 	action = p_action
 	attack = action.hitbox.attack
 	
+	initiator = context.initiator
+	
 	lifetime_component.start_lifetime(action.hitbox.lifespan)
 	
-	_apply_transform(action.hitbox.offset, direction)
+	_apply_transform(action.hitbox.offset, context.direction)
 	_build_shape(action.hitbox.shape_data)
 
 func _apply_transform(offset : Vector2, direction : Vector2) -> void:
@@ -26,7 +29,7 @@ func _apply_transform(offset : Vector2, direction : Vector2) -> void:
 	else:
 		rotation = 0.0
 	
-	position = offset.rotated(rotation - PI / 2)
+	position += offset.rotated(rotation - PI / 2)
 
 func _build_shape(shape_data : HitboxShapeData) -> void:
 	collider = CollisionShape2D.new()
@@ -43,5 +46,5 @@ func _build_shape(shape_data : HitboxShapeData) -> void:
 func AreaEntered(a : Area2D) -> void:
 	if a is HurtingBox:
 		# Check to disable entities' attacks from damaging the initiator
-		if a.owner != action.initiator:
+		if a.owner != initiator:
 			a.apply_attack(attack)

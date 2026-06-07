@@ -9,9 +9,13 @@ func _ready() -> void:
 	PlayerManager.player = self
 	state_machine.initialize(StateType.Type.IDLE)
 	
-	var slash: AttackMove = create_shoot_attack()
-	var lunge: AttackMove = create_lunge_attack()
-	var stomp: AttackMove = create_stomp_attack()
+	var slash : AttackMove = create_slash_attack()
+	#add_shockwave_to_slash(slash.actions[0])
+	
+	var lunge : AttackMove = create_lunge_attack()
+	
+	var stomp : AttackMove = create_stomp_attack()
+	
 	attack_component.moves.append(slash)
 	attack_component.moves.append(lunge)
 	attack_component.moves.append(stomp)
@@ -45,6 +49,31 @@ func create_slash_attack() -> AttackMove:
 
 	return move
 
+func add_shockwave_to_slash(action: AttackAction) -> void:
+	var spawn := AttackSpawnData.new()
+	spawn.attack_move = create_shockwave()
+	spawn.offset = Vector2(0, 10)
+
+	action.spawned_attacks.append(spawn)
+
+func create_shockwave() -> AttackMove:
+	var atk := Attack.new()
+	atk.damage = 1
+
+	var timing := AttackTimingData.new()
+	timing.active_time = 0.2
+
+	var hitbox := AttackHitboxData.new()
+	hitbox.attack = atk
+	hitbox.lifespan = 0.2
+	hitbox.shape_data = RectHitboxShapeData.new(Vector2(20, 40))
+
+	var action := AttackAction.new(timing, hitbox)
+
+	var move := AttackMove.new()
+	move.add_action(action)
+
+	return move
 
 func create_lunge_attack() -> AttackMove:
 	# gameplay effect

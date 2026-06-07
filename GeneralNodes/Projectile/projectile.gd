@@ -8,18 +8,18 @@ var attack_action : AttackAction
 
 func initialize(
 	p_attack_action : AttackAction,
-	p_direction : Vector2,
+	context : AttackContextData
 ) -> void:
 	attack_action = p_attack_action
 	
 	hitbox.initialize(
 		attack_action,
-		p_direction
+		context
 	)
 	lifetime.re_owner(self)
 	lifetime.start_lifetime(attack_action.movement.duration)
 
 	if attack_action.movement != null and attack_action.movement.movement_type != AttackMovementData.MovementType.NONE:
-		movement.setup(p_direction, attack_action.movement)
+		movement.setup(context.direction, attack_action.movement)
 	else:
 		movement.set_process(false)
