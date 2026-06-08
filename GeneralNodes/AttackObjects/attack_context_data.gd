@@ -1,8 +1,8 @@
 class_name AttackContextData
 
 var initiator : Entity
-@export var direction : Vector2
-@export var position : Vector2
+var direction : Vector2
+var position : Vector2
 
 func _init(
 	p_initiator : Entity,

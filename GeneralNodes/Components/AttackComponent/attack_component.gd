@@ -1,4 +1,4 @@
-class_name AttackComponent extends Node
+class_name AttackComponent extends AttackSource
 
 @export var hitbox_scene : PackedScene
 @export var projectile_scene : PackedScene
@@ -23,15 +23,9 @@ func attack(
 	
 	var move: AttackMove = moves[current_move]
 	
-	var context : AttackContextData = AttackContextData.new(
-		owner_entity,
-		direction.normalized(),
-		owner_entity.global_position
-	)
-	
 	await executor.execute_move(
 		move,
-		context
+		get_current_attack_context(direction)
 	)
 	
 	current_move += 1
@@ -46,3 +40,12 @@ func get_hitbox_scene() -> PackedScene:
 
 func get_projectile_scene() -> PackedScene:
 	return projectile_scene
+
+func get_current_attack_context(
+	direction : Vector2 = Vector2.DOWN
+) -> AttackContextData:
+	return AttackContextData.new(
+			owner_entity,
+			direction.normalized(),
+			owner_entity.global_position
+		)
