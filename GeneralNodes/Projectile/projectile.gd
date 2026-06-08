@@ -35,7 +35,12 @@ func initialize(
 func _on_expired() -> void:
 	for spawn_data in attack_action.spawned_attacks:
 		if spawn_data.trigger == AttackSpawnData.SpawnTrigger.ON_EXPIRE:
+			var child_context : AttackContextData = AttackContextData.new(
+				context.initiator,
+				context.direction,
+				global_position
+			)
 			spawner.spawn_attack(
 				spawn_data,
-				context
+				child_context
 			)
