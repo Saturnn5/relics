@@ -1,8 +1,16 @@
 class_name AttackSpawnData extends Resource
 
+enum DirectionType {
+	INHERIT,
+	ROTATED,
+	ABSOLUTE
+}
+
 @export var attack_move : AttackMove
 @export var offset : Vector2 = Vector2.ZERO
-@export var rotation_offset : float = 0.0
+
+@export var direction_type : DirectionType = DirectionType.INHERIT
+@export var angle_offset_degrees : float = 0.0
+@export var absolute_direction : Vector2 = Vector2.DOWN
+
 @export var delay : float = 0.0
-@export var inherit_direction : bool = true
-@export var direction : Vector2 = Vector2.DOWN

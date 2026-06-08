@@ -26,11 +26,19 @@ func spawn_attack(
 	context : AttackContextData
 ) -> void:
 	# if attack inherits direction from initiator or
-	var direction : Vector2 = (
-		context.direction
-		if spawn_data.inherit_direction
-		else spawn_data.direction
-	)
+	var direction : Vector2
+	
+	match spawn_data.direction_type:
+		AttackSpawnData.DirectionType.INHERIT:
+			direction = context.direction
+			
+		AttackSpawnData.DirectionType.ROTATED:
+			direction = context.direction.rotated(
+				deg_to_rad(spawn_data.angle_offset_degrees)
+			)
+			
+		AttackSpawnData.DirectionType.ABSOLUTE:
+			direction = spawn_data.absolute_direction.normalized()
 	
 	var spawn_context : AttackContextData = AttackContextData.new(
 		context.initiator,
