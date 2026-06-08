@@ -5,21 +5,37 @@ class_name Projectile extends Node2D
 @onready var lifetime : Node = hitbox.lifetime_component
 
 var attack_action : AttackAction
+var context : AttackContextData
+var spawner : AttackSpawner
 
 func initialize(
 	p_attack_action : AttackAction,
-	context : AttackContextData
+	p_context : AttackContextData,
+	p_spawner : AttackSpawner
 ) -> void:
 	attack_action = p_attack_action
+	context = p_context
+	
+	spawner = p_spawner
 	
 	hitbox.initialize(
 		attack_action,
 		context
 	)
+	
 	lifetime.re_owner(self)
 	lifetime.start_lifetime(attack_action.movement.duration)
+	lifetime.on_expired.connect(_on_expired)
 
 	if attack_action.movement != null and attack_action.movement.movement_type != AttackMovementData.MovementType.NONE:
 		movement.setup(context.direction, attack_action.movement)
 	else:
 		movement.set_process(false)
+
+func _on_expired() -> void:
+	for spawn_data in attack_action.spawned_attacks:
+		if spawn_data.trigger == AttackSpawnData.SpawnTrigger.ON_EXPIRE:
+			spawner.spawn_attack(
+				spawn_data,
+				context
+			)

@@ -6,6 +6,7 @@ var dash : AttackDashData
 var movement : AttackMovementData
 
 var spawned_attacks : Array[AttackSpawnData] = []
+var on_expire_move : AttackMove
 
 func _init(
 	p_timing : AttackTimingData,

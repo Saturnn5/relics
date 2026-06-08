@@ -317,6 +317,7 @@ func create_triple_shot() -> AttackMove:
 		spawn.attack_move = create_shoot_attack()
 		spawn.angle_offset_degrees = angle
 		spawn.direction_type = AttackSpawnData.DirectionType.ROTATED
+		spawn.trigger = AttackSpawnData.SpawnTrigger.ON_EXPIRE
 		
 		action.spawned_attacks.append(spawn)
 	

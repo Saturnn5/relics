@@ -6,6 +6,12 @@ enum DirectionType {
 	ABSOLUTE
 }
 
+enum SpawnTrigger {
+	IMMEDIATE,
+	ON_EXPIRE,
+	ON_HIT
+}
+
 @export var attack_move : AttackMove
 @export var offset : Vector2 = Vector2.ZERO
 
@@ -14,3 +20,4 @@ enum DirectionType {
 @export var absolute_direction : Vector2 = Vector2.DOWN
 
 @export var delay : float = 0.0
+@export var trigger : SpawnTrigger = SpawnTrigger.IMMEDIATE

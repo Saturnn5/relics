@@ -97,7 +97,8 @@ func _spawn_projectile(
 		
 	projectile.initialize(
 		action,
-		context
+		context,
+		self
 	)
 
 	# configure hitbox
