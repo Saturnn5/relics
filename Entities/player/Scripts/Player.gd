@@ -9,7 +9,7 @@ func _ready() -> void:
 	PlayerManager.player = self
 	state_machine.initialize(StateType.Type.IDLE)
 	
-	var slash : AttackMove = create_triple_shot()
+	var split : AttackMove = create_triple_shot()
 	#add_bomb_chain(slash.actions[0])
 	#add_shockwave_to(slash.actions[0])
 	
@@ -19,7 +19,7 @@ func _ready() -> void:
 	#var stomp : AttackMove = create_stomp_attack()
 	#add_triple_shockwave(stomp.actions[0])
 	
-	attack_component.moves.append(slash)
+	attack_component.moves.append(split)
 	#attack_component.moves.append(lunge)
 	#attack_component.moves.append(stomp)
 
@@ -131,9 +131,7 @@ func create_shoot_attack() -> AttackMove:
 
 	# timing
 	var timing : AttackTimingData = AttackTimingData.new()
-	timing.foreswing = 0.15
 	timing.active_time = 0.1
-	timing.backswing = 0.15
 
 	# hitbox
 	var hitbox : AttackHitboxData = AttackHitboxData.new()
@@ -150,7 +148,7 @@ func create_shoot_attack() -> AttackMove:
 	
 	var move_dat : AttackMovementData = AttackMovementData.new()
 	move_dat.movement_type = AttackMovementData.MovementType.LINEAR
-	move_dat.speed = 200.0
+	move_dat.speed = 100
 	move_dat.duration = 1.0
 	
 	action.movement = move_dat
@@ -293,13 +291,14 @@ func create_triple_shot() -> AttackMove:
 	atk.damage = 1
 	
 	var timing := AttackTimingData.new()
-	timing.active_time = 0.05
+	timing.active_time = 0.1
 
 	var hitbox := AttackHitboxData.new()
 	hitbox.attack = atk
 	hitbox.lifespan = 0.5
 	hitbox.shape_data = RectHitboxShapeData.new(Vector2(8, 8))
 	hitbox.is_projectile = true
+	hitbox.follow_mode = AttackHitboxData.FollowMode.INITIATOR
 	
 	var action := AttackAction.new(
 		timing, hitbox
@@ -307,7 +306,7 @@ func create_triple_shot() -> AttackMove:
 	
 	var move_dat : AttackMovementData = AttackMovementData.new()
 	move_dat.movement_type = AttackMovementData.MovementType.LINEAR
-	move_dat.speed = 200.0
+	move_dat.speed = 100.0
 	move_dat.duration = 0.5
 
 	action.movement = move_dat

@@ -29,10 +29,11 @@ func execute_action(
 	attack_component.spawner.spawn_hitbox(action, context)
 	
 	for spawn_data in action.spawned_attacks:
-		attack_component.spawner.spawn_attack(
-			spawn_data,
-			context
-		)
+		if spawn_data.trigger == AttackSpawnData.SpawnTrigger.IMMEDIATE:
+			attack_component.spawner.spawn_attack(
+				spawn_data,
+				context
+			)
 	
 	# active time
 	if action.dash:

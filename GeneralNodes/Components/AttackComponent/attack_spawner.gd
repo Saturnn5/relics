@@ -13,10 +13,8 @@ func _ready() -> void:
 func spawn_hitbox(
 	action : AttackAction,
 	context : AttackContextData
-) -> void:
-	var data : AttackHitboxData = action.hitbox
-	
-	if data.is_projectile:
+) -> void:	
+	if action.hitbox.is_projectile:
 		_spawn_projectile(action, context)
 	else:
 		_spawn_static_hitbox(action, context)
@@ -25,7 +23,6 @@ func spawn_attack(
 	spawn_data : AttackSpawnData,
 	context : AttackContextData
 ) -> void:
-	# if attack inherits direction from initiator or
 	var direction : Vector2
 	
 	match spawn_data.direction_type:
@@ -91,7 +88,10 @@ func _spawn_projectile(
 ) -> HittingBox:
 	var projectile : Projectile = projectile_scene.instantiate()
 	
-	get_tree().current_scene.add_child(projectile)
+	if action.hitbox.follow_mode == AttackHitboxData.FollowMode.INITIATOR:
+		context.initiator.add_child(projectile)
+	else:
+		get_tree().current_scene.add_child(projectile)
 	
 	projectile.global_position = context.position + _rotate_offset(action.hitbox.offset, context.direction)
 		
@@ -123,4 +123,5 @@ func _rotate_offset(
 	offset : Vector2,
 	direction : Vector2
 ) -> Vector2:
+	print(offset.rotated(direction.angle() - PI / 2))
 	return offset.rotated(direction.angle() - PI / 2)
