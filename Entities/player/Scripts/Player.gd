@@ -298,7 +298,7 @@ func create_triple_shot() -> AttackMove:
 	hitbox.lifespan = 0.5
 	hitbox.shape_data = RectHitboxShapeData.new(Vector2(8, 8))
 	hitbox.is_projectile = true
-	hitbox.follow_mode = AttackHitboxData.FollowMode.INITIATOR
+	hitbox.follow_mode = AttackHitboxData.FollowMode.NONE
 	
 	var action := AttackAction.new(
 		timing, hitbox

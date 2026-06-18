@@ -1,5 +1,7 @@
 class_name AttackComponent extends AttackSource
 
+signal attack_hit(victim : Entity, attack : Attack)
+
 @export var hitbox_scene : PackedScene
 @export var projectile_scene : PackedScene
 
@@ -49,3 +51,10 @@ func get_current_attack_context(
 			direction.normalized(),
 			owner_entity.global_position
 		)
+
+func _on_hitbox_hit(
+	entity : Entity,
+	p_attack : Attack,
+	context : AttackContextData
+) -> void:
+	attack_hit.emit(entity, attack)

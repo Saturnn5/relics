@@ -70,8 +70,13 @@ func _spawn_static_hitbox(
 	context : AttackContextData
 ) -> HittingBox:
 	var hitbox : HittingBox = hitbox_scene.instantiate()
+	
+	hitbox.hit_target.connect(attack_component._on_hitbox_hit)
 		
-	get_tree().current_scene.add_child(hitbox)
+	if action.hitbox.follow_mode == AttackHitboxData.FollowMode.INITIATOR:
+		context.initiator.add_child(hitbox)
+	else:
+		get_tree().current_scene.add_child(hitbox)
 		
 	hitbox.global_position = context.position + _rotate_offset(action.hitbox.offset, context.direction)
 
@@ -103,6 +108,8 @@ func _spawn_projectile(
 
 	# configure hitbox
 	var hitbox : HittingBox = projectile.get_node("HittingBox")
+	
+	hitbox.hit_target.connect(attack_component._on_hitbox_hit)
 
 	hitbox.initialize(
 		action,
@@ -123,5 +130,4 @@ func _rotate_offset(
 	offset : Vector2,
 	direction : Vector2
 ) -> Vector2:
-	print(offset.rotated(direction.angle() - PI / 2))
 	return offset.rotated(direction.angle() - PI / 2)

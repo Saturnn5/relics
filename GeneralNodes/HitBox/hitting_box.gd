@@ -1,5 +1,11 @@
 class_name HittingBox extends Area2D
 
+signal hit_target(
+	victim : Entity,
+	attack : Attack,
+	context : AttackContextData
+)
+
 var attack : Attack
 var action : AttackAction
 var context : AttackContextData
@@ -53,3 +59,9 @@ func AreaEntered(a : Area2D) -> void:
 		# Check to disable entities' attacks from damaging the initiator
 		if a.owner != context.initiator:
 			a.apply_attack(attack)
+			
+			hit_target.emit(
+				a.owner,
+				attack,
+				context
+			)
