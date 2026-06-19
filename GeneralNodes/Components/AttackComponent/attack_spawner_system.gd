@@ -42,6 +42,7 @@ func spawn_attack(
 		direction,
 		context.position + _rotate_offset(spawn_data.offset, context.direction)
 	)
+	spawn_context.chain = context.chain
 	
 	if spawn_data.delay > 0:
 		_spawn_attack_delayed.call_deferred(

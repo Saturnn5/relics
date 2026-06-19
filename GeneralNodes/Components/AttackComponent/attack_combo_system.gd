@@ -20,7 +20,7 @@ func get_move_and_step() -> AttackMove:
 	verify_combo()
 	
 	var out : AttackMove = moves[combo]
-	advance()
+	#advance()
 	
 	return out
 
@@ -38,11 +38,13 @@ func reset() -> void:
 	combo = 0
 
 func get_next_chain() -> AttackChainData:
-	return
+	return AttackChainData.new()
 
 func _on_attack_hit(
-	victim : Entity,
-	attack : Attack,
+	_victim : Entity,
+	_attack : Attack,
 	context : AttackContextData
 ) -> void:
-	combo += 1
+	if !context.chain.combo_awarded:
+		combo += 1
+		context.chain.combo_awarded = true

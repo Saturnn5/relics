@@ -47,9 +47,7 @@ func get_current_attack_context(
 		owner_entity.global_position
 	)
 	spawn_context.chain = combo.get_next_chain()
-	
-	#print(spawn_context.chain)
-	
+		
 	return spawn_context
 
 func _on_hitbox_hit(

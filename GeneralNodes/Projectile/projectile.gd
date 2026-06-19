@@ -47,6 +47,4 @@ func get_current_attack_context() -> AttackContextData:
 	)
 	out_context.chain = context.chain
 	
-	#print(out_context.chain)
-	
 	return out_context
