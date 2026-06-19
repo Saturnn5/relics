@@ -6,12 +6,12 @@ class_name Projectile extends AttackSource
 
 var attack_action : AttackAction
 var context : AttackContextData
-var spawner : AttackSpawner
+var spawner : AttackSpawnerSystem
 
 func initialize(
 	p_attack_action : AttackAction,
 	p_context : AttackContextData,
-	p_spawner : AttackSpawner
+	p_spawner : AttackSpawnerSystem
 ) -> void:
 	attack_action = p_attack_action
 	context = p_context
@@ -24,7 +24,6 @@ func initialize(
 	)
 	
 	lifetime.re_owner(self)
-	lifetime.start_lifetime(attack_action.movement.duration)
 	lifetime.on_expired.connect(_on_expired)
 
 	if attack_action.movement != null and attack_action.movement.movement_type != AttackMovementData.MovementType.NONE:
@@ -41,8 +40,13 @@ func _on_expired() -> void:
 			)
 
 func get_current_attack_context() -> AttackContextData:
-	return AttackContextData.new(
+	var out_context : AttackContextData = AttackContextData.new(
 		context.initiator,
 		context.direction,
 		global_position
 	)
+	out_context.chain = context.chain
+	
+	#print(out_context.chain)
+	
+	return out_context

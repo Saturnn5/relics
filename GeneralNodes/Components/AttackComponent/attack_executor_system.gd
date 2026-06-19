@@ -1,4 +1,4 @@
-class_name AttackExecutor extends Node2D
+class_name AttackExecutorSystem extends Node2D
 
 @onready var attack_component : AttackComponent = $".."
 @onready var movement_component : MovementComponent = $"../../MovementComponent"
@@ -17,10 +17,9 @@ func execute_action(
 	if action.dash:
 		if action.dash.lock_movement:
 			movement_component.disable_movement()
-		# foreswing dash check
-		if action.dash.dash_phase == AttackDashData.DashPhase.FORESWING:
-			start_dash(action.dash, context)
-			
+	
+	# foreswing dash check
+	try_dash(action, context, AttackDashData.DashPhase.FORESWING)
 	
 	# foreswing
 	await get_tree().create_timer(action.timing.foreswing).timeout
@@ -36,31 +35,32 @@ func execute_action(
 			)
 	
 	# active time
-	if action.dash:
-		if action.dash.dash_phase == AttackDashData.DashPhase.ACTIVE:
-			start_dash(action.dash, context)
+	try_dash(action, context, AttackDashData.DashPhase.ACTIVE)
 	
 	await get_tree().create_timer(action.timing.active_time).timeout
 	
 	# backswing
-	if action.dash:
-		if action.dash.dash_phase == AttackDashData.DashPhase.BACKSWING:
-			start_dash(action.dash, context)
+	try_dash(action, context, AttackDashData.DashPhase.BACKSWING)
 	
 	await get_tree().create_timer(action.timing.backswing).timeout
 	
 	movement_component.enable_movement()
 
-func start_dash(
-	movement : AttackDashData,
-	context : AttackContextData
+func try_dash(
+	action : AttackAction,
+	context : AttackContextData,
+	phase : AttackDashData.DashPhase
 ) -> void:
-	if movement.dash_distance <= 0:
-		return
-
-	context.initiator.movement_component.dash_to(
-		context.direction,
-		movement.dash_distance,
-		movement.dash_duration,
-		movement.dash_curve
-	)
+	if action.dash:
+		if action.dash.dash_phase == phase:
+			var movement: AttackDashData = action.dash
+			
+			if movement.dash_distance <= 0:
+				return
+			
+			context.initiator.movement_component.dash_to(
+				context.direction,
+				movement.dash_distance,
+				movement.dash_duration,
+				movement.dash_curve
+			)

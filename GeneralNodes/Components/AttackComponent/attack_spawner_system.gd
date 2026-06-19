@@ -1,10 +1,10 @@
-class_name AttackSpawner extends Node2D
+class_name AttackSpawnerSystem extends Node2D
 
 var hitbox_scene : PackedScene
 var projectile_scene : PackedScene
 
 @onready var attack_component : AttackComponent = $".."
-@onready var executor : AttackExecutor = $"../AttackExecutor"
+@onready var executor : AttackExecutorSystem = $"../AttackExecutorSystem"
 
 func _ready() -> void:
 	hitbox_scene = attack_component.get_hitbox_scene()
@@ -13,7 +13,7 @@ func _ready() -> void:
 func spawn_hitbox(
 	action : AttackAction,
 	context : AttackContextData
-) -> void:	
+) -> void:
 	if action.hitbox.is_projectile:
 		_spawn_projectile(action, context)
 	else:
@@ -99,7 +99,7 @@ func _spawn_projectile(
 		get_tree().current_scene.add_child(projectile)
 	
 	projectile.global_position = context.position + _rotate_offset(action.hitbox.offset, context.direction)
-		
+	
 	projectile.initialize(
 		action,
 		context,
@@ -108,21 +108,7 @@ func _spawn_projectile(
 
 	# configure hitbox
 	var hitbox : HittingBox = projectile.get_node("HittingBox")
-	
 	hitbox.hit_target.connect(attack_component._on_hitbox_hit)
-
-	hitbox.initialize(
-		action,
-		context
-	)
-
-	# configure movement
-	var move : ProjectileMovementComponent = projectile.get_node("ProjectileMovementComponent")
-
-	move.setup(
-		context.direction,
-		action.movement
-	)
 	
 	return hitbox
 

@@ -6,7 +6,7 @@ func _ready() -> void:
 	state_machine.initialize(StateType.Type.IDLE)
 
 	var stomp: AttackMove = create_stomp_attack()
-	attack_component.moves.append(stomp)
+	attack_component.combo.moves.append(stomp)
 
 func create_stomp_attack() -> AttackMove:
 	var atk : Attack = Attack.new()

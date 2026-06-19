@@ -13,15 +13,15 @@ func _ready() -> void:
 	#add_bomb_chain(slash.actions[0])
 	#add_shockwave_to(slash.actions[0])
 	
-	#var lunge : AttackMove = create_lunge_attack()
+	var lunge : AttackMove = create_lunge_attack()
 	#add_delayed_explosion(lunge.actions[0])
 	
-	#var stomp : AttackMove = create_stomp_attack()
+	var stomp : AttackMove = create_stomp_attack()
 	#add_triple_shockwave(stomp.actions[0])
 	
-	attack_component.moves.append(split)
-	#attack_component.moves.append(lunge)
-	#attack_component.moves.append(stomp)
+	attack_component.combo.moves.append(split)
+	attack_component.combo.moves.append(lunge)
+	attack_component.combo.moves.append(stomp)
 
 func create_slash_attack() -> AttackMove:
 	# gameplay effect
@@ -322,7 +322,7 @@ func create_triple_shot() -> AttackMove:
 	
 	var move := AttackMove.new()
 	move.add_action(action)
-	
+		
 	return move
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
