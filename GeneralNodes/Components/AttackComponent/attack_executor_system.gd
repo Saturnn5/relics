@@ -29,7 +29,7 @@ func execute_action(
 	
 	for spawn_data in action.spawned_attacks:
 		if spawn_data.trigger == AttackSpawnData.SpawnTrigger.IMMEDIATE:
-			attack_component.spawner.spawn_attack(
+			attack_component.spawner.spawn_child_attack(
 				spawn_data,
 				context
 			)

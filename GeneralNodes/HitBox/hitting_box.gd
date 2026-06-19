@@ -6,6 +6,10 @@ signal hit_target(
 	context : AttackContextData
 )
 
+signal chain_ended(
+	context : AttackContextData
+)
+
 var attack : Attack
 var action : AttackAction
 var context : AttackContextData
@@ -15,7 +19,8 @@ var collider : CollisionShape2D
 @onready var lifetime_component : LifetimeComponent = $LifetimeComponent
 
 func _ready() -> void:
-	area_entered.connect(AreaEntered)
+	area_entered.connect(_area_entered)
+	lifetime_component.on_expired.connect(_on_expired)
 	pass
 
 func initialize(
@@ -30,6 +35,8 @@ func initialize(
 	
 	_apply_transform(action.hitbox.offset, context.direction)
 	_build_shape(action.hitbox.shape_data)
+	
+	context.chain.active_objects += 1
 
 func _apply_transform(
 	offset : Vector2,
@@ -54,7 +61,7 @@ func _build_shape(shape_data : HitboxShapeData) -> void:
 	
 	add_child(collider)
 
-func AreaEntered(a : Area2D) -> void:
+func _area_entered(a : Area2D) -> void:
 	if a is HurtingBox:
 		# Check to disable entities' attacks from damaging the initiator
 		if a.owner != context.initiator:
@@ -65,3 +72,9 @@ func AreaEntered(a : Area2D) -> void:
 				attack,
 				context
 			)
+
+func _on_expired():
+	context.chain.active_objects -= 1
+	if context.chain.active_objects <= 0:
+		if action.spawned_attacks.size() <= 0:
+			chain_ended.emit(context)

@@ -19,7 +19,57 @@ func spawn_hitbox(
 	else:
 		_spawn_static_hitbox(action, context)
 
-func spawn_attack(
+func _spawn_static_hitbox(
+	action : AttackAction,
+	context : AttackContextData
+) -> HittingBox:
+	var hitbox : HittingBox = hitbox_scene.instantiate()
+	
+	hitbox.hit_target.connect(attack_component._on_hitbox_hit)
+	hitbox.chain_ended.connect(attack_component._on_chain_ended)
+		
+	if action.hitbox.follow_mode == AttackHitboxData.FollowMode.INITIATOR:
+		context.initiator.add_child(hitbox)
+	else:
+		get_tree().current_scene.add_child(hitbox)
+		
+	hitbox.global_position = context.position + _rotate_offset(action.hitbox.offset, context.direction)
+
+	hitbox.initialize(
+		action,
+		context
+	)
+		
+	return hitbox
+
+func _spawn_projectile(
+	action : AttackAction,
+	context : AttackContextData
+) -> HittingBox:
+	var projectile : Projectile = projectile_scene.instantiate()
+	
+	if action.hitbox.follow_mode == AttackHitboxData.FollowMode.INITIATOR:
+		context.initiator.add_child(projectile)
+	else:
+		get_tree().current_scene.add_child(projectile)
+	
+	projectile.global_position = context.position + _rotate_offset(action.hitbox.offset, context.direction)
+	
+	projectile.initialize(
+		action,
+		context,
+		self
+	)
+
+	# configure hitbox
+	var hitbox : HittingBox = projectile.get_node("HittingBox")
+	
+	hitbox.hit_target.connect(attack_component._on_hitbox_hit)
+	hitbox.chain_ended.connect(attack_component._on_chain_ended)
+		
+	return hitbox
+
+func spawn_child_attack(
 	spawn_data : AttackSpawnData,
 	context : AttackContextData
 ) -> void:
@@ -45,7 +95,7 @@ func spawn_attack(
 	spawn_context.chain = context.chain
 	
 	if spawn_data.delay > 0:
-		_spawn_attack_delayed.call_deferred(
+		_spawn_child_attack_delayed.call_deferred(
 			spawn_data, 
 			spawn_context
 		)
@@ -55,7 +105,7 @@ func spawn_attack(
 			spawn_context
 		)
 
-func _spawn_attack_delayed(
+func _spawn_child_attack_delayed(
 	spawn_data : AttackSpawnData,
 	context : AttackContextData
 ) -> void:
@@ -65,53 +115,6 @@ func _spawn_attack_delayed(
 		spawn_data.attack_move,
 		context
 	)
-
-func _spawn_static_hitbox(
-	action : AttackAction,
-	context : AttackContextData
-) -> HittingBox:
-	var hitbox : HittingBox = hitbox_scene.instantiate()
-	
-	hitbox.hit_target.connect(attack_component._on_hitbox_hit)
-		
-	if action.hitbox.follow_mode == AttackHitboxData.FollowMode.INITIATOR:
-		context.initiator.add_child(hitbox)
-	else:
-		get_tree().current_scene.add_child(hitbox)
-		
-	hitbox.global_position = context.position + _rotate_offset(action.hitbox.offset, context.direction)
-
-	hitbox.initialize(
-		action,
-		context
-	)
-	
-	return hitbox
-
-func _spawn_projectile(
-	action : AttackAction,
-	context : AttackContextData
-) -> HittingBox:
-	var projectile : Projectile = projectile_scene.instantiate()
-	
-	if action.hitbox.follow_mode == AttackHitboxData.FollowMode.INITIATOR:
-		context.initiator.add_child(projectile)
-	else:
-		get_tree().current_scene.add_child(projectile)
-	
-	projectile.global_position = context.position + _rotate_offset(action.hitbox.offset, context.direction)
-	
-	projectile.initialize(
-		action,
-		context,
-		self
-	)
-
-	# configure hitbox
-	var hitbox : HittingBox = projectile.get_node("HittingBox")
-	hitbox.hit_target.connect(attack_component._on_hitbox_hit)
-	
-	return hitbox
 
 func _rotate_offset(
 	offset : Vector2,

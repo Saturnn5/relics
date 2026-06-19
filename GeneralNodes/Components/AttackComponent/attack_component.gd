@@ -1,6 +1,7 @@
 class_name AttackComponent extends AttackSource
 
-signal attack_hit(victim : Entity, attack : Attack)
+signal hitbox_hit(victim : Entity, attack : Attack)
+signal chain_ended
 
 @export var hitbox_scene : PackedScene
 @export var projectile_scene : PackedScene
@@ -55,4 +56,9 @@ func _on_hitbox_hit(
 	p_attack : Attack,
 	context : AttackContextData
 ) -> void:
-	attack_hit.emit(entity, p_attack, context)
+	hitbox_hit.emit(entity, p_attack, context)
+
+func _on_chain_ended(
+	context : AttackContextData
+) -> void:
+	chain_ended.emit(context)

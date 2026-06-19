@@ -6,9 +6,8 @@ var moves : Array[AttackMove] = []
 @onready var attack_component : AttackComponent = $".."
 
 func _ready() -> void:
-	attack_component.attack_hit.connect(
-		_on_attack_hit
-	)
+	attack_component.hitbox_hit.connect(_on_attack_hit)
+	attack_component.chain_ended.connect(_on_chain_ended)
 	
 	combo = 0
 
@@ -20,6 +19,7 @@ func get_move_and_step() -> AttackMove:
 	verify_combo()
 	
 	var out : AttackMove = moves[combo]
+	#advance on move usage
 	#advance()
 	
 	return out
@@ -45,6 +45,14 @@ func _on_attack_hit(
 	_attack : Attack,
 	context : AttackContextData
 ) -> void:
+	print("hit")
 	if !context.chain.combo_awarded:
 		combo += 1
 		context.chain.combo_awarded = true
+		context.chain.hits += 1
+
+func _on_chain_ended(
+	context : AttackContextData
+) -> void:
+	if !context.chain.combo_awarded:
+		reset()

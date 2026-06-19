@@ -34,7 +34,7 @@ func initialize(
 func _on_expired() -> void:
 	for spawn_data in attack_action.spawned_attacks:
 		if spawn_data.trigger == AttackSpawnData.SpawnTrigger.ON_EXPIRE:
-			spawner.spawn_attack(
+			spawner.spawn_child_attack(
 				spawn_data,
 				get_current_attack_context()
 			)
