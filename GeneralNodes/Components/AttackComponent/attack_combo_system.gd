@@ -45,7 +45,6 @@ func _on_attack_hit(
 	_attack : Attack,
 	context : AttackContextData
 ) -> void:
-	print("hit")
 	if !context.chain.combo_awarded:
 		combo += 1
 		context.chain.combo_awarded = true
