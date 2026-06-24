@@ -1,0 +1,1 @@
+class_name RuneData extends Resource

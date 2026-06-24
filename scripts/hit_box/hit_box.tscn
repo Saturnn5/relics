@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cda2808csqd22"]
+
+[ext_resource type="Script" uid="uid://c28ud1d3py66k" path="res://scripts/hit_box/hitting_box.gd" id="1_aa2jk"]
+[ext_resource type="PackedScene" uid="uid://bfva31hycqrfi" path="res://scripts/components/lifetime_component/lifetime_component.tscn" id="2_6xsig"]
+
+[node name="HittingBox" type="Area2D" unique_id=184109479]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_aa2jk")
+
+[node name="LifetimeComponent" parent="." unique_id=913361622 instance=ExtResource("2_6xsig")]

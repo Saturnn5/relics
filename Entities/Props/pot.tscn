@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://c7bmbsfmoryc5"]
 
-[ext_resource type="Texture2D" uid="uid://c43ulf7aq0hck" path="res://Entities/Props/Sprites/pot_temp.png" id="1_tl0hh"]
-[ext_resource type="Script" uid="uid://cvf0y4t8cfn6m" path="res://Entities/Props/pot.gd" id="1_uk6y6"]
-[ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="2_ockub"]
-[ext_resource type="PackedScene" uid="uid://cwak73hh3celn" path="res://GeneralNodes/Components/HealthComponent/health_component.tscn" id="4_50rgx"]
-[ext_resource type="Script" uid="uid://du3w0ylc3v4yp" path="res://Entities/Props/Scripts/pot_state_idle.gd" id="4_68oek"]
-[ext_resource type="PackedScene" uid="uid://cwbyllh877bes" path="res://GeneralNodes/Components/MovementComponent/movement_component.tscn" id="5_7yto0"]
-[ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://Entities/Entity/Scripts/entity_state_machine.gd" id="6_605ef"]
-[ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://GeneralNodes/Components/action_buffer_component.gd" id="8_oicna"]
-[ext_resource type="Script" uid="uid://c5nvijkl40gys" path="res://GeneralNodes/Components/Controllers/pot_controller.gd" id="9_doyop"]
+[ext_resource type="Texture2D" uid="uid://c43ulf7aq0hck" path="res://entities/props/sprites/pot_temp.png" id="1_tl0hh"]
+[ext_resource type="Script" uid="uid://cvf0y4t8cfn6m" path="res://entities/props/pot.gd" id="1_uk6y6"]
+[ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/hurt_box/hurt_box.tscn" id="2_ockub"]
+[ext_resource type="PackedScene" path="res://components/health_component/health_component.tscn" id="4_50rgx"]
+[ext_resource type="Script" uid="uid://du3w0ylc3v4yp" path="res://entities/props/scripts/pot_state_idle.gd" id="4_68oek"]
+[ext_resource type="PackedScene" path="res://components/movement_component/movement_component.tscn" id="5_7yto0"]
+[ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://scripts/state_machine/entity_state_machine.gd" id="6_605ef"]
+[ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://scripts/components/action_buffer_component.gd" id="8_oicna"]
+[ext_resource type="Script" uid="uid://c5nvijkl40gys" path="res://scripts/components/entity_controllers/pot_controller.gd" id="9_doyop"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_50rgx"]
 size = Vector2(7.9972777, 6.0020285)
