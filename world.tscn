@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c24xml7va1wbu" path="res://scripts/user_interface/UI_manager.gd" id="1_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://brq8vrjfg5x3x" path="res://scripts/user_interface/inventory/inventory_UI.tscn" id="3_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://ccw7ey24w5n6m" path="res://entities/player/player.tscn" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://dxbqjpfsgk11u" path="res://scripts/pickups/item_pickup.tscn" id="5_036b0"]
 
 [node name="Game" type="Node2D" unique_id=1653628631]
 y_sort_enabled = true
@@ -19,4 +20,5 @@ inventory_ui = NodePath("InventoryUserInterface")
 [node name="GameManager" type="Node" parent="." unique_id=1569480357]
 script = ExtResource("1_f3sb7")
 player_scene = ExtResource("3_tlwt5")
+item_scene = ExtResource("5_036b0")
 metadata/_custom_type_script = "uid://dd67ro0xhvsik"

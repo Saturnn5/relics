@@ -25,8 +25,6 @@ func _ready() -> void:
 	attack_component.combo.moves.append(split)
 	attack_component.combo.moves.append(lunge)
 	attack_component.combo.moves.append(stomp)
-	
-	inventory_component.pickup_item(scrap_basic, 5)
 
 func create_slash_attack() -> AttackMove:
 	# gameplay effect
