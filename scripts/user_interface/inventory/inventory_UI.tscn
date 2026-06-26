@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://brq8vrjfg5x3x"]
+
+[ext_resource type="Script" uid="uid://cod4ae1e88sxo" path="res://scripts/user_interface/inventory/inventory_UI.gd" id="1_1ucyb"]
+[ext_resource type="PackedScene" uid="uid://ct7ccc3f6hupe" path="res://scripts/user_interface/inventory/inventory_slot_UI/inventory_slot_UI.tscn" id="2_6sgh7"]
+
+[node name="InventoryUserInterface" type="Control" unique_id=105231309]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1ucyb")
+slot_scene = ExtResource("2_6sgh7")
+
+[node name="Panel" type="Panel" parent="." unique_id=1544769518]
+layout_mode = 1
+offset_right = 116.0
+offset_bottom = 144.0
+
+[node name="GridContainer" type="GridContainer" parent="Panel" unique_id=1061370118]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+columns = 4

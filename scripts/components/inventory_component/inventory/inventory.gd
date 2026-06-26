@@ -4,196 +4,199 @@ signal inventory_changed
 
 var slots : Array[InventorySlot]
 var num_slots : int
+var num_items : int
+
 
 func _init(
 	size : int
 ) -> void:
 	num_slots = size
-	
-	slots.resize(num_slots)
+
+	for i in range(size):
+		slots.append(
+			InventorySlot.new(
+				InventorySlot.SlotType.GENERIC
+			)
+		)
+
 
 func add_item(
 	item : ItemData,
 	quantity : int
 ) -> bool:
 	var slot : InventorySlot
-	
-	for i in slots.size():
+
+	for i in range(slots.size()):
 		slot = slots[i]
-		
-		if slot == null:
-			continue
-		
+
 		if !slot.accepts(item):
 			continue
-		
-		# check if slot is empty
-		if slot.item == null:
-			# if so, check if it can fit in one slot
+
+		# Empty slot
+		if slot.is_empty():
 			if quantity <= item.max_stack:
-				# if so, put it in the slot
 				set_slot(i, quantity, item)
-				
-				return	true
-			else:
-				# if not, fill the slot and add again with what's left
-				set_slot(i, item.max_stack, item)
-				
-				return add_item(item, quantity - item.max_stack)
-		# if slot is not empty, check if the items can stack
-		elif slot.item.id == item.id:
-				# if so, check if the slot is full
-				if slot.quantity >= item.max_stack:
-					continue
-				
-				var sum : int = slot.quantity + quantity
-				# if not, check if the item(s) can fit into the slot
-				if sum <= item.max_stack:
-					# if so, add it to the slot
-					set_slot(i, sum, item)
+				return true
 
-					return true
-				else:
-					# if not, fill up the slot and add again with what's left
-					set_slot(i, item.max_stack, item)
-					
-					return add_item(item, sum - item.max_stack)
-	
-	return false
+			set_slot(i, item.max_stack, item)
+			return add_item(item, quantity - item.max_stack)
 
-func remove_item(
-	item : ItemData,
-	quantity : int,
-) -> bool:
-	var slot : InventorySlot
-	var slot_quantity : int
-	var difference : int
-	
-	for i in slots.size():
-		slot = slots[i]
-		if slot == null or slot.item == null:
-			continue
-		
+		# Existing stack
 		if slot.item.id != item.id:
 			continue
 
-		slot_quantity = slot.quantity
-		# difference is how much of the item is left in the slot
-		difference = slot_quantity - quantity
+		if slot.quantity >= item.max_stack:
+			continue
 
-		# check if items remain
-		if difference > 0:
-			# if so, update quantity with the leftover
-			set_slot(i, difference, item)
-			
+		var total := slot.quantity + quantity
+
+		if total <= item.max_stack:
+			set_slot(i, total, item)
 			return true
-		
-		# if not, empty the slot
-		empty_slot(i)
-		
-		# check if more items are needed to be removed
-		if difference < 0:
-			# if so, remove again with what's left
-			remove_item(item, -difference)
-		else:
-			return true
-			
+
+		set_slot(i, item.max_stack, item)
+		return add_item(item, total - item.max_stack)
+
 	return false
+
+
+func remove_item(
+	item : ItemData,
+	quantity : int
+) -> bool:
+	var slot : InventorySlot
+
+	for i in range(slots.size()):
+		slot = slots[i]
+
+		if slot.is_empty():
+			continue
+
+		if slot.item.id != item.id:
+			continue
+
+		var difference := slot.quantity - quantity
+
+		if difference > 0:
+			set_slot(i, difference, item)
+			return true
+
+		empty_slot(i)
+
+		if difference < 0:
+			return remove_item(item, -difference)
+
+		return true
+
+	return false
+
 
 func find_item(
 	id : int
 ) -> int:
-	var slot : InventorySlot
-	
-	for i in slots.size():
-		slot = slots[i]
-		
-		if slot == null or slot.item == null:
+	for i in range(slots.size()):
+		var slot := slots[i]
+
+		if slot.is_empty():
 			continue
-		
-		if slot.id == id:
+
+		if slot.item.id == id:
 			return i
-	
+
 	return -1
+
 
 func set_slot(
 	index : int,
 	quantity : int,
 	item : ItemData
 ) -> void:
-	var slot : InventorySlot = slots[index]
+	var slot := slots[index]
 
-	if slot.item.id == item.id:
-		var diff : int = slots[index].quantity - quantity
-	
+	num_items += quantity - slot.quantity
+
+	if slot.is_empty():
+		on_item_added(item, quantity)
+
+	elif slot.item.id == item.id:
+		var diff := quantity - slot.quantity
+
 		if diff > 0:
-			on_item_removed(item, diff)
-		elif diff < 0:
 			on_item_added(item, diff)
-		else:
-			return
+		elif diff < 0:
+			on_item_removed(item, -diff)
+
 	else:
 		on_item_removed(slot.item, slot.quantity)
 		on_item_added(item, quantity)
 
 	slot.item = item
 	slot.quantity = quantity
-	
+
 	inventory_changed.emit()
 
-func empty_slot (
+
+func empty_slot(
 	index : int
 ) -> void:
-	var slot: InventorySlot = slots[index] 
-	
+	var slot := slots[index]
+
+	if slot.is_empty():
+		return
+
+	num_items -= slot.quantity
+
+	var removed_item := slot.item
+	var removed_quantity := slot.quantity
+
 	slot.item = null
 	slot.quantity = 0
 
-	on_item_removed(slot.item, slot.quantity)
+	on_item_removed(removed_item, removed_quantity)
 
-	inventory_changed.emit()
-
-func change_inventory_size(
-	change : int
-) -> void:
-	var old_size := slots.size()
-	
-	num_slots += change
-	
-	slots.resize(num_slots)
-	
-	for i in range(old_size, num_slots):
-		slots[i] = null
-	
 	inventory_changed.emit()
 
 func add_slot(
-	type : InventorySlot.SlotType
+	type : InventorySlot.SlotType = InventorySlot.SlotType.GENERIC
 ) -> void:
-	var slot: InventorySlot = InventorySlot.new(type, null, 0)
-	
-	slots.append(slot)
+	slots.append(
+		InventorySlot.new(type)
+	)
+
 	num_slots += 1
-	
+
 	inventory_changed.emit()
-	
+
+
 func remove_slot(
 	type : InventorySlot.SlotType
 ) -> bool:
-	for i in slots.size():
-		if slots[i].slot_type == type:
-			slots.remove_at(i)
-			num_slots -= 1
-			
-			return true
-	
+	for i in range(slots.size()):
+		var slot := slots[i]
+
+		if slot.slot_type != type:
+			continue
+
+		# Don't delete occupied slots.
+		if slot.item != null:
+			continue
+
+		slots.remove_at(i)
+		num_slots -= 1
+
+		inventory_changed.emit()
+
+		return true
+
 	return false
-			
+
+
 func on_item_added(
 	_item : ItemData,
 	_quantity : int
 ) -> void:
 	pass
+
 
 func on_item_removed(
 	_item : ItemData,

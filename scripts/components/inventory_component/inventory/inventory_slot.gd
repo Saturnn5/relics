@@ -33,4 +33,7 @@ func accepts(
 		return false
 	
 	return p_item.slot == slot_type
+
+func is_empty() -> bool:
+	return item == null
 	

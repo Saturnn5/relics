@@ -3,6 +3,9 @@ class_name Player extends Entity
 var input_direction : Vector2 = Vector2.DOWN
 
 @onready var attack_component : AttackComponent = $AttackComponent
+@onready var inventory_component : InventoryComponent = $InventoryComponent
+
+var scrap_basic: ItemData = preload("res://data/items/scrap/scrap_basic.tres")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,6 +25,8 @@ func _ready() -> void:
 	attack_component.combo.moves.append(split)
 	attack_component.combo.moves.append(lunge)
 	attack_component.combo.moves.append(stomp)
+	
+	inventory_component.pickup_item(scrap_basic, 5)
 
 func create_slash_attack() -> AttackMove:
 	# gameplay effect

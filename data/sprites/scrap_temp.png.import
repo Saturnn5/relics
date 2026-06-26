@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c43ulf7aq0hck"
-path="res://.godot/imported/pot_temp.png-99253df8ca339006934860f7ecfe22e4.ctex"
+uid="uid://cdmoberxfumm1"
+path="res://.godot/imported/scrap_temp.png-aced8d8097b16ec363a2ed371d35382e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/props/sprites/pot_temp.png"
-dest_files=["res://.godot/imported/pot_temp.png-99253df8ca339006934860f7ecfe22e4.ctex"]
+source_file="res://data/sprites/scrap_temp.png"
+dest_files=["res://.godot/imported/scrap_temp.png-aced8d8097b16ec363a2ed371d35382e.ctex"]
 
 [params]
 

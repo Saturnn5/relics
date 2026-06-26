@@ -1,0 +1,43 @@
+class_name UIManager extends CanvasLayer
+
+@export var inventory_ui : InventoryUI
+
+var inventory_component : InventoryComponent
+
+func initialize(
+	component : InventoryComponent
+) -> void:
+	inventory_component = component
+	
+	inventory_ui.set_inventory(
+		inventory_component.main_inventory
+	)
+	
+	#inventory_ui.hide()
+
+func toggle_inventory() -> void:
+	if inventory_ui.visible:
+		close_inventory()
+	else:
+		open_inventory()
+
+func open_inventory() -> void:
+	inventory_ui.show()
+
+func close_inventory() -> void:
+	inventory_ui.hide()
+
+func show_main_inventory() -> void:
+	inventory_ui.set_inventory(
+		inventory_component.main_inventory
+	)
+
+func show_rune_inventory() -> void:
+	inventory_ui.set_inventory(
+		inventory_component.rune_inventory
+	)
+
+func show_equipment_inventory() -> void:
+	inventory_ui.set_inventory(
+		inventory_component.equipment_inventory
+	)

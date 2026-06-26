@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c7bmbsfmoryc5"]
 
-[ext_resource type="Texture2D" uid="uid://c43ulf7aq0hck" path="res://entities/props/sprites/pot_temp.png" id="1_tl0hh"]
+[ext_resource type="Texture2D" uid="uid://c43ulf7aq0hck" path="res://data/sprites/pot_temp.png" id="1_tl0hh"]
 [ext_resource type="Script" uid="uid://cvf0y4t8cfn6m" path="res://entities/props/pot.gd" id="1_uk6y6"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/hurt_box/hurt_box.tscn" id="2_ockub"]
 [ext_resource type="PackedScene" path="res://components/health_component/health_component.tscn" id="4_50rgx"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqdkejvubto8g"
-path="res://.godot/imported/slime_temp.png-3abc4a093e49621d7d7cbfdc0ddcd304.ctex"
+uid="uid://c43ulf7aq0hck"
+path="res://.godot/imported/pot_temp.png-51cfe396c6123eb616bf10affee8f1b0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/slime/sprites/slime_temp.png"
-dest_files=["res://.godot/imported/slime_temp.png-3abc4a093e49621d7d7cbfdc0ddcd304.ctex"]
+source_file="res://data/sprites/pot_temp.png"
+dest_files=["res://.godot/imported/pot_temp.png-51cfe396c6123eb616bf10affee8f1b0.ctex"]
 
 [params]
 

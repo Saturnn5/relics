@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ccw7ey24w5n6m"]
 
 [ext_resource type="Script" uid="uid://bgmqubk55ot0f" path="res://entities/player/player.gd" id="1_4ntmi"]
-[ext_resource type="Texture2D" uid="uid://c33k1hlf1nf03" path="res://entities/player/sprites/nator_temp.png" id="2_od3ui"]
+[ext_resource type="Texture2D" uid="uid://c33k1hlf1nf03" path="res://data/sprites/nator_temp.png" id="2_od3ui"]
 [ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://scripts/state_machine/entity_state_machine.gd" id="3_2xrie"]
 [ext_resource type="Script" uid="uid://dpmq4vxwjwukn" path="res://scripts/state_machine/states/state_idle.gd" id="4_r8fok"]
 [ext_resource type="Script" uid="uid://b5v1y8cg7o42k" path="res://scripts/state_machine/states/state_walk.gd" id="5_nhbkt"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://chfpfanywb54o" path="res://scripts/components/movement_component.gd" id="9_j3ovn"]
 [ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://scripts/components/attack_component/attack_component.tscn" id="9_kyxaw"]
 [ext_resource type="Script" uid="uid://cyioyabg0jvwp" path="res://scripts/components/health_component.gd" id="10_afbqv"]
+[ext_resource type="Script" uid="uid://dex2djax7ih00" path="res://scripts/components/inventory_component.gd" id="11_afbqv"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/hurt_box/hurt_box.tscn" id="13_5udp2"]
 [ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://scripts/components/action_buffer_component.gd" id="14_3xavr"]
 [ext_resource type="Script" uid="uid://biq4gs10mckth" path="res://scripts/components/entity_controllers/player_controller_component.gd" id="15_vpvow"]
@@ -55,6 +56,9 @@ script = ExtResource("9_j3ovn")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=779349569]
 script = ExtResource("10_afbqv")
+
+[node name="InventoryComponent" type="Node" parent="." unique_id=268479920]
+script = ExtResource("11_afbqv")
 
 [node name="HurtBox" parent="." unique_id=518887654 instance=ExtResource("13_5udp2")]
 
