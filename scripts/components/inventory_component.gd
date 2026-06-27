@@ -1,5 +1,7 @@
 class_name InventoryComponent extends Node
 
+var pickup : PackedScene = preload("res://scripts/pickups/item_pickup.tscn")
+
 var main_inventory : MainInventory = MainInventory.new(20)
 var rune_inventory : RuneInventory = RuneInventory.new(1)
 var equipment_inventory : EquipmentInventory = EquipmentInventory.new(1)
@@ -18,11 +20,26 @@ func drop_item(
 	item : ItemData,
 	quantity : int
 ) -> bool:
+	var result : bool
+	var drop : ItemPickup
+	
 	if main_inventory.find_item(item.id) != -1:
-		return main_inventory.remove_item(item, quantity)
+		if main_inventory.remove_item(item, quantity):
+			result = true	
 	elif equipment_inventory.find_item(item.id) != -1:
-		return equipment_inventory.remove_item(item, quantity)
-	return rune_inventory.remove_item(item, quantity)
+		if equipment_inventory.remove_item(item, quantity):
+			result = true
+	else:
+		result = rune_inventory.remove_item(item, quantity)
+	
+	if result:
+		drop = pickup.instantiate()
+		
+		drop.set_item(item)
+		drop.quantity = quantity
+		return true
+	
+	return false
 
 func equip_rune(
 	item : ItemData,
