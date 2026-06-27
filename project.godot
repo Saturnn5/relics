@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 PlayerManager="*uid://cjj3a7amamfka"
 DragManager="*uid://b5shwhw8a2rhc"
+InputManager="*uid://qq7paiorrp6i"
 
 [display]
 

@@ -32,10 +32,8 @@ func start_drag(
 	icon.size = Vector2(24, 24)
 	
 	ui_root.add_child(icon)
-
-func update(pos : Vector2) -> void:
-	if active and icon:
-		icon.global_position = pos
+	
+	InputManager.current_layer = InputManager.Layer.UI
 
 func clear() -> void:
 	active = false
@@ -47,8 +45,11 @@ func clear() -> void:
 	if icon:
 		icon.queue_free()
 		icon = null
+	
+	InputManager.current_layer = InputManager.Layer.GAMEPLAY
 
 func _process(_delta: float) -> void:
+	#print(icon)
 	if active and icon:
 		icon.global_position = get_viewport().get_mouse_position()
 
@@ -108,3 +109,12 @@ func cancel_or_keep() -> void:
 			from_inventory.add_item(item, quantity)
 	
 		from_inventory.inventory_changed.emit()
+
+func remove_one_from_drag() -> void:
+	if !active:
+		return
+	
+	quantity -= 1
+	
+	if quantity <= 0:
+		clear()

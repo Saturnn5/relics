@@ -34,13 +34,20 @@ func refresh() -> void:
 func _gui_input(event : InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			
 			accept_event()
 			
 			if DragManager.active:
 				drop_item()
 			else:
 				begin_drag()
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			accept_event()
+
+			if DragManager.active:
+				drop_one_item()
+			else:
+				begin_drag_half()
+			
 
 func begin_drag() -> void:
 	var slot: InventorySlot = inventory.slots[slot_index]
@@ -57,6 +64,28 @@ func begin_drag() -> void:
 	)
 	
 	inventory.empty_slot(slot_index)
+
+func begin_drag_half() -> void:
+	var slot: InventorySlot = inventory.slots[slot_index]
+	
+	if slot == null or slot.is_empty():
+		return
+	
+	var amount_to_move = slot.quantity / 2
+	
+	DragManager.start_drag(
+		slot.item,
+		amount_to_move,
+		inventory,
+		slot_index,
+		slot.item.icon,
+	)
+	
+	inventory.set_slot(
+		slot_index,
+		slot.quantity - amount_to_move,
+		slot.item
+	)
 
 func drop_item() -> void:
 	var target_slot: InventorySlot = inventory.slots[slot_index]
@@ -93,3 +122,29 @@ func drop_item() -> void:
 	DragManager.item = temp_item
 	DragManager.quantity = temp_qty
 	DragManager.from_index = slot_index
+
+func drop_one_item() -> void:
+	var target_slot: InventorySlot = inventory.slots[slot_index]
+	
+	# put into empty slot
+	if target_slot == null or target_slot.is_empty():
+		inventory.set_slot(slot_index, 1, DragManager.item)
+		DragManager.remove_one_from_drag()
+		return
+	
+	# stack together
+	if target_slot.item.id == DragManager.item.id:
+		var total : int = target_slot.quantity + 1
+		
+		inventory.set_slot(
+			slot_index,
+			min(total, target_slot.item.max_stack),
+			target_slot.item
+		)
+		
+		var leftover: int = total - target_slot.item.max_stack
+		if leftover > 0:
+			inventory.add_item(DragManager.item, leftover)
+		
+		DragManager.remove_one_from_drag()
+		return

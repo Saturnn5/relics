@@ -15,10 +15,11 @@ func _process(_delta : float) -> void:
 	
 
 func _unhandled_input(event : InputEvent) -> void:
+	if InputManager.current_layer != InputManager.Layer.GAMEPLAY:
+		return
+
 	if event.is_action_pressed("lmb"):
-		# Don't shoot if the player is dropping an item into the world
-		if !DragManager.active:
-			action_buffer.push(Action.Type.ATTACK)
+		action_buffer.push(Action.Type.ATTACK)
 	
 	if event.is_action_pressed("dash"):
 		action_buffer.push(Action.Type.DASH)
