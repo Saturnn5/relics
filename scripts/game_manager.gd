@@ -8,6 +8,8 @@ var player : Node
 @onready var ui_manager : UIManager = $"../UI"
 
 func _ready() -> void:
+	DragManager.world_root = world
+	
 	spawn_player()
 	
 	setup_ui()

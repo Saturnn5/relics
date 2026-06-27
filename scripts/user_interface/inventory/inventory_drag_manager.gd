@@ -10,6 +10,8 @@ var active : bool = false
 
 var ui_root : Control
 
+var world_root : Node
+
 func start_drag(
 	p_item : ItemData,
 	p_quantity : int,
@@ -46,6 +48,63 @@ func clear() -> void:
 		icon.queue_free()
 		icon = null
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if active and icon:
 		icon.global_position = get_viewport().get_mouse_position()
+
+func _unhandled_input(event : InputEvent) -> void:
+	if not active:
+		return
+	
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		finish_drop()
+
+func finish_drop() -> void:
+	var world_mouse_pos : Vector2 = get_viewport().get_mouse_position()
+	
+	var ui_hover : Control = get_viewport().gui_get_hovered_control()
+	
+	if ui_hover == null:
+		drop_to_world(world_mouse_pos)
+	else:
+		cancel_or_keep()
+	
+	clear()
+
+func drop_to_world(pos : Vector2) -> void:
+	var drop : ItemPickup = preload("res://scripts/pickups/item_pickup.tscn").instantiate()
+	
+	drop.global_position = pos
+	
+	world_root.add_child(drop)
+	
+	drop.initialize(item, quantity)
+
+func cancel_or_keep() -> void:
+		# If item was never actually moved out safely, restore it
+		if from_inventory == null:
+			return
+	
+		var slot := from_inventory.slots[from_index]
+	
+		# If original slot is empty, restore it
+		if slot == null or slot.is_empty():
+			from_inventory.set_slot(from_index, quantity, item)
+			return
+	
+		# If same item exists, try to merge back
+		if slot.item.id == item.id:
+			var total := slot.quantity + quantity
+			var max_stack := item.max_stack
+	
+			if total <= max_stack:
+				from_inventory.set_slot(from_index, total, item)
+			else:
+				from_inventory.set_slot(from_index, max_stack, item)
+	
+				var leftover := total - max_stack
+				from_inventory.add_item(item, leftover)
+		else:
+			from_inventory.add_item(item, quantity)
+	
+		from_inventory.inventory_changed.emit()

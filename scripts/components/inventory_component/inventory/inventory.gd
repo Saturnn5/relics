@@ -19,7 +19,6 @@ func _init(
 			)
 		)
 
-
 func add_item(
 	item : ItemData,
 	quantity : int
@@ -59,7 +58,6 @@ func add_item(
 
 	return false
 
-
 func remove_item(
 	item : ItemData,
 	quantity : int
@@ -90,7 +88,6 @@ func remove_item(
 
 	return false
 
-
 func find_item(
 	id : int
 ) -> int:
@@ -104,7 +101,6 @@ func find_item(
 			return i
 
 	return -1
-
 
 func set_slot(
 	index : int,
@@ -134,7 +130,6 @@ func set_slot(
 	slot.quantity = quantity
 
 	inventory_changed.emit()
-
 
 func empty_slot(
 	index : int
@@ -167,7 +162,6 @@ func add_slot(
 
 	inventory_changed.emit()
 
-
 func remove_slot(
 	type : InventorySlot.SlotType
 ) -> bool:
@@ -190,13 +184,11 @@ func remove_slot(
 
 	return false
 
-
 func on_item_added(
 	_item : ItemData,
 	_quantity : int
 ) -> void:
 	pass
-
 
 func on_item_removed(
 	_item : ItemData,
