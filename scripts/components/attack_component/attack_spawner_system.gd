@@ -38,7 +38,7 @@ func _spawn_static_hitbox(
 	if action.hitbox.spawn_anchor == AttackHitboxData.SpawnAnchor.ORIGIN:
 		hitbox.global_position = context.origin
 	elif action.hitbox.spawn_anchor == AttackHitboxData.SpawnAnchor.INITIATOR:
-		hitbox.global_position = context.initiator.position
+		hitbox.global_position = context.initiator.global_position
 	
 	hitbox.global_position += _rotate_offset(action.hitbox.offset, context.direction)
 
@@ -46,6 +46,9 @@ func _spawn_static_hitbox(
 		action,
 		context
 	)
+	
+	if context.direction != Vector2.ZERO:
+		hitbox.rotation = context.direction.angle()
 		
 	return hitbox
 
@@ -73,6 +76,9 @@ func _spawn_projectile(
 	
 	hitbox.hit_target.connect(attack_component._on_hitbox_hit)
 	hitbox.chain_ended.connect(attack_component._on_chain_ended)
+	
+	if context.direction != Vector2.ZERO:
+		hitbox.rotation = context.direction.angle()
 		
 	return hitbox
 
@@ -100,7 +106,7 @@ func spawn_child_attack(
 		context.origin + _rotate_offset(spawn_data.offset, context.direction)
 	)
 	spawn_context.chain = context.chain
-	
+		
 	if spawn_data.delay > 0:
 		_spawn_child_attack_delayed.call_deferred(
 			spawn_data, 
@@ -128,3 +134,4 @@ func _rotate_offset(
 	direction : Vector2
 ) -> Vector2:
 	return offset.rotated(direction.angle() - PI / 2)
+	

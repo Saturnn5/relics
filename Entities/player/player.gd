@@ -22,9 +22,9 @@ func _ready() -> void:
 	var stomp : AttackMove = create_stomp_attack()
 	#add_triple_shockwave(stomp.actions[0])
 	
-	attack_component.combo.moves.append(stomp)
 	attack_component.combo.moves.append(split)
 	attack_component.combo.moves.append(lunge)
+	attack_component.combo.moves.append(stomp)
 
 func create_slash_attack() -> AttackMove:
 	# gameplay effect

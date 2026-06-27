@@ -33,21 +33,9 @@ func initialize(
 		
 	lifetime_component.start_lifetime(action.hitbox.lifespan)
 	
-	_apply_transform(action.hitbox.offset, context.direction)
 	_build_shape(action.hitbox.shape_data)
 	
 	context.chain.active_objects += 1
-
-func _apply_transform(
-	offset : Vector2,
-	direction : Vector2
-) -> void:
-	if direction != Vector2.ZERO:
-		rotation = direction.angle() 
-	else:
-		rotation = 0.0
-	
-	position += offset.rotated(rotation - PI / 2)
 	
 func _build_shape(shape_data : HitboxShapeData) -> void:
 	collider = CollisionShape2D.new()
