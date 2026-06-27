@@ -22,9 +22,9 @@ func _ready() -> void:
 	var stomp : AttackMove = create_stomp_attack()
 	#add_triple_shockwave(stomp.actions[0])
 	
+	attack_component.combo.moves.append(stomp)
 	attack_component.combo.moves.append(split)
 	attack_component.combo.moves.append(lunge)
-	attack_component.combo.moves.append(stomp)
 
 func create_slash_attack() -> AttackMove:
 	# gameplay effect
@@ -92,7 +92,6 @@ func create_lunge_attack() -> AttackMove:
 
 
 func create_stomp_attack() -> AttackMove:
-
 	# gameplay effect
 	var atk : Attack = Attack.new()
 	atk.damage = 1.0
@@ -109,6 +108,7 @@ func create_stomp_attack() -> AttackMove:
 	hitbox.lifespan = timing.active_time
 	hitbox.offset = Vector2.ZERO
 	hitbox.shape_data = CircleHitboxShapeData.new(25)
+	hitbox.spawn_anchor = AttackHitboxData.SpawnAnchor.INITIATOR
 
 	# movement
 	var movement : AttackDashData = AttackDashData.new()

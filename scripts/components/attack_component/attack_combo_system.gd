@@ -19,8 +19,9 @@ func get_move_and_step() -> AttackMove:
 	verify_combo()
 	
 	var out : AttackMove = moves[combo]
+	
 	#advance on move usage
-	#advance()
+	advance()
 	
 	return out
 
@@ -54,4 +55,5 @@ func _on_chain_ended(
 	context : AttackContextData
 ) -> void:
 	if !context.chain.combo_awarded:
-		reset()
+		#reset()
+		return

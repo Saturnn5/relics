@@ -28,12 +28,19 @@ func _spawn_static_hitbox(
 	hitbox.hit_target.connect(attack_component._on_hitbox_hit)
 	hitbox.chain_ended.connect(attack_component._on_chain_ended)
 		
-	if action.hitbox.follow_mode == AttackHitboxData.FollowMode.INITIATOR:
-		context.initiator.add_child(hitbox)
-	else:
+	if action.hitbox.follow_mode == AttackHitboxData.FollowMode.NONE:
 		get_tree().current_scene.add_child(hitbox)
-		
-	hitbox.global_position = context.position + _rotate_offset(action.hitbox.offset, context.direction)
+	elif action.hitbox.follow_mode == AttackHitboxData.FollowMode.INITIATOR:
+		context.initiator.add_child(hitbox)
+	
+	# dash attacks can use spawn_anchor initiator to use updated initiator position
+	# instead of where an attack/dash may have began
+	if action.hitbox.spawn_anchor == AttackHitboxData.SpawnAnchor.ORIGIN:
+		hitbox.global_position = context.origin
+	elif action.hitbox.spawn_anchor == AttackHitboxData.SpawnAnchor.INITIATOR:
+		hitbox.global_position = context.initiator.position
+	
+	hitbox.global_position += _rotate_offset(action.hitbox.offset, context.direction)
 
 	hitbox.initialize(
 		action,
@@ -53,7 +60,7 @@ func _spawn_projectile(
 	else:
 		get_tree().current_scene.add_child(projectile)
 	
-	projectile.global_position = context.position + _rotate_offset(action.hitbox.offset, context.direction)
+	projectile.global_position = context.origin + _rotate_offset(action.hitbox.offset, context.direction)
 	
 	projectile.initialize(
 		action,
@@ -90,7 +97,7 @@ func spawn_child_attack(
 	var spawn_context : AttackContextData = AttackContextData.new(
 		context.initiator,
 		direction,
-		context.position + _rotate_offset(spawn_data.offset, context.direction)
+		context.origin + _rotate_offset(spawn_data.offset, context.direction)
 	)
 	spawn_context.chain = context.chain
 	

@@ -73,7 +73,6 @@ func dash_to(
 	duration : float = 0.2,
 	curve : Curve = null
 ) -> void:
-
 	if distance <= 0.0:
 		return
 

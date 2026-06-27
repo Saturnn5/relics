@@ -2,7 +2,7 @@ class_name AttackContextData extends Resource
 
 var initiator : Entity
 var direction : Vector2
-var position : Vector2
+var origin : Vector2
 
 var chain : AttackChainData
 
@@ -13,4 +13,4 @@ func _init(
 ) -> void:
 	initiator = p_initiator
 	direction = p_direction
-	position = p_position
+	origin = p_position
