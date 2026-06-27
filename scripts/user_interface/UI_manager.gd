@@ -45,3 +45,16 @@ func show_equipment_inventory() -> void:
 	inventory_ui.set_inventory(
 		inventory_component.equipment_inventory
 	)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("inventory"):
+		if !inventory_ui.visible:
+			toggle_inventory()
+			show_main_inventory()
+		elif inventory_ui.inventory == inventory_component.equipment_inventory:
+			toggle_inventory()
+		elif inventory_ui.inventory == inventory_component.main_inventory:
+			show_rune_inventory()
+		elif inventory_ui.inventory == inventory_component.rune_inventory:
+			show_equipment_inventory()
+		

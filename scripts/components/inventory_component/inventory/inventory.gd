@@ -6,7 +6,6 @@ var slots : Array[InventorySlot]
 var num_slots : int
 var num_items : int
 
-
 func _init(
 	size : int
 ) -> void:

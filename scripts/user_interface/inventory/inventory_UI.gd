@@ -4,7 +4,7 @@ class_name InventoryUI extends Control
 
 @onready var grid: GridContainer = $Panel/GridContainer
 
-var inventory: Inventory
+var inventory : Inventory
 
 func set_inventory(inv: Inventory):
 	# disconnect previous inventory's signal
