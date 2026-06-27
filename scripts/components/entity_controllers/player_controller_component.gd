@@ -14,8 +14,8 @@ func _process(_delta : float) -> void:
 	).normalized()
 	
 
-func _input(event : InputEvent) -> void:
-	if event.is_action_pressed("lmb"):
+func _unhandled_input(event : InputEvent) -> void:
+	if event.is_action_pressed("lmb"):		
 		action_buffer.push(Action.Type.ATTACK)
 	
 	if event.is_action_pressed("dash"):

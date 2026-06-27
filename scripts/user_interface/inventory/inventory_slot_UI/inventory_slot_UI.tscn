@@ -17,6 +17,7 @@ script = ExtResource("1_l3d5j")
 layout_mode = 0
 offset_right = 24.0
 offset_bottom = 24.0
+mouse_filter = 1
 
 [node name="Icon" type="TextureRect" parent="Background" unique_id=1229092686]
 layout_mode = 1

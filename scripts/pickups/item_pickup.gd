@@ -23,7 +23,6 @@ func refresh() -> void:
 		sprite.texture = item.icon
 	if quantity:
 		label.text = str(quantity)
-		print(quantity)
 		
 
 func interact(entity : Entity) -> void:

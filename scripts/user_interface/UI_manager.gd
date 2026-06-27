@@ -4,6 +4,8 @@ class_name UIManager extends CanvasLayer
 
 var inventory_component : InventoryComponent
 
+@onready var root : Control = $UIRoot
+
 func initialize(
 	component : InventoryComponent
 ) -> void:
@@ -14,6 +16,8 @@ func initialize(
 	)
 	
 	#inventory_ui.hide()
+	
+	DragManager.ui_root = root
 
 func toggle_inventory() -> void:
 	if inventory_ui.visible:
