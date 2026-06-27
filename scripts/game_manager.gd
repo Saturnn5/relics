@@ -32,12 +32,16 @@ func setup_ui() -> void:
 func spawn_test_items() -> void:
 	var pickup : ItemPickup = preload("res://scripts/pickups/item_pickup.tscn").instantiate()
 	var pickup2 : ItemPickup = preload("res://scripts/pickups/item_pickup.tscn").instantiate()
+	var pickup3 : ItemPickup = preload("res://scripts/pickups/item_pickup.tscn").instantiate()
 
 	pickup.global_position = Vector2(150, 150)
-	pickup2.global_position = Vector2(160, 150)
+	pickup2.global_position = Vector2(174, 150)
+	pickup3.global_position = Vector2(198, 150)
 
 	world.add_child(pickup)
 	world.add_child(pickup2)
+	world.add_child(pickup3)
 
 	pickup.initialize(preload("res://data/items/scrap/scrap_basic.tres"), 20)
-	pickup2.initialize(preload("res://data/items/scrap/scrap_basic.tres"), 20)
+	pickup2.initialize(preload("res://data/items/scrap/scrap_basic_2.tres"), 20)
+	pickup3.initialize(preload("res://data/items/scrap/scrap_basic_3.tres"), 20)

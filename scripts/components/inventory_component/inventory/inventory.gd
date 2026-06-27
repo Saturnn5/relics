@@ -108,6 +108,10 @@ func set_slot(
 	item : ItemData
 ) -> void:
 	var slot := slots[index]
+	
+	if quantity <= 0:
+		empty_slot(index)
+		return
 
 	num_items += quantity - slot.quantity
 

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://msk1hy521j2t"]
+
+[ext_resource type="Texture2D" uid="uid://c7yjmeohpdexj" path="res://data/sprites/scrap_temp_2.png" id="1_3rab0"]
+[ext_resource type="Script" uid="uid://or6o8xxed6lg" path="res://resources/inventory/item_data.gd" id="2_0law4"]
+
+[resource]
+script = ExtResource("2_0law4")
+tags = 1
+id = 2
+display_name = "Ruins Rubble"
+description = "A piece of the ruins of the Lost City"
+icon = ExtResource("1_3rab0")
+max_stack = 16
+metadata/_custom_type_script = "uid://or6o8xxed6lg"

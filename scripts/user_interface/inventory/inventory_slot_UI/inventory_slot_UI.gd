@@ -70,8 +70,8 @@ func begin_drag_half() -> void:
 	
 	if slot == null or slot.is_empty():
 		return
-	
-	var amount_to_move = slot.quantity / 2
+		
+	var amount_to_move = max(floori(slot.quantity * 0.5), 1)
 	
 	DragManager.start_drag(
 		slot.item,
@@ -108,7 +108,11 @@ func drop_item() -> void:
 		
 		var leftover: int = total - target_slot.item.max_stack
 		if leftover > 0:
-			inventory.add_item(DragManager.item, leftover)
+			DragManager.from_inventory.set_slot(
+				DragManager.from_index,
+				leftover,
+				DragManager.item
+			)
 		
 		DragManager.clear()
 		return
