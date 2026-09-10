@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ccw7ey24w5n6m"]
 
-[ext_resource type="Script" uid="uid://bgmqubk55ot0f" path="res://entities/player/player.gd" id="1_4ntmi"]
+[ext_resource type="Script" uid="uid://bgmqubk55ot0f" path="res://Entities/player/player.gd" id="1_4ntmi"]
 [ext_resource type="Texture2D" uid="uid://c33k1hlf1nf03" path="res://data/sprites/nator_temp.png" id="2_od3ui"]
 [ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://scripts/state_machine/entity_state_machine.gd" id="3_2xrie"]
 [ext_resource type="Script" uid="uid://dpmq4vxwjwukn" path="res://scripts/state_machine/states/state_idle.gd" id="4_r8fok"]

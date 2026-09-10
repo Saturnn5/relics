@@ -1,5 +1,4 @@
-class_name ControllerComponent
-extends Node
+class_name ControllerComponent extends Node
 
 @onready var entity : Entity = $".."
 @onready var action_buffer : ActionBufferComponent = $"../ActionBufferComponent"
