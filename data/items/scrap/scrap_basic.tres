@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://3bisl0q0o1cy"]
 
-[ext_resource type="Texture2D" uid="uid://cdmoberxfumm1" path="res://data/sprites/scrap_temp.png" id="1_kscmw"]
+[ext_resource type="Texture2D" uid="uid://1rfbnyh71l57" path="res://data/sprites/scrap_temp.png" id="1_kscmw"]
 [ext_resource type="Script" uid="uid://or6o8xxed6lg" path="res://resources/inventory/item_data.gd" id="1_nd0qu"]
 
 [resource]
