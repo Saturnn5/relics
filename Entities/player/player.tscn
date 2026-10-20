@@ -16,7 +16,7 @@
 [ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://scripts/components/action_buffer_component.gd" id="14_wq0jh"]
 [ext_resource type="Script" uid="uid://biq4gs10mckth" path="res://scripts/components/entity_controllers/player_controller_component.gd" id="15_gt4e4"]
 [ext_resource type="Script" uid="uid://crtudulpo5712" path="res://scripts/components/stats_component.gd" id="16_yqrof"]
-[ext_resource type="Resource" uid="uid://bsfabfw76js27" path="res://resources/stats/player_stats.tres" id="17_3wlsy"]
+[ext_resource type="Resource" uid="uid://bsfabfw76js27" path="res://data/stats/player_stats.tres" id="17_3wlsy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vtle1"]
 size = Vector2(6, 7)
