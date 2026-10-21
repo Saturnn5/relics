@@ -28,11 +28,14 @@ func accepts(
 ) -> bool:
 	if slot_type == SlotType.GENERIC:
 		return true
-	
-	if item.equipment_data == null:
+
+	if slot_type == SlotType.RUNE:
+		return p_item.has_tag(ItemData.TAG_RUNE)
+
+	if p_item.equipment_data == null:
 		return false
 	
-	return p_item.slot == slot_type
+	return p_item.equipment_data.equipment_type == slot_type
 
 func is_empty() -> bool:
 	return item == null

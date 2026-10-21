@@ -6,10 +6,14 @@ var slots : Array[InventorySlot]
 var num_slots : int
 var num_items : int
 
+var inventory_component : InventoryComponent
+
 func _init(
-	size : int
+	size : int,
+	parent : InventoryComponent = null
 ) -> void:
 	num_slots = size
+	inventory_component = parent
 
 	for i in range(size):
 		slots.append(
@@ -188,13 +192,15 @@ func remove_slot(
 	return false
 
 func on_item_added(
-	_item : ItemData,
-	_quantity : int
+	item : ItemData,
+	quantity : int,
 ) -> void:
-	pass
+	if inventory_component != null:
+		inventory_component.on_item_added(item, quantity, self)
 
 func on_item_removed(
-	_item : ItemData,
-	_quantity : int
+	item : ItemData,
+	quantity : int,
 ) -> void:
-	pass
+	if inventory_component != null:
+		inventory_component.on_item_removed(item, quantity, self)

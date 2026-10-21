@@ -1,7 +1,7 @@
 class_name StatModifier extends Resource
 
 # tied to values in entity_stats.gd
-enum stat_type {
+enum StatType {
 	max_health,
 	health_regen,
 	health_regen_downtime,
@@ -31,7 +31,7 @@ enum stat_type {
 	luck,
 }
 
-enum modifier_type {
+enum ModifierType {
 	# value should be 20 for 20% buff (if stat is 100)
 	FLAT,
 	# value should be 0.2 for 20% buff
@@ -40,11 +40,15 @@ enum modifier_type {
 	MULTIPLICATIVE
 }
 
-@export var type : stat_type
-@export var modifier : modifier_type
+@export var type : StatType
+@export var modifier : ModifierType
 @export var value : float
 
-func _init(in_type : stat_type, in_mod_type : modifier_type, in_value : float) -> void:
+func _init(
+		in_type : StatType,
+		in_mod_type : ModifierType,
+		in_value : float
+) -> void:
 	type = in_type
 	modifier = in_mod_type
 	value = in_value

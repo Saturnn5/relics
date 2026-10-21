@@ -45,3 +45,9 @@ func spawn_test_items() -> void:
 	pickup.initialize(preload("res://data/items/scrap/scrap_basic.tres"), 20)
 	pickup2.initialize(preload("res://data/items/scrap/scrap_basic_2.tres"), 20)
 	pickup3.initialize(preload("res://data/items/scrap/scrap_basic_3.tres"), 20)
+	
+	var helm_data : EquipmentData = EquipmentData.new()
+	helm_data.equipment_type = InventorySlot.SlotType.HELMET
+	helm_data.modifiers = [StatModifier.new(StatModifier.StatType.luck, StatModifier.ModifierType.FLAT, 1)]
+	pickup.item.equipment_data = helm_data
+	pickup.item.max_stack = 16

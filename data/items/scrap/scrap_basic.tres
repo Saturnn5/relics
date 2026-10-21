@@ -5,10 +5,9 @@
 
 [resource]
 script = ExtResource("1_nd0qu")
-tags = 1
+tags = 4
 id = 1
 display_name = "Ruins Rubble"
 description = "A piece of the ruins of the Lost City"
 icon = ExtResource("1_kscmw")
-max_stack = 16
 metadata/_custom_type_script = "uid://or6o8xxed6lg"

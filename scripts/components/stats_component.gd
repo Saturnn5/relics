@@ -11,7 +11,7 @@ func _ready() -> void:
 
 func add_buff(
 		modifier : StatModifier,
-		duration : float
+		duration : float = -1.0
 ) -> int:
 	var buff_id: int = next_buff_id
 	next_buff_id += 1
@@ -42,10 +42,10 @@ func refresh_stats() -> void:
 	# Apply flat modifiers and collect additive percentages.
 	for buff in active_buffs:
 		match buff.modifier.modifier:
-			StatModifier.modifier_type.FLAT:
+			StatModifier.ModifierType.FLAT:
 				current_stats.apply_modifier(buff.modifier)
 
-			StatModifier.modifier_type.ADDITIVE:
+			StatModifier.ModifierType.ADDITIVE:
 				var stat: int = buff.modifier.type
 
 				if not additive_totals.has(stat):
@@ -55,7 +55,7 @@ func refresh_stats() -> void:
 
 	# Apply the combined additive percentage for each stat.
 	for stat in additive_totals:
-		var stat_name: String = StatModifier.stat_type.keys()[stat]
+		var stat_name: String = StatModifier.StatType.keys()[stat]
 		var current_value: float = current_stats.get(stat_name)
 
 		current_stats.set(
@@ -65,7 +65,7 @@ func refresh_stats() -> void:
 
 	# Apply multiplicative modifiers.
 	for buff in active_buffs:
-		if buff.modifier.modifier == StatModifier.modifier_type.MULTIPLICATIVE:
+		if buff.modifier.modifier == StatModifier.ModifierType.MULTIPLICATIVE:
 			current_stats.apply_modifier(buff.modifier)
 
 func _process(delta: float) -> void:

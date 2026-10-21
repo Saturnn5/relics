@@ -1,12 +1,13 @@
 class_name EquipmentInventory extends Inventory
 
 func _init(
-	size : int
+	size : int,
+	parent : InventoryComponent = null
 ) -> void:
+	# minimum size = 5
 	if size < 5:
 		size = 5
-	
-	super(size)
+	super(size, parent)
 
 	slots[0] = InventorySlot.new(InventorySlot.SlotType.WEAPON)
 	slots[1] = InventorySlot.new(InventorySlot.SlotType.HELMET)

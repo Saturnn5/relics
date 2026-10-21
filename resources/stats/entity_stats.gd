@@ -50,15 +50,15 @@ class_name EntityStats extends Resource
 @export var luck : float = 1.0
 
 func apply_modifier(buff: StatModifier) -> void:
-	var stat_name: String = StatModifier.stat_type.keys()[buff.type]
+	var stat_name: String = StatModifier.StatType.keys()[buff.type]
 	var current_value: float = get(stat_name)
 
 	match buff.modifier:
-		StatModifier.modifier_type.FLAT:
+		StatModifier.ModifierType.FLAT:
 			current_value += buff.value
-		StatModifier.modifier_type.ADDITIVE:
+		StatModifier.ModifierType.ADDITIVE:
 			current_value *= 1.0 + buff.value
-		StatModifier.modifier_type.MULTIPLICATIVE:
+		StatModifier.ModifierType.MULTIPLICATIVE:
 			current_value *= buff.value
 
 	set(stat_name, current_value)

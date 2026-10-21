@@ -92,8 +92,9 @@ func drop_item() -> void:
 	
 	# put into empty slot
 	if target_slot == null or target_slot.is_empty():
-		inventory.set_slot(slot_index, DragManager.quantity, DragManager.item)
-		DragManager.clear()
+		if target_slot.accepts(DragManager.item):
+			inventory.set_slot(slot_index, DragManager.quantity, DragManager.item)		
+			DragManager.clear()
 		return
 	
 	# stack together
@@ -152,3 +153,15 @@ func drop_one_item() -> void:
 		
 		DragManager.remove_one_from_drag()
 		return
+
+func update_equipment_effects(
+		source: Inventory,
+		target: Inventory,
+		item: ItemData,
+		quantity: int
+) -> void:
+	if source is EquipmentInventory and target is not EquipmentInventory:
+		source.on_item_removed(item, quantity)
+		
+	if target is EquipmentInventory and source is not EquipmentInventory:
+		target.on_item_added(item, quantity)
