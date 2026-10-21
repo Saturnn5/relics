@@ -10,8 +10,6 @@ var active : bool = false
 
 var ui_root : Control
 
-var world_root : Node
-
 func start_drag(
 	p_item : ItemData,
 	p_quantity : int,

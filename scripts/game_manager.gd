@@ -7,9 +7,7 @@ var player : Node
 @onready var world : Node = $"../World"
 @onready var ui_manager : UIManager = $"../UI"
 
-func _ready() -> void:
-	DragManager.world_root = world
-	
+func _ready() -> void:	
 	spawn_player()
 	
 	setup_ui()
