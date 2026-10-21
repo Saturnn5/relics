@@ -58,7 +58,6 @@ func add_item(
 
 		set_slot(i, item.max_stack, item)
 		return add_item(item, total - item.max_stack)
-
 	return false
 
 func remove_item(

@@ -9,6 +9,8 @@ var equipment_inventory : EquipmentInventory = EquipmentInventory.new(1, self)
 var inventory_modifiers : Array[InventoryModifier]
 # 
 var equipment_buff_ids: Dictionary = {}
+var relic_buff_ids: Dictionary = {}
+var rune_buff_ids: Dictionary = {}
 
 @onready var owner_entity : Entity = $".."
 
@@ -18,14 +20,18 @@ func pickup_item(
 	item : ItemData,
 	quantity : int
 ) -> bool:
-	return main_inventory.add_item(item, quantity)
+	if main_inventory.add_item(item, quantity):
+		if item.relic_data != null:
+			apply_modifiers(item, quantity, item.relic_data.on_pickup_stat_modifiers, relic_buff_ids)
+		return true
+	return false
 
 func drop_item(
 	item : ItemData,
-	quantity : int
+	quantity : int,
+	world_position : Vector2
 ) -> bool:
 	var result : bool
-	var drop : ItemPickup
 	
 	if main_inventory.find_item(item.id) != -1:
 		if main_inventory.remove_item(item, quantity):
@@ -37,15 +43,27 @@ func drop_item(
 		result = rune_inventory.remove_item(item, quantity)
 	
 	if result:
-		drop = pickup.instantiate()
-		
-		drop.set_item(item)
-		drop.quantity = quantity
+		if world_position == null:
+				world_position = owner_entity.get_global_position()
+		_spawn_item_pickup(item, quantity, world_position)
 		return true
-	
 	return false
 
-func equip_rune(
+func _spawn_item_pickup(
+	item : ItemData,
+	quantity : int,
+	world_position : Vector2
+) -> void:
+	var drop : ItemPickup= pickup.instantiate()
+
+	get_tree().current_scene.add_child(drop)
+	drop.global_position = world_position
+	drop.initialize(item, quantity)
+	
+	if item.relic_data != null:
+		remove_modifiers(item, quantity, item.relic_data.on_pickup_stat_modifiers, relic_buff_ids)
+
+func _equip_rune(
 	item : ItemData,
 	quantity : int
 ) -> bool:
@@ -58,7 +76,7 @@ func equip_rune(
 	main_inventory.add_item(item, quantity)
 	return false
 
-func unequip_rune(
+func _unequip_rune(
 	item : ItemData,
 	quantity : int
 ) -> bool:
@@ -71,23 +89,20 @@ func unequip_rune(
 	rune_inventory.add_item(item, quantity)
 	return false
 
-func equip_item(
+func _equip_item(
 	item : ItemData,
 	quantity : int
 ) -> bool:
-	print("equip item call")
 	if !main_inventory.remove_item(item, quantity):
 		return false
 
 	if equipment_inventory.add_item(item, quantity):
-		print("equip item call 2")
-		apply_equipment_modifiers(item, quantity)
 		return true
 
 	main_inventory.add_item(item, quantity)
 	return false
 
-func unequip_item(
+func _unequip_item(
 	item : ItemData,
 	quantity : int
 ) -> bool:
@@ -95,7 +110,6 @@ func unequip_item(
 		return false
 
 	if main_inventory.add_item(item, quantity):
-		remove_equipment_modifiers(item, quantity)
 		return true
 
 	equipment_inventory.add_item(item, quantity)
@@ -119,7 +133,9 @@ func on_item_added(
 	inventory : Inventory
 ) -> void:
 	if item.equipment_data != null and inventory is EquipmentInventory:
-		apply_equipment_modifiers(item, quantity)
+		apply_modifiers(item, quantity, item.equipment_data.on_equip_stat_modifiers, equipment_buff_ids)
+	if item.rune_data != null and inventory is RuneInventory:
+		apply_modifiers(item, quantity, item.rune_data.on_equip_stat_modifiers, rune_buff_ids)
 
 func on_item_removed(
 	item : ItemData,
@@ -127,45 +143,52 @@ func on_item_removed(
 	inventory : Inventory
 ) -> void:
 	if item.equipment_data != null and inventory is EquipmentInventory:
-		remove_equipment_modifiers(item, quantity)
+		remove_modifiers(item, quantity, item.equipment_data.on_equip_stat_modifiers, equipment_buff_ids)
+	if item.rune_data != null and inventory is RuneInventory:
+		remove_modifiers(item, quantity, item.rune_data.on_equip_stat_modifiers, rune_buff_ids)
 
-func apply_equipment_modifiers(
-	item : ItemData,
-	quantity : int
+func apply_modifiers(
+		item: ItemData,
+		quantity: int,
+		modifiers: Array[StatModifier],
+		buff_ids_by_item: Dictionary
 ) -> void:
-	if item.equipment_data == null:
+	if quantity <= 0 or modifiers.is_empty():
 		return
 
-	if not equipment_buff_ids.has(item.id):
-		equipment_buff_ids[item.id] = []
-
-	var buff_ids : Array = equipment_buff_ids[item.id]
+	var buff_ids: Array = buff_ids_by_item.get(item.id, [])
 
 	for i in range(quantity):
-		for modifier in item.equipment_data.modifiers:
+		for modifier in modifiers:
 			var buff_id: int = stats_component.add_buff(modifier)
 			buff_ids.append(buff_id)
 
-	equipment_buff_ids[item.id] = buff_ids
+	buff_ids_by_item[item.id] = buff_ids
 
 
-func remove_equipment_modifiers(
-	item : ItemData,
-	quantity : int
+func remove_modifiers(
+		item: ItemData,
+		quantity: int,
+		modifiers: Array[StatModifier],
+		buff_ids_by_item: Dictionary
 ) -> void:
-	if not equipment_buff_ids.has(item.id):
+	if quantity <= 0 or not buff_ids_by_item.has(item.id):
 		return
 
-	var buff_ids: Array = equipment_buff_ids[item.id]
-	var modifiers_per_item: int = item.equipment_data.modifiers.size()
-	var buffs_to_remove: int = quantity * modifiers_per_item
+	var buff_ids: Array = buff_ids_by_item[item.id]
+	var modifiers_per_item: int = modifiers.size()
 
-	buffs_to_remove = min(buffs_to_remove, buff_ids.size())
+	if modifiers_per_item == 0:
+		return
+
+	var buffs_to_remove: int = min(
+			quantity * modifiers_per_item,
+			buff_ids.size()
+	)
 
 	for i in range(buffs_to_remove):
-		stats_component.remove_buff(buff_ids.pop_back())
+		var buff_id: int = buff_ids.pop_back()
+		stats_component.remove_buff(buff_id)
 
 	if buff_ids.is_empty():
-		equipment_buff_ids.erase(item.id)
-	else:
-		equipment_buff_ids[item.id] = buff_ids
+		buff_ids_by_item.erase(item.id)

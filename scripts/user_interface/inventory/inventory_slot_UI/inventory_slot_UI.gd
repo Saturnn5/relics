@@ -62,7 +62,7 @@ func begin_drag() -> void:
 		slot_index,
 		slot.item.icon,
 	)
-	
+	# used for removing items from slot immediately when drag begins
 	inventory.empty_slot(slot_index)
 
 func begin_drag_half() -> void:
@@ -80,7 +80,7 @@ func begin_drag_half() -> void:
 		slot_index,
 		slot.item.icon,
 	)
-	
+	# used for removing items from slot immediately when drag begins
 	inventory.set_slot(
 		slot_index,
 		slot.quantity - amount_to_move,

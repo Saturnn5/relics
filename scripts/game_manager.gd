@@ -48,6 +48,16 @@ func spawn_test_items() -> void:
 	
 	var helm_data : EquipmentData = EquipmentData.new()
 	helm_data.equipment_type = InventorySlot.SlotType.HELMET
-	helm_data.modifiers = [StatModifier.new(StatModifier.StatType.luck, StatModifier.ModifierType.FLAT, 1)]
+	helm_data.on_equip_stat_modifiers = [StatModifier.new(StatModifier.StatType.luck, StatModifier.ModifierType.FLAT, 1)]
 	pickup.item.equipment_data = helm_data
+	
+	var relic_data : RelicData = RelicData.new()
+	relic_data.on_pickup_stat_modifiers = [StatModifier.new(StatModifier.StatType.luck, StatModifier.ModifierType.MULTIPLICATIVE, 2)]
+	pickup.item.relic_data = relic_data
+	
 	pickup.item.max_stack = 16
+	
+	var rune_data : RuneData = RuneData.new()
+	rune_data.on_equip_stat_modifiers = [StatModifier.new(StatModifier.StatType.luck, StatModifier.ModifierType.ADDITIVE, 0.25)]
+	pickup2.item.rune_data = rune_data
+	pickup2.item.max_stack = 16

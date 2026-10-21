@@ -73,13 +73,8 @@ func finish_drop() -> void:
 	clear()
 
 func drop_to_world(pos : Vector2) -> void:
-	var drop : ItemPickup = preload("res://scripts/pickups/item_pickup.tscn").instantiate()
-	
-	drop.global_position = pos
-	
-	world_root.add_child(drop)
-	
-	drop.initialize(item, quantity)
+	if from_inventory.inventory_component != null:
+		from_inventory.inventory_component._spawn_item_pickup(item, quantity, pos)
 
 func cancel_or_keep() -> void:
 		# If item was never actually moved out safely, restore it
