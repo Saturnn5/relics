@@ -6,6 +6,8 @@ class_name StatsComponent extends Node
 var active_buffs: Array[ActiveBuff] = []
 var next_buff_id: int = 0
 
+signal stats_refreshed
+
 func _ready() -> void:
 	refresh_stats()
 
@@ -52,6 +54,8 @@ func refresh_stats() -> void:
 					additive_totals[stat] = 0.0
 
 				additive_totals[stat] += buff.modifier.value
+				
+	stats_refreshed.emit()
 
 	# Apply the combined additive percentage for each stat.
 	for stat in additive_totals:

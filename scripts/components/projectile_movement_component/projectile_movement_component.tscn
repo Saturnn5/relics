@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bnlr0206tlgdv"]
+
+[ext_resource type="Script" uid="uid://djs0xgqnt852y" path="res://scripts/components/projectile_movement_component/projectile_movement_component.gd" id="1_xgd3i"]
+
+[node name="ProjectileMovementComponent" type="Node2D" unique_id=1043104667]
+script = ExtResource("1_xgd3i")
