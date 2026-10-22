@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_7kogv")
 movement_speed = 100.0
+interaction_range = 6.0
 metadata/_custom_type_script = "uid://dy82b7rc8hm3b"

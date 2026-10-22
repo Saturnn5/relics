@@ -7,12 +7,20 @@ signal chain_ended
 @export var projectile_scene : PackedScene
 
 var attacking : bool = false
+var player_damage
 
 @onready var owner_entity : Entity = $".."
 @onready var movement_component : MovementComponent = $"../MovementComponent"
 @onready var spawner : AttackSpawnerSystem = $AttackSpawnerSystem
 @onready var executor : AttackExecutorSystem = $AttackExecutorSystem
 @onready var combo : AttackComboSystem = $AttackComboSystem
+
+@onready var stats_component: StatsComponent = owner_entity.get_node("StatsComponent")
+
+func _ready() -> void:
+	stats_component.stats_refreshed.connect(_on_stats_refreshed)
+	await get_tree().process_frame
+	_on_stats_refreshed()
 
 func attack(
 	direction : Vector2,
@@ -25,6 +33,10 @@ func attack(
 	var move: AttackMove = combo.get_move_and_step()
 	if move == null:
 		return
+	
+	# hitbox damage is a multiplier, so multiply by player damage
+	for action in move.actions:
+		action.hitbox.attack.damage *= player_damage
 	
 	await executor.execute_move(
 		move,
@@ -62,3 +74,6 @@ func _on_chain_ended(
 	context : AttackContextData
 ) -> void:
 	chain_ended.emit(context)
+
+func _on_stats_refreshed() -> void:
+	player_damage = stats_component.get_melee_damage()

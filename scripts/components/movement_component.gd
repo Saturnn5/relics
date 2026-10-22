@@ -1,6 +1,6 @@
 class_name MovementComponent extends Node
 
-@export var move_speed : float = 0
+@export var move_speed : float
 @export var acceleration : float = 12.0
 @export var friction : float = 18.0
 @export var attack_friction_multiplier : float = 0.25

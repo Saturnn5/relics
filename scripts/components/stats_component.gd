@@ -1,12 +1,12 @@
 class_name StatsComponent extends Node
 
+signal stats_refreshed
+
 @export var base_stats : EntityStats
 @export var current_stats : EntityStats
 
 var active_buffs: Array[ActiveBuff] = []
 var next_buff_id: int = 0
-
-signal stats_refreshed
 
 func _ready() -> void:
 	refresh_stats()
