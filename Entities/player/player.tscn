@@ -68,7 +68,7 @@ script = ExtResource("11_50fht")
 
 [node name="InteractionComponent" type="Node" parent="." unique_id=1316763184 node_paths=PackedStringArray("interact_area")]
 script = ExtResource("12_wuv6x")
-interact_area = NodePath("../InteractionArea")
+interact_area = NodePath("../Area2D")
 
 [node name="HurtBox" parent="." unique_id=518887654 instance=ExtResource("13_qpopc")]
 
@@ -77,12 +77,12 @@ position = Vector2(-0.0018080232, 4.000002)
 scale = Vector2(1.0000005, 1.0000005)
 shape = SubResource("RectangleShape2D_pgwtq")
 
-[node name="InteractionArea" type="Area2D" parent="." unique_id=227929990]
+[node name="Area2D" type="Area2D" parent="." unique_id=227929990]
 collision_layer = 0
 collision_mask = 4
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=809207979]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=809207979]
 position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_gx6sm")
 
