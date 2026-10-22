@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ch6rb31ejof31" path="res://scripts/projectile/projectile.gd" id="1_7txf5"]
 [ext_resource type="PackedScene" uid="uid://cda2808csqd22" path="res://scripts/hit_box/hit_box.tscn" id="1_bv4he"]
-[ext_resource type="PackedScene" uid="uid://bnlr0206tlgdv" path="res://scripts/components/action_components/projectile_movement_component/projectile_movement_component.tscn" id="2_j8q12"]
+[ext_resource type="PackedScene" uid="uid://bnlr0206tlgdv" path="res://scripts/components/projectile_movement_component/projectile_movement_component.tscn" id="2_j8q12"]
 
 [node name="Projectile" type="Node2D" unique_id=2099209986]
 script = ExtResource("1_7txf5")

@@ -1,6 +1,6 @@
 class_name MovementComponent extends Node
 
-@export var move_speed : float = 100.0
+@export var move_speed : float = 0
 @export var acceleration : float = 12.0
 @export var friction : float = 18.0
 @export var attack_friction_multiplier : float = 0.25
@@ -16,6 +16,12 @@ var is_dashing : bool = false
 var dash_timer : float = 0.0
 
 @onready var owner_entity : Entity = $".."
+@onready var stats_component: StatsComponent = owner_entity.get_node("StatsComponent")
+
+func _ready() -> void:
+	stats_component.stats_refreshed.connect(_on_stats_refreshed)
+	await get_tree().process_frame
+	_on_stats_refreshed()
 
 func move(direction : Vector2, delta : float) -> void:
 	if !movement_enabled:
@@ -156,3 +162,6 @@ func start_dashing() -> void:
 func end_dashing() -> void:
 	is_dashing = false
 	enable_movement()
+
+func _on_stats_refreshed() -> void:
+	move_speed = stats_component.get_movement_speed()

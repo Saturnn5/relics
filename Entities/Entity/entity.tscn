@@ -4,6 +4,12 @@
 [ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://scripts/state_machine/entity_state_machine.gd" id="2_tfxal"]
 [ext_resource type="Script" uid="uid://chfpfanywb54o" path="res://scripts/components/movement_component.gd" id="3_8ftqj"]
 [ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://scripts/components/action_buffer_component.gd" id="4_1na3m"]
+[ext_resource type="Script" uid="uid://crtudulpo5712" path="res://scripts/components/stats_component.gd" id="5_lkmdb"]
+[ext_resource type="Script" uid="uid://dy82b7rc8hm3b" path="res://resources/stats/entity_stats.gd" id="6_ckkl4"]
+
+[sub_resource type="Resource" id="Resource_hfl8n"]
+script = ExtResource("6_ckkl4")
+metadata/_custom_type_script = "uid://dy82b7rc8hm3b"
 
 [node name="Entity" type="Node2D" unique_id=666498363]
 script = ExtResource("1_l30ss")
@@ -16,3 +22,7 @@ script = ExtResource("3_8ftqj")
 
 [node name="ActionBufferComponent" type="Node" parent="." unique_id=1435395016]
 script = ExtResource("4_1na3m")
+
+[node name="StatsComponent" type="Node" parent="." unique_id=1347259813]
+script = ExtResource("5_lkmdb")
+base_stats = SubResource("Resource_hfl8n")

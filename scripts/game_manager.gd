@@ -46,7 +46,7 @@ func spawn_test_items() -> void:
 	
 	var helm_data : EquipmentData = EquipmentData.new()
 	helm_data.equipment_type = InventorySlot.SlotType.HELMET
-	helm_data.on_equip_stat_modifiers = [StatModifier.new(StatModifier.StatType.luck, StatModifier.ModifierType.FLAT, 1)]
+	helm_data.on_equip_stat_modifiers = [StatModifier.new(StatModifier.StatType.movement_speed, StatModifier.ModifierType.FLAT, 10)]
 	pickup.item.equipment_data = helm_data
 	
 	var relic_data : RelicData = RelicData.new()
