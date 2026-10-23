@@ -42,7 +42,7 @@ class_name EntityStats extends Resource
 # chance to evade damage from attacks (0 - 100%)
 @export var dodge_chance : float = 1.0
 
-# how far enemies will target you from, how far items will get targets from
+# how far enemies will target you from and how far you will get targets from
 @export var sight_range : float = 1.0
 @export var interaction_range : float = 1.0
 @export var interaction_speed : float = 1.0
