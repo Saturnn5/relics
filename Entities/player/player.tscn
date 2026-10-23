@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://cr580bxnyg2g" path="res://scripts/state_machine/states/state_attack.gd" id="6_mtric"]
 [ext_resource type="Script" uid="uid://dotfn7ye11w7e" path="res://scripts/state_machine/states/state_dash.gd" id="7_eyb6c"]
 [ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://scripts/components/attack_component/attack_component.tscn" id="8_221hk"]
+[ext_resource type="Script" uid="uid://b51amclubdecy" path="res://scripts/state_machine/states/state_interact.gd" id="8_b2kln"]
 [ext_resource type="Script" uid="uid://chfpfanywb54o" path="res://scripts/components/movement_component.gd" id="9_ghoj8"]
 [ext_resource type="Script" uid="uid://cyioyabg0jvwp" path="res://scripts/components/health_component.gd" id="10_t1t22"]
 [ext_resource type="Script" uid="uid://dex2djax7ih00" path="res://scripts/components/inventory_component.gd" id="11_50fht"]
@@ -54,6 +55,9 @@ script = ExtResource("6_mtric")
 
 [node name="Dash" type="Node" parent="StateMachine" unique_id=525381103]
 script = ExtResource("7_eyb6c")
+
+[node name="Interact" type="Node" parent="StateMachine" unique_id=1576947800]
+script = ExtResource("8_b2kln")
 
 [node name="AttackComponent" parent="." unique_id=586112353 instance=ExtResource("8_221hk")]
 
