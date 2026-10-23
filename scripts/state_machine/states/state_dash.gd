@@ -11,7 +11,6 @@ func _ready() -> void:
 	state_type = StateType.Type.DASH
 
 func enter() -> void:
-
 	dash_timer = dash_duration
 
 	movement_component.dash_to(
@@ -21,7 +20,6 @@ func enter() -> void:
 	)
 
 func process(delta : float) -> int:
-
 	dash_timer -= delta
 
 	if dash_timer > 0:

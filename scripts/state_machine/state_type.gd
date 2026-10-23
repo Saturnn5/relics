@@ -6,4 +6,5 @@ enum Type {
 	WALK,
 	ATTACK,
 	DASH,
+	INTERACT
 }

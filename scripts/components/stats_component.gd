@@ -8,8 +8,6 @@ signal stats_refreshed
 var active_buffs: Array[ActiveBuff] = []
 var next_buff_id: int = 0
 
-signal stats_refreshed
-
 func _ready() -> void:
 	refresh_stats()
 

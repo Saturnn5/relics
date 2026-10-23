@@ -5,6 +5,9 @@ class_name StateWalk extends State
 func _ready() -> void:
 	state_type = StateType.Type.WALK
 
-func process(_delta : float) -> int:	
+func process(_delta : float) -> int:
+	if action_buffer.move_direction == Vector2.ZERO:
+		return StateType.Type.IDLE
+	
 	movement_component.move(action_buffer.move_direction, _delta)
 	return StateType.Type.NULL

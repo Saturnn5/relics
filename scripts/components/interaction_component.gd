@@ -2,6 +2,7 @@ class_name InteractionComponent extends Node
 
 @export var interact_area : Area2D
 
+var interacting : bool = false
 var interaction_range : float
 var interaction_speed : float
 
@@ -16,14 +17,13 @@ func _ready() -> void:
 	_on_stats_refreshed()
 
 func check_interact() -> void:
-	var interactables: Array[Area2D] = interact_area.get_overlapping_areas()
+	if interacting: return
+	interacting = true
 	
-	if interactables.is_empty():
-		return
-	
+	var overlaps: Array[Area2D] = interact_area.get_overlapping_areas()	
 	var closest : Interactable = null
 	
-	for area in interactables:
+	for area in overlaps:
 		if area is Interactable:
 			if closest == null:
 				closest = area
@@ -32,11 +32,12 @@ func check_interact() -> void:
 				closest = area
 	
 	if closest:
-		closest.interact(owner)
-
-func _process(_delta: float) -> void:
-	if action_buffer.consume(Action.Type.INTERACT):
-		check_interact()
+		await get_tree().create_timer(interaction_speed).timeout
+		# after waiting, check if the interactable is still in range
+		if interact_area.get_overlapping_areas().has(closest):
+			closest.interact(owner)
+	
+	interacting = false
 
 func _on_stats_refreshed() -> void:
 	interaction_range = stats_component.get_interaction_range()

@@ -4,6 +4,11 @@ class_name EntityStateMachine extends Node
 
 var states : Dictionary = {}
 var current_state : State
+var action_priority : Dictionary = {
+	Action.Type.DASH : StateType.Type.DASH,
+	Action.Type.ATTACK : StateType.Type.ATTACK,
+	Action.Type.INTERACT : StateType.Type.INTERACT,
+}
 
 @onready var action_buffer : ActionBufferComponent = $"../ActionBufferComponent" if $"..".has_node("ActionBufferComponent") else null
 
@@ -28,22 +33,22 @@ func initialize(start_state_type : int) -> void:
 	current_state.enter()
 
 func _process(delta: float) -> void:
-	if action_buffer.consume(Action.Type.DASH):
-		switch_state(StateType.Type.DASH)
-	
-	if action_buffer.consume(Action.Type.ATTACK):
-		switch_state(StateType.Type.ATTACK)
-
-	if action_buffer.move_direction != Vector2.ZERO:
-		switch_state(StateType.Type.WALK)
-	
-	switch_state(StateType.Type.IDLE)
-
 	var next_type := current_state.process(delta)
 
 	if next_type != StateType.Type.NULL:
 		switch_state(next_type)
+		return
+	
+	# Handles action states: dash, attack, interact in that order
+	for action in action_priority.keys():
+		if action_buffer.consume(action):
+			switch_state(action_priority[action])
+			return
 
+	if action_buffer.move_direction != Vector2.ZERO:
+		switch_state(StateType.Type.WALK)
+		return
+	
 func _physics_process(delta: float) -> void:
 	if current_state == null:
 		return

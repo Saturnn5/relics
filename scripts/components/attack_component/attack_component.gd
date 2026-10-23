@@ -7,7 +7,7 @@ signal chain_ended
 @export var projectile_scene : PackedScene
 
 var attacking : bool = false
-var player_damage
+var player_damage : float
 
 @onready var owner_entity : Entity = $".."
 @onready var movement_component : MovementComponent = $"../MovementComponent"
@@ -25,13 +25,12 @@ func _ready() -> void:
 func attack(
 	direction : Vector2,
 ) -> void:
-	if attacking:
-		return
-	
+	if attacking: return
 	attacking = true
 	
 	var move: AttackMove = combo.get_move_and_step()
 	if move == null:
+		attacking = false
 		return
 	
 	# hitbox damage is a multiplier, so multiply by player damage
