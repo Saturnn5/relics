@@ -32,11 +32,11 @@ radius = 6.0827627
 collision_mask = 272
 script = ExtResource("1_gx6sm")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=922458184]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=922458184]
 position = Vector2(0, -2.3841858e-07)
 texture = ExtResource("2_yqrof")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1136959966]
+[node name="CollisionHitbox" type="CollisionShape2D" parent="." unique_id=1136959966]
 position = Vector2(0, 4.5)
 shape = SubResource("RectangleShape2D_vtle1")
 debug_color = Color(0.65882355, 0.003921569, 0.9882353, 0.41960785)
@@ -74,7 +74,12 @@ script = ExtResource("11_50fht")
 script = ExtResource("12_wuv6x")
 interact_area = NodePath("../InteractionRange")
 
-[node name="HurtBox" parent="." unique_id=518887654 instance=ExtResource("13_qpopc")]
+[node name="StatsComponent" type="Node" parent="." unique_id=1134657601]
+script = ExtResource("16_yqrof")
+base_stats = ExtResource("17_3wlsy")
+
+[node name="HurtBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("13_qpopc")]
+health_component = NodePath("../HealthComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1469846856]
 position = Vector2(-0.0018080232, 4.000002)
@@ -95,7 +100,3 @@ script = ExtResource("14_wq0jh")
 
 [node name="PlayerController" type="Node" parent="." unique_id=548545435]
 script = ExtResource("15_gt4e4")
-
-[node name="StatsComponent" type="Node" parent="." unique_id=1134657601]
-script = ExtResource("16_yqrof")
-base_stats = ExtResource("17_3wlsy")

@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_7kogv")
+max_health = 5.0
+health_regen_start = 10.0
 movement_speed = 100.0
 dash_speed = 6.0
 dash_distance = 20.0

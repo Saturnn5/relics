@@ -3,7 +3,7 @@ class_name StatsComponent extends Node
 signal stats_refreshed
 
 @export var base_stats : EntityStats
-@export var current_stats : EntityStats
+var current_stats : EntityStats
 
 var active_buffs: Array[ActiveBuff] = []
 var next_buff_id: int = 0
@@ -90,9 +90,10 @@ func _process(delta: float) -> void:
 
 func get_max_health() -> float: return current_stats.max_health
 func get_health_regen() -> float: return current_stats.health_regen
-func get_health_regen_downtime() -> float: return current_stats.health_regen_downtime
+func get_health_regen_start() -> float: return current_stats.health_regen_start
 func get_armor() -> float: return current_stats.armor
 func get_damage_reduction() -> float: return current_stats.damage_reduction
+func get_immunity_time() -> float: return current_stats.immunity_time
 func get_hurtbox_size() -> float: return current_stats.hurtbox_size
 
 func get_melee_damage() -> float: return current_stats.melee_damage

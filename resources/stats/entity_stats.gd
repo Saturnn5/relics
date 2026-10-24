@@ -6,10 +6,12 @@ class_name EntityStats extends Resource
 # how much health is recovered per healing tick
 @export var health_regen : float = 1.0
 # how long it takes after an attack or instance of damage to begin to recover health, in seconds
-@export var health_regen_downtime : float = 1.0
+@export var health_regen_start : float = 1.0
 # damage taken = (incoming damage - armor) * (1 - dmg reduction)
 @export var armor : float = 1.0
 @export var damage_reduction : float = 1.0
+# time in seconds that the entity will be immune to damage after taking damage
+@export var immunity_time : float = 0.5
 # multiplier for size of the entity's hurtbox (1.0 = normal size)
 @export var hurtbox_size : float = 1.0
 

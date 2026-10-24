@@ -10,7 +10,7 @@ func enter() -> void:
 		action_buffer.aim_direction,
 	)
 
-func process(delta : float) -> int:
+func process(_delta : float) -> int:
 	if movement_component.is_dashing:
 		return StateType.Type.NULL
 

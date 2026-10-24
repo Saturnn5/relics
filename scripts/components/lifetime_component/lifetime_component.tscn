@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfva31hycqrfi"]
 
-[ext_resource type="Script" uid="uid://c5qqbbb634s0w" path="res://scripts/components/lifetime_component/lifetime_component.gd" id="1_0ptyk"]
+[ext_resource type="Script" uid="uid://c5qqbbb634s0w" path="res://scripts/components/lifetime_component/lifetime_component.gd" id="1_iuwyl"]
 
 [node name="ProjectileLifetimeComponent" type="Node2D" unique_id=913361622]
-script = ExtResource("1_0ptyk")
+script = ExtResource("1_iuwyl")

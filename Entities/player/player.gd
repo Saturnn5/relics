@@ -4,6 +4,7 @@ var input_direction : Vector2 = Vector2.DOWN
 
 @onready var attack_component : AttackComponent = $AttackComponent
 @onready var inventory_component : InventoryComponent = $InventoryComponent
+@onready var health_component : HealthComponent = $HealthComponent
 
 var scrap_basic: ItemData = preload("res://data/items/scrap/scrap_basic.tres")
 

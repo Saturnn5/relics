@@ -1,14 +1,16 @@
 [gd_scene format=3 uid="uid://c7bmbsfmoryc5"]
 
 [ext_resource type="Texture2D" uid="uid://c43ulf7aq0hck" path="res://data/sprites/pot_temp.png" id="1_tl0hh"]
-[ext_resource type="Script" uid="uid://cvf0y4t8cfn6m" path="res://entities/props/pot.gd" id="1_uk6y6"]
+[ext_resource type="Script" uid="uid://cvf0y4t8cfn6m" path="res://entities/props/pot/pot.gd" id="1_uk6y6"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/hurt_box/hurt_box.tscn" id="2_ockub"]
-[ext_resource type="PackedScene" path="res://components/health_component/health_component.tscn" id="4_50rgx"]
-[ext_resource type="Script" uid="uid://du3w0ylc3v4yp" path="res://entities/props/Scripts/pot_state_idle.gd" id="4_68oek"]
-[ext_resource type="PackedScene" path="res://components/movement_component/movement_component.tscn" id="5_7yto0"]
+[ext_resource type="Script" uid="uid://du3w0ylc3v4yp" path="res://entities/props/pot/pot_state_idle.gd" id="4_68oek"]
+[ext_resource type="Script" uid="uid://cyioyabg0jvwp" path="res://scripts/components/health_component.gd" id="6_6yivy"]
 [ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://scripts/state_machine/entity_state_machine.gd" id="6_605ef"]
+[ext_resource type="Script" uid="uid://chfpfanywb54o" path="res://scripts/components/movement_component.gd" id="7_dfwfm"]
 [ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://scripts/components/action_buffer_component.gd" id="8_oicna"]
 [ext_resource type="Script" uid="uid://c5nvijkl40gys" path="res://scripts/components/entity_controllers/pot_controller.gd" id="9_doyop"]
+[ext_resource type="Script" uid="uid://crtudulpo5712" path="res://scripts/components/stats_component.gd" id="10_dfwfm"]
+[ext_resource type="Resource" uid="uid://dg4wfliqmsk2u" path="res://data/stats/pot_stats.tres" id="11_5esqk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_50rgx"]
 size = Vector2(7.9972777, 6.0020285)
@@ -44,13 +46,18 @@ position = Vector2(-0.0018068821, 4.000118)
 scale = Vector2(1.0000023, 1.0000023)
 shape = SubResource("RectangleShape2D_uk6y6")
 
-[node name="HealthComponent" parent="." unique_id=651747220 instance=ExtResource("4_50rgx")]
-max_health = 1.0
+[node name="HealthComponent" type="Node" parent="." unique_id=1349233089]
+script = ExtResource("6_6yivy")
 
-[node name="MovementComponent" parent="." unique_id=42382323 instance=ExtResource("5_7yto0")]
+[node name="MovementComponent" type="Node" parent="." unique_id=2147084260]
+script = ExtResource("7_dfwfm")
 
 [node name="ActionBufferComponent" type="Node" parent="." unique_id=1926424033]
 script = ExtResource("8_oicna")
 
 [node name="PotController" type="Node" parent="." unique_id=1441997082]
 script = ExtResource("9_doyop")
+
+[node name="StatsComponent" type="Node" parent="." unique_id=1470833427]
+script = ExtResource("10_dfwfm")
+base_stats = ExtResource("11_5esqk")

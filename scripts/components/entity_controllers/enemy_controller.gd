@@ -11,7 +11,6 @@ class_name EnemyController extends ControllerComponent
 @export var search_time_max : float = 1.5
 @export var investigation_completion : float = 0.8
 
-
 @onready var detection : DetectionComponent = $"../DetectionComponent"
 
 var _wander_timer : float = 0.0

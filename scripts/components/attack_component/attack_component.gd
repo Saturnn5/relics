@@ -1,5 +1,6 @@
 class_name AttackComponent extends AttackSource
 
+signal attack_ended
 signal hitbox_hit(victim : Entity, attack : Attack)
 signal chain_ended
 
@@ -43,6 +44,7 @@ func attack(
 	)
 	
 	attacking = false
+	attack_ended.emit()
 
 func get_hitbox_scene() -> PackedScene:
 	return hitbox_scene

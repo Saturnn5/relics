@@ -40,7 +40,7 @@ func check_interact() -> void:
 	
 	interacting = false
 
-func _process(delta : float) -> void:
+func _process(_delta : float) -> void:
 	# ensure target remains in range
 	if target:
 		if target.global_position.distance_squared_to(owner.global_position) \

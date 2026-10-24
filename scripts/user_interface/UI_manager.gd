@@ -1,13 +1,15 @@
 class_name UIManager extends CanvasLayer
 
 @export var inventory_ui : InventoryUI
+@export var hud_ui : HUD
 
 var inventory_component : InventoryComponent
 
 @onready var root : Control = $UIRoot
 
 func initialize(
-	component : InventoryComponent
+	component : InventoryComponent,
+	health_component : HealthComponent
 ) -> void:
 	inventory_component = component
 	
@@ -15,8 +17,8 @@ func initialize(
 		inventory_component.main_inventory
 	)
 	
-	#inventory_ui.hide()
-	
+	hud_ui.set_health_component(health_component)
+		
 	DragManager.ui_root = root
 
 func toggle_inventory() -> void:
