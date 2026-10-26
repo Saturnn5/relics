@@ -23,7 +23,7 @@ signal health_changed()
 @onready var attack_component: AttackComponent = $"..".get_node_or_null("AttackComponent")
 
 func _ready() -> void:
-	stats_component.stats_refreshed.connect(_on_stats_refreshed)
+	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	if attack_component:
 			attack_component.attack_ended.connect(_on_attack_ended)
 	await get_tree().process_frame

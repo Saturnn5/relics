@@ -1,6 +1,6 @@
 class_name StatsComponent extends Node
 
-signal stats_refreshed
+signal on_stats_changed
 
 @export var base_stats : EntityStats
 var current_stats : EntityStats
@@ -55,7 +55,7 @@ func refresh_stats() -> void:
 
 				additive_totals[stat] += buff.modifier.value
 				
-	stats_refreshed.emit()
+	on_stats_changed.emit()
 
 	# Apply the combined additive percentage for each stat.
 	for stat in additive_totals:

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c344o8fei25dx"]
+
+[ext_resource type="Script" uid="uid://tnayhwamv51r" path="res://scripts/user_interface/HUD/stat_display.gd" id="1_tcqn3"]
+
+[node name="StatLabel" type="Label" unique_id=1472504516]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 11
+script = ExtResource("1_tcqn3")

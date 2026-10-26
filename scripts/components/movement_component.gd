@@ -27,7 +27,7 @@ var dash_cooldown_timer : float = 0.0
 @onready var stats_component: StatsComponent = owner_entity.get_node("StatsComponent")
 
 func _ready() -> void:
-	stats_component.stats_refreshed.connect(_on_stats_refreshed)
+	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	await get_tree().process_frame
 	_on_stats_refreshed()
 

@@ -8,16 +8,17 @@ var inventory_component : InventoryComponent
 @onready var root : Control = $UIRoot
 
 func initialize(
-	component : InventoryComponent,
-	health_component : HealthComponent
+	in_inventory_component : InventoryComponent,
+	health_component : HealthComponent,
+	stats_component : StatsComponent
 ) -> void:
-	inventory_component = component
+	inventory_component = in_inventory_component
 	
 	inventory_ui.set_inventory(
 		inventory_component.main_inventory
 	)
 	
-	hud_ui.set_health_component(health_component)
+	hud_ui.set_health_component(health_component, stats_component)
 		
 	DragManager.ui_root = root
 

@@ -2,16 +2,17 @@
 
 [ext_resource type="Script" uid="uid://br77m6578dnii" path="res://scripts/user_interface/HUD/hud.gd" id="1_wdioo"]
 [ext_resource type="PackedScene" uid="uid://bsd8oe7eap4fp" path="res://scripts/user_interface/HUD/stat_bar.tscn" id="2_wdioo"]
+[ext_resource type="PackedScene" uid="uid://c344o8fei25dx" path="res://scripts/user_interface/HUD/stat_display.tscn" id="3_dm3vc"]
 
-[node name="Hud" type="Control" unique_id=683047663 node_paths=PackedStringArray("health_bar")]
+[node name="Hud" type="Control" unique_id=683047663]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_wdioo")
-health_bar = NodePath("HealthBar")
 
 [node name="HealthBar" parent="." unique_id=1982349135 instance=ExtResource("2_wdioo")]
 layout_mode = 1
@@ -22,3 +23,15 @@ offset_top = -16.0
 offset_right = 160.0
 grow_horizontal = 1
 grow_vertical = 0
+
+[node name="StatLabel" parent="." unique_id=1472504516 instance=ExtResource("3_dm3vc")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1.0
+offset_top = 211.0
+offset_right = 2.0
+offset_bottom = 234.0
+grow_horizontal = 1
+grow_vertical = 1
