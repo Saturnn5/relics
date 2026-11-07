@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://sva2t06v2cpx"]
 
 [ext_resource type="Script" uid="uid://dd67ro0xhvsik" path="res://scripts/game_manager.gd" id="1_f3sb7"]
-[ext_resource type="PackedScene" uid="uid://b8guwetnkopy6" path="res://ui.tscn" id="1_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://b8guwetnkopy6" path="res://scripts/user_interface/ui_manager.tscn" id="1_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://ccw7ey24w5n6m" path="res://entities/player/player.tscn" id="3_tlwt5"]
 
 [node name="Game" type="Node2D" unique_id=1653628631]

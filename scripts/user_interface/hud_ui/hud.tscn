@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c5h7rm15cdkyw"]
 
-[ext_resource type="Script" uid="uid://br77m6578dnii" path="res://scripts/user_interface/HUD/hud.gd" id="1_wdioo"]
-[ext_resource type="PackedScene" uid="uid://bsd8oe7eap4fp" path="res://scripts/user_interface/HUD/stat_bar.tscn" id="2_wdioo"]
-[ext_resource type="PackedScene" uid="uid://c344o8fei25dx" path="res://scripts/user_interface/HUD/stat_display.tscn" id="3_dm3vc"]
+[ext_resource type="Script" uid="uid://br77m6578dnii" path="res://scripts/user_interface/hud_ui/hud.gd" id="1_wdioo"]
+[ext_resource type="PackedScene" uid="uid://bsd8oe7eap4fp" path="res://scripts/user_interface/hud_ui/stat_bar.tscn" id="2_wdioo"]
+[ext_resource type="PackedScene" uid="uid://c344o8fei25dx" path="res://scripts/user_interface/hud_ui/stat_display.tscn" id="3_dm3vc"]
 
 [node name="Hud" type="Control" unique_id=683047663]
 layout_mode = 3

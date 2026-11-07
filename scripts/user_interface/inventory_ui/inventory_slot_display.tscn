@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://brq8vrjfg5x3x"]
 
-[ext_resource type="Script" uid="uid://cod4ae1e88sxo" path="res://scripts/user_interface/inventory/inventory_slot_display.gd" id="1_t0s4w"]
-[ext_resource type="PackedScene" uid="uid://ct7ccc3f6hupe" path="res://scripts/user_interface/inventory/inventory_slot_ui/inventory_slot_ui.tscn" id="2_t0s4w"]
+[ext_resource type="Script" uid="uid://cod4ae1e88sxo" path="res://scripts/user_interface/inventory_ui/inventory_slot_display.gd" id="1_t0s4w"]
+[ext_resource type="PackedScene" uid="uid://ct7ccc3f6hupe" path="res://scripts/user_interface/inventory_ui/inventory_slot_ui/inventory_slot_ui.tscn" id="2_t0s4w"]
 
 [node name="InventorySlotDisplay" type="Control" unique_id=105231309]
 layout_mode = 3

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c344o8fei25dx"]
 
-[ext_resource type="Script" uid="uid://tnayhwamv51r" path="res://scripts/user_interface/HUD/stat_display.gd" id="1_tcqn3"]
+[ext_resource type="Script" uid="uid://tnayhwamv51r" path="res://scripts/user_interface/hud_ui/stat_display.gd" id="1_tcqn3"]
 
 [node name="StatLabel" type="Label" unique_id=1472504516]
 anchors_preset = 15

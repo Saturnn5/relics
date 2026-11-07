@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b8guwetnkopy6"]
+
+[ext_resource type="Script" uid="uid://c24xml7va1wbu" path="res://scripts/user_interface/ui_manager.gd" id="1_lfqtw"]
+[ext_resource type="PackedScene" uid="uid://bel828o5e48dk" path="res://scripts/user_interface/inventory_ui/inventory_window.tscn" id="2_kgmah"]
+[ext_resource type="PackedScene" uid="uid://c5h7rm15cdkyw" path="res://scripts/user_interface/hud_ui/hud.tscn" id="3_7ycun"]
+[ext_resource type="PackedScene" uid="uid://cow4ka1oakap5" path="res://scripts/user_interface/panel_ui_manager.tscn" id="4_wrb0l"]
+
+[node name="UI" type="CanvasLayer" unique_id=2103761709 node_paths=PackedStringArray("hud_ui", "panel_ui")]
+script = ExtResource("1_lfqtw")
+hud_ui = NodePath("Root/Hud")
+panel_ui = NodePath("Root/PanelUIManager")
+inventory_window_scene = ExtResource("2_kgmah")
+
+[node name="Root" type="Control" parent="." unique_id=521592303]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Hud" parent="Root" unique_id=683047663 instance=ExtResource("3_7ycun")]
+layout_mode = 1
+
+[node name="PanelUIManager" parent="Root" unique_id=548729937 instance=ExtResource("4_wrb0l")]
+layout_mode = 1
