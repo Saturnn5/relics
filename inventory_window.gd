@@ -8,11 +8,11 @@ enum InventoryType {
 
 @onready var inventory_display : InventorySlotDisplay = $PanelContainer/MarginContainer/VBoxContainer/InventorySlotDisplay
 
-@onready var main_button : Button = $PanelContainer/MarginContainer/VBoxContainer/Header/MainButton
-@onready var equip_button : Button = $PanelContainer/MarginContainer/VBoxContainer/Header/EquipmentButton
-@onready var rune_button : Button = $PanelContainer/MarginContainer/VBoxContainer/Header/RuneButton
-@onready var title : Label = $PanelContainer/MarginContainer/VBoxContainer/Header/Title
-@onready var close_button : Button = $PanelContainer/MarginContainer/VBoxContainer/Header/CloseButton
+@onready var main_button : Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader/MainButton
+@onready var equip_button : Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader/EquipmentButton
+@onready var rune_button : Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader/RuneButton
+@onready var close_button : Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader/CloseButton
+@onready var title : Label = $PanelContainer/MarginContainer/VBoxContainer/Title
 
 var inventory_component : InventoryComponent
 
