@@ -35,12 +35,18 @@ size_flags_horizontal = 3
 
 [node name="MainButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader" unique_id=2002494520]
 layout_mode = 2
+theme_override_font_sizes/font_size = 5
+text = "m"
 
 [node name="EquipmentButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader" unique_id=310541594]
 layout_mode = 2
+theme_override_font_sizes/font_size = 5
+text = "e"
 
 [node name="RuneButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader" unique_id=1912399543]
 layout_mode = 2
+theme_override_font_sizes/font_size = 5
+text = "r"
 
 [node name="RightHeader" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader" unique_id=1393421698]
 layout_mode = 2
@@ -49,6 +55,8 @@ alignment = 2
 
 [node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader" unique_id=62019638]
 layout_mode = 2
+theme_override_font_sizes/font_size = 5
+text = "x"
 
 [node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2055732060]
 layout_mode = 2

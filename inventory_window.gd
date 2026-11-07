@@ -19,24 +19,23 @@ var inventory_component : InventoryComponent
 var current_inventory : InventoryType = InventoryType.MAIN
 	
 func initialize(
-	in_inv_comp : InventoryComponent
+	in_inv_comp : InventoryComponent,
+	panel_manager : PanelUIManager
 ) -> void:
 	inventory_component = in_inv_comp
 		
 	main_button.pressed.connect(switch_inventory.bind(InventoryType.MAIN))
 	equip_button.pressed.connect(switch_inventory.bind(InventoryType.EQUIPMENT))
 	rune_button.pressed.connect(switch_inventory.bind(InventoryType.RUNE))
+	close_button.pressed.connect(panel_manager.close_window_by_ref.bind(self))
 	
 	switch_inventory(InventoryType.MAIN)
-	print(main_button.global_position)
-	print(equip_button.global_position)
-	print(rune_button.global_position)
 	
 func on_window_opened() -> void:
-	print("inventory opened!")
+	pass
 
 func on_window_closed() -> void:
-	print("inventory closed!")
+	pass
 
 func switch_inventory(type : InventoryType) -> void:
 	current_inventory = type

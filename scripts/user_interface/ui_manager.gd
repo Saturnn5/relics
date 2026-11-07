@@ -28,12 +28,12 @@ func toggle_inventory() -> void:
 func open_inventory() -> void:
 	panel_ui.open_window(
 			inventory_window_scene,
-			PanelUIManager.Column.LEFT,
+			PanelUIManager.Panel_Positions.DEFAULT,
 			inventory_component
 	)
 
 func close_inventory() -> void:
-	panel_ui.close_window(PanelUIManager.Column.LEFT)
+	panel_ui.close_window_by_col(PanelUIManager.Column.LEFT)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):

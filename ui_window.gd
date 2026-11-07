@@ -1,6 +1,9 @@
 class_name UIWindow extends Control
 
-func initialize(_inv_comp : InventoryComponent) -> void:
+func initialize(
+		_inv_comp : InventoryComponent,
+		_panel_manager : PanelUIManager
+) -> void:
 	pass
 
 func close() -> void:

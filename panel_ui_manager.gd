@@ -6,6 +6,13 @@ enum Column {
 	RIGHT
 }
 
+enum Panel_Positions {
+	DEFAULT,
+	LEFT,
+	MIDDLE,
+	RIGHT
+}
+
 @onready var left_col : Control = $ColumnContainer/Left
 @onready var middle_col : Control = $ColumnContainer/Middle
 @onready var right_col : Control = $ColumnContainer/Right
@@ -18,19 +25,29 @@ func _ready() -> void:
 	columns.append(middle_col)
 	columns.append(right_col)
 
-func initialize() -> void:
-	pass
-
 func open_window(
 		window_scene : PackedScene,
-		column : Column,
+		in_slot : Panel_Positions,
 		inv_comp : InventoryComponent
 ) -> UIWindow:
-	if column < Column.LEFT || column > Column.RIGHT:
-		print("invalid ui column")
-		return
+	var slot : Column
 	
-	clear_column(column)
+	if in_slot == Panel_Positions.DEFAULT:
+		for i in active_windows.size():
+			if active_windows[i] == null:
+				match i:
+					0:
+						slot = Column.LEFT
+						break
+					1:
+						slot = Column.MIDDLE
+						break
+					2:
+						slot = Column.RIGHT
+						break
+				break
+		
+	clear_column(slot)
 	
 	var window : UIWindow = window_scene.instantiate() as UIWindow
 	
@@ -40,15 +57,15 @@ func open_window(
 	
 	window.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	
-	columns[column].add_child(window)
-	active_windows[column] = window
+	columns[slot].add_child(window)
+	active_windows[slot] = window
 	
-	window.initialize(inv_comp)
+	window.initialize(inv_comp, self)
 	window.on_window_opened()
 	
 	return window
 
-func close_window(column : Column) -> void:
+func close_window_by_col(column : Column) -> void:
 	if column < Column.LEFT || column > Column.RIGHT:
 		return
 	
@@ -57,11 +74,22 @@ func close_window(column : Column) -> void:
 	if is_instance_valid(active_windows[column]):
 		window.on_window_closed()
 		window.close()
-	
+		
 	active_windows[column] = null
 
+func close_window_by_ref(window : UIWindow):
+	for i in active_windows.size():
+		if active_windows[i] == window:
+			if is_instance_valid(active_windows[i]):
+				active_windows[i].on_window_closed()
+				active_windows[i].close()
+				
+			active_windows[i] = null
+			
+				
+
 func clear_column(column : Column) -> void:
-	close_window(column)
+	close_window_by_col(column)
 
 func clear_all() -> void:
 	for column in range(Column.LEFT, Column.RIGHT + 1):

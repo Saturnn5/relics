@@ -4,19 +4,21 @@
 [ext_resource type="Texture2D" uid="uid://d3n5uilnpyu8x" path="res://icon.svg" id="2_tkt76"]
 
 [node name="Slot" type="Control" unique_id=1824316586]
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(20, 20)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -300.0
+offset_bottom = -220.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l3d5j")
 
 [node name="Background" type="Panel" parent="." unique_id=1387715000]
 layout_mode = 0
-offset_right = 24.0
-offset_bottom = 24.0
+offset_right = 20.0
+offset_bottom = 20.0
 mouse_filter = 1
 
 [node name="Icon" type="TextureRect" parent="Background" unique_id=1229092686]
@@ -43,7 +45,10 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -10.0
-offset_top = -23.0
+offset_top = -12.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_font_sizes/font_size = 8
 text = "1"
+horizontal_alignment = 2
+vertical_alignment = 2
