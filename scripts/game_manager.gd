@@ -26,7 +26,7 @@ func setup_ui() -> void:
 	ui_manager.initialize(
 		player.inventory_component,
 		player.health_component,
-			player.stats_component
+		player.stats_component
 	)
 
 func spawn_test_items() -> void:

@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bel828o5e48dk"]
+
+[ext_resource type="Script" uid="uid://csbbql4a4hrt4" path="res://inventory_window.gd" id="1_67x6n"]
+[ext_resource type="PackedScene" uid="uid://brq8vrjfg5x3x" path="res://scripts/user_interface/inventory/inventory_slot_display.tscn" id="3_u0t33"]
+
+[node name="InventoryWindow" type="Control" unique_id=17396490]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_67x6n")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1081677672]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=324113101]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=2021818895]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=369983049]
+layout_mode = 2
+
+[node name="MainButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Header" unique_id=2002494520]
+layout_mode = 2
+
+[node name="EquipmentButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Header" unique_id=310541594]
+layout_mode = 2
+
+[node name="RuneButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Header" unique_id=1912399543]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Header" unique_id=1761861425]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 3
+vertical_alignment = 3
+
+[node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Header" unique_id=445875215]
+layout_mode = 2
+
+[node name="InventorySlotDisplay" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=105231309 instance=ExtResource("3_u0t33")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Footer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=389250344]
+layout_mode = 2
+
+[node name="InventoryInfo" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Footer" unique_id=2029541460]
+layout_mode = 2

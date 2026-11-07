@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ct7ccc3f6hupe"]
 
-[ext_resource type="Script" uid="uid://co4u0puu4f33c" path="res://scripts/user_interface/inventory/inventory_slot_UI/inventory_slot_UI.gd" id="1_l3d5j"]
+[ext_resource type="Script" uid="uid://co4u0puu4f33c" path="res://scripts/user_interface/inventory/inventory_slot_ui/inventory_slot_ui.gd" id="1_l3d5j"]
 [ext_resource type="Texture2D" uid="uid://d3n5uilnpyu8x" path="res://icon.svg" id="2_tkt76"]
 
 [node name="Slot" type="Control" unique_id=1824316586]

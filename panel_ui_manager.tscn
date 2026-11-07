@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cow4ka1oakap5"]
+
+[ext_resource type="Script" uid="uid://54vf5qouiowl" path="res://panel_ui_manager.gd" id="1_nlded"]
+
+[node name="PanelUIManager" type="Control" unique_id=548729937]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nlded")
+
+[node name="ColumnContainer" type="HBoxContainer" parent="." unique_id=1423291577]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_right = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Left" type="Control" parent="ColumnContainer" unique_id=1597665826]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Middle" type="Control" parent="ColumnContainer" unique_id=1502209769]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Right" type="Control" parent="ColumnContainer" unique_id=2017886]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2

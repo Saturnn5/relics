@@ -1,4 +1,4 @@
-class_name InventoryUI extends Control
+class_name InventorySlotDisplay extends Control
 
 @export var slot_scene: PackedScene
 
@@ -6,10 +6,11 @@ class_name InventoryUI extends Control
 
 var inventory : Inventory
 
-func set_inventory(inv: Inventory):
+func set_inventory(inv : Inventory):
 	# disconnect previous inventory's signal
 	if inventory != null:
-		inventory.inventory_changed.disconnect(refresh)
+		if inventory.inventory_changed.is_connected(refresh):
+			inventory.inventory_changed.disconnect(refresh)
 	
 	inventory = inv
 	inventory.inventory_changed.connect(refresh)

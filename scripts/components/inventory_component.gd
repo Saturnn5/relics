@@ -7,7 +7,7 @@ var rune_inventory : RuneInventory = RuneInventory.new(1, self)
 var equipment_inventory : EquipmentInventory = EquipmentInventory.new(1, self)
 
 var inventory_modifiers : Array[InventoryModifier]
-# 
+# buff ids for all items from each inventory
 var equipment_buff_ids: Dictionary = {}
 var relic_buff_ids: Dictionary = {}
 var rune_buff_ids: Dictionary = {}
