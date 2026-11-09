@@ -2,11 +2,6 @@ class_name Player extends Entity
 
 var input_direction : Vector2 = Vector2.DOWN
 
-@onready var attack_component : AttackComponent = $AttackComponent
-@onready var inventory_component : InventoryComponent = $InventoryComponent
-@onready var health_component : HealthComponent = $HealthComponent
-@onready var stats_component : StatsComponent = $StatsComponent
-
 var scrap_basic: ItemData = preload("res://data/items/scrap/scrap_basic.tres")
 
 # Called when the node enters the scene tree for the first time.
@@ -91,7 +86,6 @@ func create_lunge_attack() -> AttackMove:
 	move.add_action(action)
 
 	return move
-
 
 func create_stomp_attack() -> AttackMove:
 	# gameplay effect
@@ -329,39 +323,3 @@ func create_triple_shot() -> AttackMove:
 	move.add_action(action)
 		
 	return move
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	direction = Vector2(
-		Input.get_action_strength("d") - Input.get_action_strength("a"),
-		Input.get_action_strength("s") - Input.get_action_strength("w")
-	).normalized()
-	
-	if direction != Vector2.ZERO:
-		input_direction = direction
-		
-	SetDirection()
-		
-	pass
-
-
-#func _physics_process(_delta):
-#	velocity = movement_component.velocity
-#	move_and_slide()
-
-
-func SetDirection() -> bool:
-	if direction == Vector2.ZERO:
-		return false
-	
-	var new_dir : Vector2 = cardinal_direction
-	
-	new_dir = direction
-
-	if new_dir == cardinal_direction:
-		return false;
-	
-	cardinal_direction = new_dir
-	direction_changed.emit(new_dir)
-	#sprite.scale.x = -1 if cardinal_direction == Vector2.LEFT else 1
-	return true

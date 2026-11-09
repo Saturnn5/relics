@@ -19,8 +19,8 @@ var inventory_component : InventoryComponent
 var current_inventory : InventoryType = InventoryType.MAIN
 	
 func initialize(
-	in_inv_comp : InventoryComponent,
-	panel_manager : PanelUIManager
+	panel_manager : PanelUIManager,
+	in_inv_comp : InventoryComponent
 ) -> void:
 	inventory_component = in_inv_comp
 		
@@ -50,8 +50,3 @@ func switch_inventory(type : InventoryType) -> void:
 		InventoryType.RUNE:
 			inventory_display.set_inventory(inventory_component.rune_inventory)
 			title.text = "Rune Inventory"
-	
-	refresh_inventory()
-
-func refresh_inventory() -> void:
-	pass

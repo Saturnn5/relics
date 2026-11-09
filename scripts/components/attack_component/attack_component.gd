@@ -11,16 +11,16 @@ var attacking : bool = false
 var player_damage : float
 
 @onready var owner_entity : Entity = $".."
-@onready var movement_component : MovementComponent = $"../MovementComponent"
+@onready var movement_component : MovementComponent = owner_entity.get_movement_component()
+@onready var stats_component: StatsComponent = owner_entity.get_stats_component()
+
 @onready var spawner : AttackSpawnerSystem = $AttackSpawnerSystem
 @onready var executor : AttackExecutorSystem = $AttackExecutorSystem
 @onready var combo : AttackComboSystem = $AttackComboSystem
 
-@onready var stats_component: StatsComponent = owner_entity.get_node("StatsComponent")
-
 func _ready() -> void:
-	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	await get_tree().process_frame
+	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	_on_stats_refreshed()
 
 func attack(

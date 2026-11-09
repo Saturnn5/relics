@@ -18,9 +18,14 @@ var direction: Vector2 = Vector2.ZERO
 
 var is_dead: bool = false
 
-@onready var movement_component : MovementComponent = get_node_or_null("MovementComponent")
-@onready var state_machine : EntityStateMachine = get_node_or_null("StateMachine")
-@onready var action_buffer : ActionBufferComponent = get_node_or_null("ActionBufferComponent")
+@onready var movement_component : MovementComponent = get_movement_component()
+@onready var state_machine : StateMachine = get_state_machine()
+@onready var action_buffer : ActionBufferComponent = get_action_buffer()
+@onready var attack_component : AttackComponent = get_attack_component()
+@onready var inventory_component : InventoryComponent = get_inventory_component()
+@onready var health_component : HealthComponent = get_health_component()
+@onready var stats_component : StatsComponent = get_stats_component()
+@onready var economy_component : EconomyComponent = get_economy_component()
 
 func _ready() -> void:
 	if state_machine != null:
@@ -63,8 +68,42 @@ func die() -> void:
 	died.emit()
 	queue_free()
 
-func get_state_machine() -> Node:
-	return $StateMachine if has_node("StateMachine") else null
+func get_stats_component() -> StatsComponent:
+	if stats_component == null:
+		stats_component = get_node_or_null("StatsComponent")
+	return stats_component
 
-func get_movement_component() -> Node:
-	return $MovementComponent if has_node("MovementComponent") else null
+func get_economy_component() -> EconomyComponent:
+	if economy_component == null:
+		economy_component = get_node_or_null("EconomyComponent")
+	return economy_component
+
+func get_attack_component() -> AttackComponent:
+	if attack_component == null:
+		attack_component = get_node_or_null("AttackComponent")
+	return attack_component
+
+func get_inventory_component() -> InventoryComponent:
+	if inventory_component == null:
+		inventory_component = get_node_or_null("InventoryComponent")
+	return inventory_component
+
+func get_health_component() -> HealthComponent:
+	if health_component == null:
+		health_component = get_node_or_null("HealthComponent")
+	return health_component
+
+func get_movement_component() -> MovementComponent:
+	if movement_component == null:
+		movement_component = get_node_or_null("MovementComponent")
+	return movement_component
+
+func get_state_machine() -> StateMachine:
+	if state_machine == null:
+		state_machine = get_node_or_null("StateMachine")
+	return state_machine
+
+func get_action_buffer() -> ActionBufferComponent:
+	if action_buffer == null:
+		action_buffer = get_node_or_null("ActionBufferComponent")
+	return action_buffer

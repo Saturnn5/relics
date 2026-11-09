@@ -24,11 +24,11 @@ var dash_speed : float
 var dash_cooldown_timer : float = 0.0
 
 @onready var owner_entity : Entity = $".."
-@onready var stats_component: StatsComponent = owner_entity.get_node("StatsComponent")
+@onready var stats_component: StatsComponent = owner_entity.get_stats_component()
 
 func _ready() -> void:
-	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	await get_tree().process_frame
+	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	_on_stats_refreshed()
 
 func move(direction : Vector2, delta : float) -> void:

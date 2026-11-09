@@ -12,7 +12,8 @@ enum SlotType {
 
 var slot_type : SlotType
 var item : ItemData
-var quantity : int = 1
+var quantity : int = 0
+var custom_cost : int = -1
 
 func _init(
 	p_slot_type : SlotType,
@@ -39,4 +40,11 @@ func accepts(
 
 func is_empty() -> bool:
 	return item == null
+
+func get_cost() -> int:
+	if custom_cost >= 0:
+		return custom_cost
+	if item != null:
+		return item.base_cost
+	return 0
 	

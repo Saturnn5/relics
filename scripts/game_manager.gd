@@ -13,6 +13,8 @@ func _ready() -> void:
 	setup_ui()
 	
 	spawn_test_items()
+	
+	spawn_shop_interactable()
 
 func spawn_player() -> void:
 	player = player_scene.instantiate()
@@ -26,13 +28,14 @@ func setup_ui() -> void:
 	ui_manager.initialize(
 		player.inventory_component,
 		player.health_component,
-		player.stats_component
+		player.stats_component,
+		player.economy_component
 	)
 
 func spawn_test_items() -> void:
-	var pickup : ItemPickup = preload("res://scripts/pickups/item_pickup.tscn").instantiate()
-	var pickup2 : ItemPickup = preload("res://scripts/pickups/item_pickup.tscn").instantiate()
-	var pickup3 : ItemPickup = preload("res://scripts/pickups/item_pickup.tscn").instantiate()
+	var pickup : ItemPickup = preload("res://scripts/interactions/pickups/item_pickup.tscn").instantiate()
+	var pickup2 : ItemPickup = preload("res://scripts/interactions/pickups/item_pickup.tscn").instantiate()
+	var pickup3 : ItemPickup = preload("res://scripts/interactions/pickups/item_pickup.tscn").instantiate()
 
 	pickup.global_position = Vector2(150, 150)
 	pickup2.global_position = Vector2(174, 150)
@@ -45,6 +48,7 @@ func spawn_test_items() -> void:
 	pickup.initialize(preload("res://data/items/scrap/scrap_basic.tres"), 20)
 	pickup2.initialize(preload("res://data/items/scrap/scrap_basic_2.tres"), 20)
 	pickup3.initialize(preload("res://data/items/scrap/scrap_basic_3.tres"), 20)
+
 	
 	var helm_data : EquipmentData = EquipmentData.new()
 	helm_data.equipment_type = InventorySlot.SlotType.HELMET
@@ -61,3 +65,10 @@ func spawn_test_items() -> void:
 	rune_data.on_equip_stat_modifiers = [StatModifier.new(StatModifier.StatType.luck, StatModifier.ModifierType.ADDITIVE, 0.25)]
 	pickup2.item.rune_data = rune_data
 	pickup2.item.max_stack = 16
+
+func spawn_shop_interactable() -> void:
+	var shop : ShopInteractable = preload("res://scripts/interactions/shop_interactable.tscn").instantiate()
+	shop.global_position = Vector2(100, 100)
+	world.add_child(shop)
+	
+	

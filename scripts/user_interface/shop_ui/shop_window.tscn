@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://ch0bdy34d3bo8"]
+
+[ext_resource type="Script" uid="uid://cjd76rtvmpygd" path="res://scripts/user_interface/shop_ui/shop_window.gd" id="1_eo5ns"]
+[ext_resource type="PackedScene" uid="uid://brq8vrjfg5x3x" path="res://scripts/user_interface/inventory_ui/inventory_slot_display.tscn" id="2_1js3x"]
+
+[node name="ShopWindow" type="Control" unique_id=1693237843]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eo5ns")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=666647578]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1828627475]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=119633998]
+layout_mode = 2
+
+[node name="ButtonHeader" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1936276167]
+layout_mode = 2
+alignment = 2
+
+[node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader" unique_id=966901239]
+layout_mode = 2
+theme_override_font_sizes/font_size = 5
+text = "x"
+
+[node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=963396165]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+
+[node name="InventorySlotDisplay" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=105231309 instance=ExtResource("2_1js3x")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Footer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=49633648]
+layout_mode = 2
+
+[node name="ShopInfo" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Footer" unique_id=85417471]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 6
+text_overrun_behavior = 2

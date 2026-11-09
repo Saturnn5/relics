@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dxbqjpfsgk11u"]
 
-[ext_resource type="Script" uid="uid://cxkj2ay4gkab3" path="res://scripts/pickups/item_pickup.gd" id="1_yt7n0"]
+[ext_resource type="Script" uid="uid://cxkj2ay4gkab3" path="res://scripts/interactions/pickups/item_pickup.gd" id="1_yt7n0"]
 [ext_resource type="Texture2D" uid="uid://1rfbnyh71l57" path="res://data/sprites/scrap_temp.png" id="2_7dau4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_82f0l"]

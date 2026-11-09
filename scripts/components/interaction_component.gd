@@ -10,11 +10,11 @@ var interaction_speed : float
 @onready var collision_shape: CollisionShape2D = interact_area.get_node("CollisionShape2D")
 
 @onready var action_buffer : ActionBufferComponent = $"../ActionBufferComponent" if $"..".has_node("ActionBufferComponent") else null
-@onready var stats_component: StatsComponent = $"..".get_node("StatsComponent")
+@onready var stats_component: StatsComponent = $"..".get_stats_component()
 
 func _ready() -> void:
-	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	await get_tree().process_frame
+	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	_on_stats_refreshed()
 
 func check_interact() -> void:
@@ -33,7 +33,8 @@ func check_interact() -> void:
 				target = area
 	
 	if target:
-		await get_tree().create_timer(interaction_speed).timeout
+		# /5 for debugging
+		await get_tree().create_timer(interaction_speed / 5).timeout
 		# after waiting, check if the interactable is still in range
 		if interact_area.get_overlapping_areas().has(target):
 			target.interact(owner)

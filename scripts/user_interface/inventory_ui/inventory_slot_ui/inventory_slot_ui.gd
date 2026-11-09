@@ -37,7 +37,7 @@ func _gui_input(event : InputEvent) -> void:
 			accept_event()
 			
 			if DragManager.active:
-				drop_item()
+				accept_item()
 			else:
 				begin_drag()
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
@@ -87,8 +87,20 @@ func begin_drag_half() -> void:
 		slot.item
 	)
 
-func drop_item() -> void:
+func accept_item() -> void:
 	var target_slot: InventorySlot = inventory.slots[slot_index]
+	
+	# check for transaction
+	if DragManager.from_inventory is ShopInventory and inventory is not ShopInventory:
+		var shop_inv : ShopInventory = DragManager.from_inventory as ShopInventory
+		var buyer_economy : EconomyComponent
+		if inventory.inventory_component != null && inventory.inventory_component.owner_entity != null:
+			buyer_economy = inventory.inventory_component.owner_entity.get_economy_component()
+		# check whether the transaction is possible
+		if !shop_inv.purchase_dragged_item(DragManager.item, DragManager.quantity, buyer_economy):
+			DragManager.cancel_or_keep()
+			DragManager.clear()
+			return
 	
 	# put into empty slot
 	if target_slot == null or target_slot.is_empty():
@@ -118,7 +130,12 @@ func drop_item() -> void:
 		DragManager.clear()
 		return
 	
-	# swap
+	# cannot swap with shops
+	if DragManager.from_inventory is ShopInventory:
+		DragManager.cancel_or_keep()
+		DragManager.clear()
+		return
+	# do the swap
 	var temp_item: ItemData = target_slot.item
 	var temp_qty : int = target_slot.quantity
 	
@@ -130,6 +147,18 @@ func drop_item() -> void:
 
 func drop_one_item() -> void:
 	var target_slot: InventorySlot = inventory.slots[slot_index]
+
+	# check for transaction
+	if DragManager.from_inventory is ShopInventory and inventory is not ShopInventory:
+		var shop_inv : ShopInventory = DragManager.from_inventory as ShopInventory
+		var buyer_economy : EconomyComponent
+		if inventory.inventory_component != null && inventory.inventory_component.owner_entity != null:
+			buyer_economy = inventory.inventory_component.owner_entity.get_economy_component()
+		# check whether the transaction is possible
+		if !shop_inv.purchase_dragged_item(DragManager.item, 1, buyer_economy):
+			DragManager.cancel_or_keep()
+			DragManager.clear()
+			return
 	
 	# put into empty slot
 	if target_slot == null or target_slot.is_empty():
@@ -153,15 +182,3 @@ func drop_one_item() -> void:
 		
 		DragManager.remove_one_from_drag()
 		return
-
-func update_equipment_effects(
-		source: Inventory,
-		target: Inventory,
-		item: ItemData,
-		quantity: int
-) -> void:
-	if source is EquipmentInventory and target is not EquipmentInventory:
-		source.on_item_removed(item, quantity)
-		
-	if target is EquipmentInventory and source is not EquipmentInventory:
-		target.on_item_added(item, quantity)

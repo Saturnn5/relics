@@ -26,7 +26,7 @@ func refresh() -> void:
 		
 
 func interact(entity : Entity) -> void:
-	var inventory : InventoryComponent = entity.get_node_or_null("InventoryComponent")
+	var inventory : InventoryComponent = entity.inventory_component
 	
 	if inventory == null:
 		return

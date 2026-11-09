@@ -60,9 +60,50 @@ func open_window(
 	columns[slot].add_child(window)
 	active_windows[slot] = window
 	
-	window.initialize(inv_comp, self)
+	window.initialize(self, inv_comp)
 	window.on_window_opened()
 	
+	return window
+
+func open_shop_window(
+		window_scene : PackedScene,
+		in_slot : Panel_Positions,
+		shop_inventory : ShopInventory,
+		economy : EconomyComponent
+) -> UIWindow:
+	var slot : Column
+
+	if in_slot == Panel_Positions.DEFAULT:
+		for i in active_windows.size():
+			if active_windows[i] == null:
+				match i:
+					0:
+						slot = Column.LEFT
+						break
+					1:
+						slot = Column.MIDDLE
+						break
+					2:
+						slot = Column.RIGHT
+						break
+				break
+
+	clear_column(slot)
+
+	var window : ShopWindow = window_scene.instantiate() as ShopWindow
+
+	if window == null:
+		print("window scene must have a control root")
+		return
+
+	window.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	columns[slot].add_child(window)
+	active_windows[slot] = window
+
+	window.initialize(self, null, shop_inventory, economy)
+	window.on_window_opened()
+
 	return window
 
 func close_window_by_col(column : Column) -> void:

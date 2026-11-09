@@ -34,6 +34,7 @@ var tags : int
 @export var icon : Texture2D
 
 @export var max_stack : int = 1 
+@export var base_cost : int = 0
 
 func has_tag(
 	tag : int

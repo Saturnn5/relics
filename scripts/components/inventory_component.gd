@@ -1,12 +1,11 @@
 class_name InventoryComponent extends Node
 
-var pickup : PackedScene = preload("res://scripts/pickups/item_pickup.tscn")
+var pickup : PackedScene = preload("res://scripts/interactions/pickups/item_pickup.tscn")
 
 var main_inventory : MainInventory = MainInventory.new(20, self)
 var rune_inventory : RuneInventory = RuneInventory.new(1, self)
 var equipment_inventory : EquipmentInventory = EquipmentInventory.new(1, self)
 
-var inventory_modifiers : Array[InventoryModifier]
 # buff ids for all items from each inventory
 var equipment_buff_ids: Dictionary = {}
 var relic_buff_ids: Dictionary = {}
@@ -14,8 +13,9 @@ var rune_buff_ids: Dictionary = {}
 
 @onready var owner_entity : Entity = $".."
 
-@onready var stats_component: StatsComponent = owner_entity.get_node("StatsComponent")
+@onready var stats_component: StatsComponent = owner_entity.get_stats_component()
 
+# returns true if the entire item stack was added
 func pickup_item(
 	item : ItemData,
 	quantity : int

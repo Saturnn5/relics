@@ -1,4 +1,4 @@
-class_name EntityStateMachine extends Node
+class_name StateMachine extends Node
 
 @export var starting_state : StateType.Type = StateType.Type.IDLE
 

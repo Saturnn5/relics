@@ -19,14 +19,14 @@ signal take_damage(damage : float)
 signal death()
 signal health_changed()
 
-@onready var stats_component: StatsComponent = $"..".get_node("StatsComponent")
-@onready var attack_component: AttackComponent = $"..".get_node_or_null("AttackComponent")
+@onready var stats_component: StatsComponent = $"..".get_stats_component()
+@onready var attack_component: AttackComponent = $"..".get_attack_component()
 
 func _ready() -> void:
+	await get_tree().process_frame
 	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	if attack_component:
 			attack_component.attack_ended.connect(_on_attack_ended)
-	await get_tree().process_frame
 	_on_stats_refreshed()
 	health = max_health
 	pass

@@ -1,8 +1,8 @@
 class_name UIWindow extends Control
 
 func initialize(
-		_inv_comp : InventoryComponent,
-		_panel_manager : PanelUIManager
+		_panel_manager : PanelUIManager,
+		_inv_comp : InventoryComponent
 ) -> void:
 	pass
 

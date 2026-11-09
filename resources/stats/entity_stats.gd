@@ -51,7 +51,7 @@ class_name EntityStats extends Resource
 # luck is used for every chance check
 @export var luck : float = 1.0
 
-func apply_modifier(buff: StatModifier) -> void:
+func apply_modifier(buff : StatModifier) -> void:
 	var stat_name: String = StatModifier.StatType.keys()[buff.type]
 	var current_value: float = get(stat_name)
 
