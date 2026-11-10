@@ -66,7 +66,7 @@ func begin_drag() -> void:
 	inventory.empty_slot(slot_index)
 
 func begin_drag_half() -> void:
-	var slot: InventorySlot = inventory.slots[slot_index]
+	var slot : InventorySlot = inventory.slots[slot_index]
 	
 	if slot == null or slot.is_empty():
 		return
@@ -88,97 +88,144 @@ func begin_drag_half() -> void:
 	)
 
 func accept_item() -> void:
-	var target_slot: InventorySlot = inventory.slots[slot_index]
-	
-	# check for transaction
-	if DragManager.from_inventory is ShopInventory and inventory is not ShopInventory:
-		var shop_inv : ShopInventory = DragManager.from_inventory as ShopInventory
-		var buyer_economy : EconomyComponent
-		if inventory.inventory_component != null && inventory.inventory_component.owner_entity != null:
-			buyer_economy = inventory.inventory_component.owner_entity.get_economy_component()
-		# check whether the transaction is possible
-		if !shop_inv.purchase_dragged_item(DragManager.item, DragManager.quantity, buyer_economy):
+	var target_slot : InventorySlot = inventory.slots[slot_index]
+	# prevent items from moving into a shop inventory, or moving around inside
+	# implement selling?
+	if inventory is ShopInventory:
+		if DragManager.from_inventory is not ShopInventory:
+			# reject dropping player items into shop slots
 			DragManager.cancel_or_keep()
 			DragManager.clear()
 			return
-	
-	# put into empty slot
-	if target_slot == null or target_slot.is_empty():
-		if target_slot.accepts(DragManager.item):
-			inventory.set_slot(slot_index, DragManager.quantity, DragManager.item)		
-			DragManager.clear()
-		return
-	
-	# stack together
-	if target_slot.item.id == DragManager.item.id:
-		var total : int = target_slot.quantity + DragManager.quantity
-		
-		inventory.set_slot(
-			slot_index,
-			min(total, target_slot.item.max_stack),
-			target_slot.item
-		)
-		
-		var leftover: int = total - target_slot.item.max_stack
-		if leftover > 0:
-			DragManager.from_inventory.set_slot(
-				DragManager.from_index,
-				leftover,
-				DragManager.item
-			)
-		
+		# doesn't allow for moving items in shop inventory
+		DragManager.cancel_or_keep()
 		DragManager.clear()
 		return
 	
-	# cannot swap with shops
+	# CASE 1: put into empty slot
+	if target_slot == null or target_slot.is_empty():
+		# check if slot can hold item
+		# if not, cancel drag
+		if not target_slot.accepts(DragManager.item):
+			DragManager.cancel_or_keep()
+			DragManager.clear()
+			return
+		# check for transaction
+		# if so, attempt to purchase item.
+		if DragManager.from_inventory is ShopInventory:
+			if !_process_transaction(DragManager.quantity): return
+		# move item into slot and end drag
+		inventory.set_slot(slot_index, DragManager.quantity, DragManager.item)
+		DragManager.clear()
+		return
+	
+	# CASE 2: stack together
+	if target_slot.item.id == DragManager.item.id:
+		var available_space : int = target_slot.item.max_stack - target_slot.quantity
+		# if there is no space, cancel drag
+		if available_space <= 0:
+			DragManager.cancel_or_keep()
+			DragManager.clear()
+			return
+		# find amount to move
+		var qty_to_transfer : int = min(DragManager.quantity, available_space)
+		# check for transaction
+		if DragManager.from_inventory is ShopInventory:
+			if !_process_transaction(qty_to_transfer): return
+		# move item into slot
+		inventory.set_slot(slot_index, target_slot.quantity + qty_to_transfer, target_slot.item)
+		# handle leftover
+		var leftover : int = DragManager.quantity - qty_to_transfer
+		var from_slot_qty = DragManager.from_inventory.slots[DragManager.from_index].quantity + leftover
+		if leftover > 0:
+			DragManager.from_inventory.set_slot(DragManager.from_index, from_slot_qty, DragManager.item)
+		# end drag
+		DragManager.clear()
+		return
+	
+	# CASE 3: Swapping slots
+	# check for transaction
 	if DragManager.from_inventory is ShopInventory:
+		# swapping isn't allowed with shops
 		DragManager.cancel_or_keep()
 		DragManager.clear()
 		return
 	# do the swap
-	var temp_item: ItemData = target_slot.item
-	var temp_qty : int = target_slot.quantity
-	
-	inventory.set_slot(slot_index, DragManager.quantity, DragManager.item)
-	
-	DragManager.item = temp_item
-	DragManager.quantity = temp_qty
-	DragManager.from_index = slot_index
+	if target_slot.accepts(DragManager.item):
+		# save old item
+		var temp_item: ItemData = target_slot.item
+		var temp_qty : int = target_slot.quantity
+		# move drag item into slot
+		inventory.set_slot(slot_index, DragManager.quantity, DragManager.item)
+		# pick up the old item
+		DragManager.start_drag(
+				temp_item,
+				temp_qty,
+				inventory,
+				slot_index,
+				temp_item.icon
+		)
 
 func drop_one_item() -> void:
-	var target_slot: InventorySlot = inventory.slots[slot_index]
-
-	# check for transaction
-	if DragManager.from_inventory is ShopInventory and inventory is not ShopInventory:
-		var shop_inv : ShopInventory = DragManager.from_inventory as ShopInventory
-		var buyer_economy : EconomyComponent
-		if inventory.inventory_component != null && inventory.inventory_component.owner_entity != null:
-			buyer_economy = inventory.inventory_component.owner_entity.get_economy_component()
-		# check whether the transaction is possible
-		if !shop_inv.purchase_dragged_item(DragManager.item, 1, buyer_economy):
+	var target_slot : InventorySlot = inventory.slots[slot_index]
+	# prevent items from moving into a shop inventory, or moving around inside
+	if inventory is ShopInventory:
+		if DragManager.from_inventory is not ShopInventory:
+			# reject dropping player items into shop slots
 			DragManager.cancel_or_keep()
 			DragManager.clear()
 			return
+		# doesn't allow for moving items in shop inventory
+		DragManager.cancel_or_keep()
+		DragManager.clear()
+		return
 	
-	# put into empty slot
+	# CASE 1: put into empty slot
 	if target_slot == null or target_slot.is_empty():
+		# check if slot can hold item
+		# if not, cancel drag
+		if not target_slot.accepts(DragManager.item):
+			DragManager.cancel_or_keep()
+			DragManager.clear()
+			return
+		# check for transaction
+		# if so, attempt to purchase item.
+		if DragManager.from_inventory is ShopInventory:
+			if !_process_transaction(1): return
+		# move item into slot and remove one from drag
 		inventory.set_slot(slot_index, 1, DragManager.item)
 		DragManager.remove_one_from_drag()
 		return
 	
-	# stack together
+	# CASE 2: stack together
 	if target_slot.item.id == DragManager.item.id:
-		var total : int = target_slot.quantity + 1
-		
-		inventory.set_slot(
-			slot_index,
-			min(total, target_slot.item.max_stack),
-			target_slot.item
-		)
-		
-		var leftover: int = total - target_slot.item.max_stack
-		if leftover > 0:
-			inventory.add_item(DragManager.item, leftover)
-		
+		var available_space : int = target_slot.item.max_stack - target_slot.quantity
+		# if there is no space, cancel drag
+		if available_space <= 0:
+			DragManager.cancel_or_keep()
+			DragManager.clear()
+			return
+		# check for transaction
+		if DragManager.from_inventory is ShopInventory:
+			if !_process_transaction(1): return
+		# move item into slot and update drag
+		inventory.set_slot(slot_index, target_slot.quantity + 1, target_slot.item)
 		DragManager.remove_one_from_drag()
-		return
+
+func _process_transaction(quantity : int) -> bool:
+	var shop_inv : ShopInventory = DragManager.from_inventory as ShopInventory
+	var economy : EconomyComponent = _get_buyer_economy()
+	# gets the custom cost override from the target slot
+	var from_slot : InventorySlot = DragManager.from_inventory.slots[DragManager.from_index]
+	var custom_cost : int = from_slot.custom_cost if from_slot != null else -1
+	# if transaction fails, cancel drag
+	if not shop_inv.purchase_dragged_item(DragManager.item, quantity, economy, custom_cost):
+		DragManager.cancel_or_keep()
+		DragManager.clear()
+		return false
+	return true
+
+func _get_buyer_economy() -> EconomyComponent:
+	if inventory.inventory_component != null && inventory.inventory_component.owner_entity != null:
+		return inventory.inventory_component.owner_entity.get_economy_component()
+	return null

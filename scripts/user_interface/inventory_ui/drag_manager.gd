@@ -23,6 +23,8 @@ func start_drag(
 	from_index = index
 	active = true
 	
+	if icon != null:
+		icon.queue_free()
 	icon = TextureRect.new()
 	icon.texture = texture
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -60,19 +62,25 @@ func _unhandled_input(event : InputEvent) -> void:
 
 func finish_drop() -> void:
 	var world_mouse_pos : Vector2 = get_viewport().get_mouse_position()
-	
 	var ui_hover : Control = get_viewport().gui_get_hovered_control()
 	
 	if ui_hover == null:
-		drop_to_world(world_mouse_pos)
+		if !drop_to_world(world_mouse_pos):
+			cancel_or_keep()
 	else:
 		cancel_or_keep()
 	
 	clear()
 
-func drop_to_world(pos : Vector2) -> void:
-	if from_inventory.inventory_component != null:
-		from_inventory.inventory_component._spawn_item_pickup(item, quantity, pos)
+func drop_to_world(pos : Vector2) -> bool:
+	if from_inventory == null or from_inventory.inventory_component == null:
+		return false
+	# if the player tries to drop an item from a shop inventory, reject
+	if from_inventory is ShopInventory:
+		return false
+	
+	from_inventory.inventory_component._spawn_item_pickup(item, quantity, pos)
+	return true
 
 func cancel_or_keep() -> void:
 		# If item was never actually moved out safely, restore it

@@ -1,7 +1,5 @@
 class_name Slime extends Entity
 
-@onready var attack_component : AttackComponent = $AttackComponent
-
 func _ready() -> void:
 	state_machine.initialize(StateType.Type.IDLE)
 

@@ -73,4 +73,5 @@ layout_mode = 2
 
 [node name="InventoryInfo" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Footer" unique_id=2029541460]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 8

@@ -13,8 +13,10 @@ enum InventoryType {
 @onready var rune_button : Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader/RuneButton
 @onready var close_button : Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader/CloseButton
 @onready var title : Label = $PanelContainer/MarginContainer/VBoxContainer/Title
+@onready var info : Label = $PanelContainer/MarginContainer/VBoxContainer/Footer/InventoryInfo
 
 var inventory_component : InventoryComponent
+var economy_component : EconomyComponent
 
 var current_inventory : InventoryType = InventoryType.MAIN
 	
@@ -23,6 +25,14 @@ func initialize(
 	in_inv_comp : InventoryComponent
 ) -> void:
 	inventory_component = in_inv_comp
+	if inventory_component != null and inventory_component.owner_entity != null:
+		print("got econ")
+
+		economy_component = inventory_component.owner_entity.get_economy_component()
+		if economy_component != null:
+			print("attempted binding")
+
+			economy_component.coins_changed.connect(_on_coins_changed.bind())
 		
 	main_button.pressed.connect(switch_inventory.bind(InventoryType.MAIN))
 	equip_button.pressed.connect(switch_inventory.bind(InventoryType.EQUIPMENT))
@@ -50,3 +60,14 @@ func switch_inventory(type : InventoryType) -> void:
 		InventoryType.RUNE:
 			inventory_display.set_inventory(inventory_component.rune_inventory)
 			title.text = "Rune Inventory"
+	
+	if economy_component != null:
+		info.text = ("Coins: %d" % economy_component.get_coins())
+
+func _on_coins_changed(new_value : int, change : int) -> void:
+	if economy_component != null:
+		info.text = "Coins: %d" % new_value
+		if change > 0:
+			info.text = info.text + " (+%d)" % change
+		else:
+			info.text = info.text + " (%d)" % change
