@@ -53,6 +53,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 alignment = 2
 
+[node name="MoveButton1" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader" unique_id=227371144]
+layout_mode = 2
+theme_override_font_sizes/font_size = 5
+
+[node name="MoveButton2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader" unique_id=1796176052]
+layout_mode = 2
+theme_override_font_sizes/font_size = 5
+
 [node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader" unique_id=62019638]
 layout_mode = 2
 theme_override_font_sizes/font_size = 5
