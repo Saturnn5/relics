@@ -1,8 +1,8 @@
 class_name StateAttack extends State
 
-var queued_attack : bool = false
+var queued_attack: bool = false
 
-@onready var attack_component : AttackComponent = $"../../AttackComponent"
+@onready var attack_component: AttackComponent = $"../../AttackComponent"
 
 func _ready() -> void:
 	state_type = StateType.Type.ATTACK
@@ -11,10 +11,10 @@ func enter() -> void:
 	queued_attack = false
 
 	attack_component.attack(
-		action_buffer.aim_direction
+			action_buffer.aim_direction
 	)
 
-func process(_delta : float) -> int:
+func process(_delta: float) -> int:
 	if action_buffer.consume(Action.Type.ATTACK):
 		queued_attack = true
 
@@ -25,7 +25,7 @@ func process(_delta : float) -> int:
 		queued_attack = false
 
 		attack_component.attack(
-			action_buffer.aim_direction
+				action_buffer.aim_direction
 		)
 
 		return StateType.Type.NULL

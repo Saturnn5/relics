@@ -32,22 +32,22 @@ enum StatType {
 }
 
 enum ModifierType {
-	# value should be 20 for 20% buff (if stat is 100)
+# value should be 20 for 20% buff (if stat is 100)
 	FLAT,
-	# value should be 0.2 for 20% buff
+# value should be 0.2 for 20% buff
 	ADDITIVE,
-	# value should be 1.2 for 20% buff
+# value should be 1.2 for 20% buff
 	MULTIPLICATIVE
 }
 
-@export var type : StatType
-@export var modifier : ModifierType
-@export var value : float
+@export var type: StatType
+@export var modifier: ModifierType
+@export var value: float
 
 func _init(
-		in_type : StatType,
-		in_mod_type : ModifierType,
-		in_value : float
+		in_type: StatType,
+		in_mod_type: ModifierType,
+		in_value: float
 ) -> void:
 	type = in_type
 	modifier = in_mod_type

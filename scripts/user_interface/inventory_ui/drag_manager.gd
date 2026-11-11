@@ -1,28 +1,28 @@
 extends Node
 
-var item : ItemData
-var quantity : int
-var from_inventory : Inventory
-var from_index : int
+var item: ItemData
+var quantity: int
+var from_inventory: Inventory
+var from_index: int
 
-var icon : TextureRect
-var active : bool = false
+var icon: TextureRect
+var active: bool = false
 
-var ui_root : Control
+var ui_root: Control
 
 func start_drag(
-	p_item : ItemData,
-	p_quantity : int,
-	inv : Inventory,
-	index : int,
-	texture : Texture2D,
+		p_item: ItemData,
+		p_quantity: int,
+		inv: Inventory,
+		index: int,
+		texture: Texture2D,
 ) -> void:
 	item = p_item
 	quantity = p_quantity
 	from_inventory = inv
 	from_index = index
 	active = true
-	
+
 	if icon != null:
 		icon.queue_free()
 	icon = TextureRect.new()
@@ -30,9 +30,9 @@ func start_drag(
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon.size = Vector2(24, 24)
-	
+
 	ui_root.add_child(icon)
-	
+
 	InputManager.current_layer = InputManager.Layer.UI
 
 func clear() -> void:
@@ -41,81 +41,80 @@ func clear() -> void:
 	quantity = 0
 	from_inventory = null
 	from_index = -1
-	
+
 	if icon:
 		icon.queue_free()
 		icon = null
-	
+
 	InputManager.current_layer = InputManager.Layer.GAMEPLAY
 
 func _process(_delta: float) -> void:
-	#print(icon)
 	if active and icon:
 		icon.global_position = get_viewport().get_mouse_position()
 
-func _unhandled_input(event : InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if not active:
 		return
-	
+
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 		finish_drop()
 
 func finish_drop() -> void:
-	var world_mouse_pos : Vector2 = get_viewport().get_mouse_position()
-	var ui_hover : Control = get_viewport().gui_get_hovered_control()
-	
+	var world_mouse_pos: Vector2 = get_viewport().get_mouse_position()
+	var ui_hover: Control = get_viewport().gui_get_hovered_control()
+
 	if ui_hover == null:
-		if !drop_to_world(world_mouse_pos):
+		if ! drop_to_world(world_mouse_pos):
 			cancel_or_keep()
 	else:
 		cancel_or_keep()
-	
+
 	clear()
 
-func drop_to_world(pos : Vector2) -> bool:
+func drop_to_world(pos: Vector2) -> bool:
 	if from_inventory == null or from_inventory.inventory_component == null:
 		return false
 	# if the player tries to drop an item from a shop inventory, reject
 	if from_inventory is ShopInventory:
 		return false
-	
+
 	from_inventory.inventory_component._spawn_item_pickup(item, quantity, pos)
 	return true
 
 func cancel_or_keep() -> void:
-		# If item was never actually moved out safely, restore it
-		if from_inventory == null:
-			return
-	
-		var slot := from_inventory.slots[from_index]
-	
-		# If original slot is empty, restore it
-		if slot == null or slot.is_empty():
-			from_inventory.set_slot(from_index, quantity, item)
-			return
-	
-		# If same item exists, try to merge back
-		if slot.item.id == item.id:
-			var total := slot.quantity + quantity
-			var max_stack := item.max_stack
-	
-			if total <= max_stack:
-				from_inventory.set_slot(from_index, total, item)
-			else:
-				from_inventory.set_slot(from_index, max_stack, item)
-	
-				var leftover := total - max_stack
-				from_inventory.add_item(item, leftover)
+	# If item was never actually moved out safely, restore it
+	if from_inventory == null:
+		return
+
+	var slot := from_inventory.slots[from_index]
+
+	# If original slot is empty, restore it
+	if slot == null or slot.is_empty():
+		from_inventory.set_slot(from_index, quantity, item)
+		return
+
+	# If same item exists, try to merge back
+	if slot.item.id == item.id:
+		var total := slot.quantity + quantity
+		var max_stack := item.max_stack
+
+		if total <= max_stack:
+			from_inventory.set_slot(from_index, total, item)
 		else:
-			from_inventory.add_item(item, quantity)
-	
-		from_inventory.inventory_changed.emit()
+			from_inventory.set_slot(from_index, max_stack, item)
+
+			var leftover := total - max_stack
+			from_inventory.add_item(item, leftover)
+	else:
+		from_inventory.add_item(item, quantity)
+
+	from_inventory.inventory_changed.emit()
 
 func remove_one_from_drag() -> void:
-	if !active:
+	if ! active:
 		return
-	
+
 	quantity -= 1
-	
+
 	if quantity <= 0:
 		clear()

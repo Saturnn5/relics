@@ -1,33 +1,33 @@
 class_name ActionBufferComponent extends Node
 
-@export var action_lifetime : float = 0.2
+@export var action_lifetime: float = 0.2
 
-var move_direction : Vector2 = Vector2.ZERO
-var aim_direction : Vector2 = Vector2.DOWN
+var move_direction: Vector2 = Vector2.ZERO
+var aim_direction: Vector2 = Vector2.DOWN
 
-var actions : Array[BufferedAction] = []
+var actions: Array[BufferedAction] = []
 
-func _process(delta : float) -> void:
+func _process(delta: float) -> void:
 	for action in actions:
 		action.age += delta
 
 	actions = actions.filter(
-		func(action : BufferedAction):
-			return action.age < action_lifetime
+			func(action: BufferedAction):
+				return action.age < action_lifetime
 	)
 
 func push(
-	action : int,
-	direction : Vector2 = Vector2.ZERO
+		action: int,
+		direction: Vector2=Vector2.ZERO
 ) -> void:
 	actions.append(
-		BufferedAction.new(
-			action,
-			direction
-		)
+			BufferedAction.new(
+					action,
+					direction
+			)
 	)
 
-func consume(action_type : int) -> bool:
+func consume(action_type: int) -> bool:
 	for i in range(actions.size()):
 		if actions[i].action == action_type:
 			actions.remove_at(i)
@@ -35,7 +35,7 @@ func consume(action_type : int) -> bool:
 	return false
 
 func consume_action(
-	action_type : int
+		action_type: int
 ) -> BufferedAction:
 	for i in range(actions.size()):
 		if actions[i].action == action_type:
@@ -44,7 +44,7 @@ func consume_action(
 			return cmd
 	return null
 
-func has(action_type : int) -> bool:
+func has(action_type: int) -> bool:
 	for action in actions:
 		if action.action == action_type:
 			return true

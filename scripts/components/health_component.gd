@@ -1,21 +1,21 @@
 class_name HealthComponent extends Node
 
-var max_health : float
-var health : float
-var health_regen : float
-var health_regen_start : float
-var armor : float
-var damage_reduction : float
-var immunity_time : float
-var dodge_chance : float
+var max_health: float
+var health: float
+var health_regen: float
+var health_regen_start: float
+var armor: float
+var damage_reduction: float
+var immunity_time: float
+var dodge_chance: float
 
-var health_regen_rate : float = 1.0
+var health_regen_rate: float = 1.0
 
-var health_regen_start_timer : float = 0.0
-var health_regen_timer : float = 0.0
-var immunity_timer : float = 0.0
+var health_regen_start_timer: float = 0.0
+var health_regen_timer: float = 0.0
+var immunity_timer: float = 0.0
 
-signal take_damage(damage : float)
+signal take_damage(damage: float)
 signal death()
 signal health_changed()
 
@@ -26,12 +26,12 @@ func _ready() -> void:
 	await get_tree().process_frame
 	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	if attack_component:
-			attack_component.attack_ended.connect(_on_attack_ended)
+		attack_component.attack_ended.connect(_on_attack_ended)
 	_on_stats_refreshed()
 	health = max_health
 	pass
 
-func attacked(attack : Attack) -> void:
+func attacked(attack: Attack) -> void:
 
 	if immunity_timer > 0:
 		return
@@ -39,7 +39,7 @@ func attacked(attack : Attack) -> void:
 	health -= attack.damage
 	_on_health_changed()
 	take_damage.emit(attack.damage)
-	
+
 	immunity_timer = immunity_time
 	health_regen_start_timer = health_regen_start
 
@@ -61,17 +61,17 @@ func _process(delta: float) -> void:
 				health_regen_timer = health_regen_rate
 				# find health after heal, if it is more than max health, heal to max
 				# otherwise, check if at
-				var potential_health : float = health + health_regen
+				var potential_health: float = health + health_regen
 				if potential_health >= max_health:
 					health = max_health
 					_on_health_changed()
 				else:
 					health = potential_health
 					_on_health_changed()
-				
+
 	# immunity timer
 	if immunity_timer > 0:
-		immunity_timer -= delta	
+		immunity_timer -= delta
 
 func _on_stats_refreshed() -> void:
 	max_health = stats_component.get_max_health()

@@ -10,22 +10,22 @@ enum SlotType {
 	ARTIFACT
 }
 
-var slot_type : SlotType
-var item : ItemData
-var quantity : int = 0
-var custom_cost : int = -1
+var slot_type: SlotType
+var item: ItemData
+var quantity: int = 0
+var custom_cost: int = -1
 
 func _init(
-	p_slot_type : SlotType,
-	p_item : ItemData = null,
-	p_quantity : int = 0
+		p_slot_type: SlotType,
+		p_item: ItemData=null,
+		p_quantity: int=0
 ) -> void:
 	slot_type = p_slot_type
 	item = p_item
 	quantity = p_quantity
 
 func accepts(
-	p_item : ItemData
+		p_item: ItemData
 ) -> bool:
 	if slot_type == SlotType.GENERIC:
 		return true
@@ -35,7 +35,7 @@ func accepts(
 
 	if p_item.equipment_data == null:
 		return false
-	
+
 	return p_item.equipment_data.equipment_type == slot_type
 
 func is_empty() -> bool:

@@ -19,24 +19,24 @@ const TAG_RUNE := 8
 	"Equipment:4",
 	"Rune:8"
 )
-var tags : int
+var tags: int
 
-@export var id : int
-@export var display_name : String
-@export var description : String
+@export var id: int
+@export var display_name: String
+@export var description: String
 
-@export var rarity : Rarity
+@export var rarity: Rarity
 
-@export var relic_data : RelicData
-@export var equipment_data : EquipmentData
-@export var rune_data : RuneData
+@export var relic_data: RelicData
+@export var equipment_data: EquipmentData
+@export var rune_data: RuneData
 
-@export var icon : Texture2D
+@export var icon: Texture2D
 
-@export var max_stack : int = 1 
-@export var base_cost : int = 0
+@export var max_stack: int = 1
+@export var base_cost: int = 0
 
 func has_tag(
-	tag : int
+		tag: int
 ) -> bool:
 	return (tags & tag) != 0

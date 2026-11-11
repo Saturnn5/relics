@@ -6,50 +6,46 @@ enum InventoryType {
 	RUNE
 }
 
-@onready var inventory_display : InventorySlotDisplay = $PanelContainer/MarginContainer/VBoxContainer/InventorySlotDisplay
+@onready var inventory_display: InventorySlotDisplay = $PanelContainer/MarginContainer/VBoxContainer/InventorySlotDisplay
 
-@onready var main_button : Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader/MainButton
-@onready var equip_button : Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader/EquipmentButton
-@onready var rune_button : Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader/RuneButton
-@onready var close_button : Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader/CloseButton
-@onready var title : Label = $PanelContainer/MarginContainer/VBoxContainer/Title
-@onready var info : Label = $PanelContainer/MarginContainer/VBoxContainer/Footer/InventoryInfo
+@onready var main_button: Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader/MainButton
+@onready var equip_button: Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader/EquipmentButton
+@onready var rune_button: Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader/RuneButton
+@onready var close_button: Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader/CloseButton
+@onready var title: Label = $PanelContainer/MarginContainer/VBoxContainer/Title
+@onready var info: Label = $PanelContainer/MarginContainer/VBoxContainer/Footer/InventoryInfo
 
-var inventory_component : InventoryComponent
-var economy_component : EconomyComponent
+var inventory_component: InventoryComponent
+var economy_component: EconomyComponent
 
-var current_inventory : InventoryType = InventoryType.MAIN
-	
+var current_inventory: InventoryType = InventoryType.MAIN
+
 func initialize(
-	panel_manager : PanelUIManager,
-	in_inv_comp : InventoryComponent
+		panel_manager: PanelUIManager,
+		in_inv_comp: InventoryComponent
 ) -> void:
 	inventory_component = in_inv_comp
 	if inventory_component != null and inventory_component.owner_entity != null:
-		print("got econ")
-
 		economy_component = inventory_component.owner_entity.get_economy_component()
 		if economy_component != null:
-			print("attempted binding")
-
 			economy_component.coins_changed.connect(_on_coins_changed.bind())
-		
+
 	main_button.pressed.connect(switch_inventory.bind(InventoryType.MAIN))
 	equip_button.pressed.connect(switch_inventory.bind(InventoryType.EQUIPMENT))
 	rune_button.pressed.connect(switch_inventory.bind(InventoryType.RUNE))
 	close_button.pressed.connect(panel_manager.close_window_by_ref.bind(self))
-	
+
 	switch_inventory(InventoryType.MAIN)
-	
+
 func on_window_opened() -> void:
 	pass
 
 func on_window_closed() -> void:
 	pass
 
-func switch_inventory(type : InventoryType) -> void:
+func switch_inventory(type: InventoryType) -> void:
 	current_inventory = type
-	
+
 	match type:
 		InventoryType.MAIN:
 			inventory_display.set_inventory(inventory_component.main_inventory)
@@ -60,11 +56,11 @@ func switch_inventory(type : InventoryType) -> void:
 		InventoryType.RUNE:
 			inventory_display.set_inventory(inventory_component.rune_inventory)
 			title.text = "Rune Inventory"
-	
+
 	if economy_component != null:
 		info.text = ("Coins: %d" % economy_component.get_coins())
 
-func _on_coins_changed(new_value : int, change : int) -> void:
+func _on_coins_changed(new_value: int, change: int) -> void:
 	if economy_component != null:
 		info.text = "Coins: %d" % new_value
 		if change > 0:

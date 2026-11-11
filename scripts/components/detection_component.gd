@@ -1,8 +1,8 @@
 class_name DetectionComponent extends Node
 
-var target : Entity = null
+var target: Entity = null
 
-@export var detection_area : Area2D
+@export var detection_area: Area2D
 
 func _ready():
 	detection_area.body_entered.connect(_on_body_entered)

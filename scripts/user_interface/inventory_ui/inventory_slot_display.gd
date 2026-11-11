@@ -4,17 +4,17 @@ class_name InventorySlotDisplay extends Control
 
 @onready var grid: GridContainer = $Panel/GridContainer
 
-var inventory : Inventory
+var inventory: Inventory
 
-func set_inventory(inv : Inventory):
+func set_inventory(inv: Inventory):
 	# disconnect previous inventory's signal
 	if inventory != null:
 		if inventory.inventory_changed.is_connected(refresh):
 			inventory.inventory_changed.disconnect(refresh)
-	
+
 	inventory = inv
 	inventory.inventory_changed.connect(refresh)
-		
+
 	rebuild()
 
 func rebuild():
@@ -23,12 +23,12 @@ func rebuild():
 
 	for i in range(inventory.slots.size()):
 		var slot_ui := slot_scene.instantiate()
-		
+
 		grid.add_child(slot_ui)
-		
+
 		slot_ui.initialize(
-			inventory,
-			i
+				inventory,
+				i
 		)
 
 func refresh():

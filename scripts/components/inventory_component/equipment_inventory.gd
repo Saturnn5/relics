@@ -1,8 +1,8 @@
 class_name EquipmentInventory extends Inventory
 
 func _init(
-	size : int,
-	parent : InventoryComponent = null
+		size: int,
+		parent: InventoryComponent=null
 ) -> void:
 	# minimum size = 5
 	if size < 5:

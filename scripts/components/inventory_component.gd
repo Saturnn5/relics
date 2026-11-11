@@ -1,24 +1,24 @@
 class_name InventoryComponent extends Node
 
-var pickup : PackedScene = preload("res://scripts/interactions/pickups/item_pickup.tscn")
+var pickup: PackedScene = preload("res://scripts/interactions/pickups/item_pickup.tscn")
 
-var main_inventory : MainInventory = MainInventory.new(20, self)
-var rune_inventory : RuneInventory = RuneInventory.new(1, self)
-var equipment_inventory : EquipmentInventory = EquipmentInventory.new(1, self)
+var main_inventory: MainInventory = MainInventory.new(20, self)
+var rune_inventory: RuneInventory = RuneInventory.new(1, self)
+var equipment_inventory: EquipmentInventory = EquipmentInventory.new(1, self)
 
 # buff ids for all items from each inventory
 var equipment_buff_ids: Dictionary = {}
 var relic_buff_ids: Dictionary = {}
 var rune_buff_ids: Dictionary = {}
 
-@onready var owner_entity : Entity = $".."
+@onready var owner_entity: Entity = $".."
 
 @onready var stats_component: StatsComponent = owner_entity.get_stats_component()
 
 # returns true if the entire item stack was added
 func pickup_item(
-	item : ItemData,
-	quantity : int
+		item: ItemData,
+		quantity: int
 ) -> bool:
 	if main_inventory.add_item(item, quantity):
 		if item.relic_data != null:
@@ -27,47 +27,47 @@ func pickup_item(
 	return false
 
 func drop_item(
-	item : ItemData,
-	quantity : int,
-	world_position : Vector2
+		item: ItemData,
+		quantity: int,
+		world_position: Vector2
 ) -> bool:
-	var result : bool
-	
+	var result: bool
+
 	if main_inventory.find_item(item.id) != -1:
 		if main_inventory.remove_item(item, quantity):
-			result = true	
+			result = true
 	elif equipment_inventory.find_item(item.id) != -1:
 		if equipment_inventory.remove_item(item, quantity):
 			result = true
 	else:
 		result = rune_inventory.remove_item(item, quantity)
-	
+
 	if result:
 		if world_position == null:
-				world_position = owner_entity.get_global_position()
+			world_position = owner_entity.get_global_position()
 		_spawn_item_pickup(item, quantity, world_position)
 		return true
 	return false
 
 func _spawn_item_pickup(
-	item : ItemData,
-	quantity : int,
-	world_position : Vector2
+		item: ItemData,
+		quantity: int,
+		world_position: Vector2
 ) -> void:
-	var drop : ItemPickup= pickup.instantiate()
+	var drop: ItemPickup = pickup.instantiate()
 
 	get_tree().current_scene.add_child(drop)
 	drop.global_position = world_position
 	drop.initialize(item, quantity)
-	
+
 	if item.relic_data != null:
 		remove_modifiers(item, quantity, item.relic_data.on_pickup_stat_modifiers, relic_buff_ids)
 
 func _equip_rune(
-	item : ItemData,
-	quantity : int
+		item: ItemData,
+		quantity: int
 ) -> bool:
-	if !main_inventory.remove_item(item, quantity):
+	if ! main_inventory.remove_item(item, quantity):
 		return false
 
 	if rune_inventory.add_item(item, quantity):
@@ -77,10 +77,10 @@ func _equip_rune(
 	return false
 
 func _unequip_rune(
-	item : ItemData,
-	quantity : int
+		item: ItemData,
+		quantity: int
 ) -> bool:
-	if !rune_inventory.remove_item(item, quantity):
+	if ! rune_inventory.remove_item(item, quantity):
 		return false
 
 	if main_inventory.add_item(item, quantity):
@@ -90,10 +90,10 @@ func _unequip_rune(
 	return false
 
 func _equip_item(
-	item : ItemData,
-	quantity : int
+		item: ItemData,
+		quantity: int
 ) -> bool:
-	if !main_inventory.remove_item(item, quantity):
+	if ! main_inventory.remove_item(item, quantity):
 		return false
 
 	if equipment_inventory.add_item(item, quantity):
@@ -103,10 +103,10 @@ func _equip_item(
 	return false
 
 func _unequip_item(
-	item : ItemData,
-	quantity : int
+		item: ItemData,
+		quantity: int
 ) -> bool:
-	if !equipment_inventory.remove_item(item, quantity):
+	if ! equipment_inventory.remove_item(item, quantity):
 		return false
 
 	if main_inventory.add_item(item, quantity):
@@ -119,18 +119,18 @@ func get_item_count() -> int:
 	return main_inventory.num_items + rune_inventory.num_items + equipment_inventory.num_items
 
 func has_item(
-	item : ItemData
+		item: ItemData
 ) -> bool:
 	return (
-		main_inventory.find_item(item.id) != -1
-		or rune_inventory.find_item(item.id) != -1
-		or equipment_inventory.find_item(item.id) != -1
+			main_inventory.find_item(item.id) != -1
+			or rune_inventory.find_item(item.id) != -1
+			or equipment_inventory.find_item(item.id) != -1
 	)
 
 func on_item_added(
-	item : ItemData,
-	quantity : int,
-	inventory : Inventory
+		item: ItemData,
+		quantity: int,
+		inventory: Inventory
 ) -> void:
 	if item.equipment_data != null and inventory is EquipmentInventory:
 		apply_modifiers(item, quantity, item.equipment_data.on_equip_stat_modifiers, equipment_buff_ids)
@@ -138,9 +138,9 @@ func on_item_added(
 		apply_modifiers(item, quantity, item.rune_data.on_equip_stat_modifiers, rune_buff_ids)
 
 func on_item_removed(
-	item : ItemData,
-	quantity : int,
-	inventory : Inventory
+		item: ItemData,
+		quantity: int,
+		inventory: Inventory
 ) -> void:
 	if item.equipment_data != null and inventory is EquipmentInventory:
 		remove_modifiers(item, quantity, item.equipment_data.on_equip_stat_modifiers, equipment_buff_ids)

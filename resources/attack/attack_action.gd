@@ -1,17 +1,17 @@
 class_name AttackAction extends Resource
 
-var timing : AttackTimingData
-var hitbox : AttackHitboxData
-var dash : AttackDashData
-var movement : AttackMovementData
+var timing: AttackTimingData
+var hitbox: AttackHitboxData
+var dash: AttackDashData
+var movement: AttackMovementData
 
-var spawned_attacks : Array[AttackSpawnData] = []
+var spawned_attacks: Array[AttackSpawnData] = []
 
 func _init(
-	p_timing : AttackTimingData,
-	p_hitbox : AttackHitboxData,
-	p_dash : AttackDashData = null,
-	p_movement : AttackMovementData = null,
+		p_timing: AttackTimingData,
+		p_hitbox: AttackHitboxData,
+		p_dash: AttackDashData=null,
+		p_movement: AttackMovementData=null,
 ) -> void:
 	timing = p_timing
 	hitbox = p_hitbox

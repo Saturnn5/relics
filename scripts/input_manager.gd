@@ -6,4 +6,4 @@ enum Layer {
 	BLOCKED
 }
 
-var current_layer : Layer = Layer.GAMEPLAY
+var current_layer: Layer = Layer.GAMEPLAY

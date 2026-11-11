@@ -2,36 +2,36 @@ class_name Inventory extends Node
 
 signal inventory_changed
 
-var slots : Array[InventorySlot]
-var num_slots : int
-var num_items : int
+var slots: Array[InventorySlot]
+var num_slots: int
+var num_items: int
 
-var inventory_component : InventoryComponent
+var inventory_component: InventoryComponent
 
 func _init(
-	size : int,
-	parent : InventoryComponent = null
+		size: int,
+		parent: InventoryComponent=null
 ) -> void:
 	num_slots = size
 	inventory_component = parent
 
 	for i in range(size):
 		slots.append(
-			InventorySlot.new(
-				InventorySlot.SlotType.GENERIC
-			)
+				InventorySlot.new(
+						InventorySlot.SlotType.GENERIC
+				)
 		)
 
 func add_item(
-	item : ItemData,
-	quantity : int
+		item: ItemData,
+		quantity: int
 ) -> bool:
-	var slot : InventorySlot
+	var slot: InventorySlot
 
 	for i in range(slots.size()):
 		slot = slots[i]
 
-		if !slot.accepts(item):
+		if ! slot.accepts(item):
 			continue
 
 		# Empty slot
@@ -61,10 +61,10 @@ func add_item(
 	return false
 
 func remove_item(
-	item : ItemData,
-	quantity : int
+		item: ItemData,
+		quantity: int
 ) -> bool:
-	var slot : InventorySlot
+	var slot: InventorySlot
 
 	for i in range(slots.size()):
 		slot = slots[i]
@@ -91,7 +91,7 @@ func remove_item(
 	return false
 
 func find_item(
-	id : int
+		id: int
 ) -> int:
 	for i in range(slots.size()):
 		var slot := slots[i]
@@ -105,12 +105,12 @@ func find_item(
 	return -1
 
 func set_slot(
-	index : int,
-	quantity : int,
-	item : ItemData
+		index: int,
+		quantity: int,
+		item: ItemData
 ) -> void:
 	var slot := slots[index]
-	
+
 	if quantity <= 0:
 		empty_slot(index)
 		return
@@ -138,7 +138,7 @@ func set_slot(
 	inventory_changed.emit()
 
 func empty_slot(
-	index : int
+		index: int
 ) -> void:
 	var slot := slots[index]
 
@@ -158,10 +158,10 @@ func empty_slot(
 	inventory_changed.emit()
 
 func add_slot(
-	type : InventorySlot.SlotType = InventorySlot.SlotType.GENERIC
+		type: InventorySlot.SlotType=InventorySlot.SlotType.GENERIC
 ) -> void:
 	slots.append(
-		InventorySlot.new(type)
+			InventorySlot.new(type)
 	)
 
 	num_slots += 1
@@ -169,7 +169,7 @@ func add_slot(
 	inventory_changed.emit()
 
 func remove_slot(
-	type : InventorySlot.SlotType
+		type: InventorySlot.SlotType
 ) -> bool:
 	for i in range(slots.size()):
 		var slot := slots[i]
@@ -191,15 +191,15 @@ func remove_slot(
 	return false
 
 func on_item_added(
-	item : ItemData,
-	quantity : int,
+		item: ItemData,
+		quantity: int,
 ) -> void:
 	if inventory_component != null:
 		inventory_component.on_item_added(item, quantity, self)
 
 func on_item_removed(
-	item : ItemData,
-	quantity : int,
+		item: ItemData,
+		quantity: int,
 ) -> void:
 	if inventory_component != null:
 		inventory_component.on_item_removed(item, quantity, self)

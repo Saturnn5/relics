@@ -1,15 +1,15 @@
 class_name HUD extends Node
 
-var health_component : HealthComponent
-var stats_component : StatsComponent
+var health_component: HealthComponent
+var stats_component: StatsComponent
 
-@onready var health_bar : StatBar = $HealthBar
-@onready var stat_label : StatDisplay = $StatLabel
+@onready var health_bar: StatBar = $HealthBar
+@onready var stat_label: StatDisplay = $StatLabel
 
 
 func set_health_component(
-		in_health_component : HealthComponent,
-		in_stats_component : StatsComponent
+		in_health_component: HealthComponent,
+		in_stats_component: StatsComponent
 ) -> void:
 	health_component = in_health_component
 	health_component.health_changed.connect(update_health_bar)

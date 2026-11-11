@@ -18,14 +18,14 @@ var direction: Vector2 = Vector2.ZERO
 
 var is_dead: bool = false
 
-@onready var movement_component : MovementComponent = get_movement_component()
-@onready var state_machine : StateMachine = get_state_machine()
-@onready var action_buffer : ActionBufferComponent = get_action_buffer()
-@onready var attack_component : AttackComponent = get_attack_component()
-@onready var inventory_component : InventoryComponent = get_inventory_component()
-@onready var health_component : HealthComponent = get_health_component()
-@onready var stats_component : StatsComponent = get_stats_component()
-@onready var economy_component : EconomyComponent = get_economy_component()
+@onready var movement_component: MovementComponent = get_movement_component()
+@onready var state_machine: StateMachine = get_state_machine()
+@onready var action_buffer: ActionBufferComponent = get_action_buffer()
+@onready var attack_component: AttackComponent = get_attack_component()
+@onready var inventory_component: InventoryComponent = get_inventory_component()
+@onready var health_component: HealthComponent = get_health_component()
+@onready var stats_component: StatsComponent = get_stats_component()
+@onready var economy_component: EconomyComponent = get_economy_component()
 
 func _ready() -> void:
 	if state_machine != null:
@@ -35,12 +35,12 @@ func _physics_process(_delta):
 	state_machine._physics_process(_delta)
 
 	movement_component.update(_delta)
-	
+
 	movement_component.move(
-		action_buffer.move_direction,
-		_delta
+			action_buffer.move_direction,
+			_delta
 	)
-	
+
 	velocity = movement_component.velocity
 	move_and_slide()
 

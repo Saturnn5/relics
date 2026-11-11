@@ -1,6 +1,6 @@
 class_name StatBar extends ProgressBar
 
-@onready var stat_label : Label = $StatLabel
+@onready var stat_label: Label = $StatLabel
 
 func update_value(current_value: float, max_in: float) -> void:
 	max_value = max_in
