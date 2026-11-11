@@ -64,6 +64,9 @@ script = ExtResource("8_b2kln")
 
 [node name="MovementComponent" type="Node" parent="." unique_id=1620574504]
 script = ExtResource("9_ghoj8")
+acceleration = null
+friction = null
+attack_friction_multiplier = null
 
 [node name="HealthComponent" type="Node" parent="." unique_id=779349569]
 script = ExtResource("10_t1t22")
