@@ -87,36 +87,19 @@ func get_slot(
 	if preferred_slot == Panel_Positions.LEFT:
 		for i in active_windows.size():
 			if active_windows[i] == null:
-				match i:
-					0:
-						return Column.LEFT
-					1:
-						return Column.MIDDLE
-					2:
-						return Column.RIGHT
+				return i as Column
 	# for right preference, open in rightmost slot
 	elif preferred_slot == Panel_Positions.RIGHT:
 		for i in active_windows.size():
 			# iterate backwards
 			if active_windows[2 - i] == null:
-				match i:
-					0:
-						return Column.RIGHT
-					1:
-						return Column.MIDDLE
-					2:
-						return Column.LEFT
+				return (2 - i) as Column
 	# for middle or default/no preference, check middle -> right -> left
-	for i in active_windows.size():
-		# 0 -> 1, 1 -> 2, 2 -> 0
-		if active_windows[(i + 1) % 3] == null:
-			match i:
-				0:
-					return Column.MIDDLE
-				1:
-					return Column.RIGHT
-				2:
-					return Column.LEFT
+	elif preferred_slot == Panel_Positions.MIDDLE || preferred_slot == Panel_Positions.DEFAULT:
+		for i in active_windows.size():
+			# 0 -> 1, 1 -> 2, 2 -> 0
+			if active_windows[(i + 1) % 3] == null:
+				return ((i + 1) % 3) as Column
 	# fallback; when all columns are full, return right
 	return Column.RIGHT
 
@@ -157,3 +140,9 @@ func get_column_window(column: Column) -> UIWindow:
 		return
 
 	return active_windows[column]
+
+func get_window_column(window : UIWindow) -> Column:
+	for i in active_windows.size():
+		if active_windows[i] == window:
+			return i as Column
+	return -1
