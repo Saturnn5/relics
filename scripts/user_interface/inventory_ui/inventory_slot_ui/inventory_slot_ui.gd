@@ -1,5 +1,7 @@
 class_name InventorySlotUI extends Control
 
+@export var tooltip_scene: PackedScene = preload("res://scripts/user_interface/inventory_ui/item_tooltip/item_tooltip.tscn")
+
 var inventory: Inventory
 var slot_index: int
 
@@ -22,6 +24,7 @@ func refresh() -> void:
 	if slot.is_empty():
 		icon.texture = null
 		count_label.text = ""
+		tooltip_text = ""
 		return
 
 	icon.texture = slot.item.icon
@@ -30,6 +33,20 @@ func refresh() -> void:
 		count_label.text = str(slot.quantity)
 	else:
 		count_label.text = ""
+	
+	tooltip_text = slot.item.display_name
+
+func _make_custom_tooltip(_for_text: String) -> Object:
+	if DragManager.active:
+		return null
+
+	var slot: InventorySlot = inventory.slots[slot_index]
+	if slot == null or slot.is_empty() or slot.item == null:
+		return null
+
+	var tooltip: ItemTooltip = tooltip_scene.instantiate()
+	tooltip.setup(slot.item, inventory is ShopInventory, slot.custom_cost)
+	return tooltip
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:

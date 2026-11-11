@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bel828o5e48dk"]
 
 [ext_resource type="Script" uid="uid://csbbql4a4hrt4" path="res://scripts/user_interface/inventory_ui/inventory_window.gd" id="1_67x6n"]
+[ext_resource type="Theme" uid="uid://ux2ionofskrd" path="res://data/ui_elements/themes/small_text_theme.tres" id="3_lirnd"]
 [ext_resource type="PackedScene" uid="uid://brq8vrjfg5x3x" path="res://scripts/user_interface/inventory_ui/inventory_slot_display.tscn" id="3_u0t33"]
 
 [node name="InventoryWindow" type="Control" unique_id=17396490]
@@ -35,17 +36,14 @@ size_flags_horizontal = 3
 
 [node name="MainButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader" unique_id=2002494520]
 layout_mode = 2
-theme_override_font_sizes/font_size = 5
 text = "m"
 
 [node name="EquipmentButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader" unique_id=310541594]
 layout_mode = 2
-theme_override_font_sizes/font_size = 5
 text = "e"
 
 [node name="RuneButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader" unique_id=1912399543]
 layout_mode = 2
-theme_override_font_sizes/font_size = 5
 text = "r"
 
 [node name="RightHeader" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader" unique_id=1393421698]
@@ -55,20 +53,16 @@ alignment = 2
 
 [node name="MoveButton1" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader" unique_id=227371144]
 layout_mode = 2
-theme_override_font_sizes/font_size = 5
 
 [node name="MoveButton2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader" unique_id=1796176052]
 layout_mode = 2
-theme_override_font_sizes/font_size = 5
 
 [node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader" unique_id=62019638]
 layout_mode = 2
-theme_override_font_sizes/font_size = 5
 text = "x"
 
 [node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2055732060]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 vertical_alignment = 3
 
@@ -82,4 +76,4 @@ layout_mode = 2
 [node name="InventoryInfo" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Footer" unique_id=2029541460]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 8
+theme = ExtResource("3_lirnd")

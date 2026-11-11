@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cjd76rtvmpygd" path="res://scripts/user_interface/shop_ui/shop_window.gd" id="1_eo5ns"]
 [ext_resource type="PackedScene" uid="uid://brq8vrjfg5x3x" path="res://scripts/user_interface/inventory_ui/inventory_slot_display.tscn" id="2_1js3x"]
+[ext_resource type="Theme" uid="uid://ux2ionofskrd" path="res://data/ui_elements/themes/small_text_theme.tres" id="3_ly86t"]
 
 [node name="ShopWindow" type="Control" unique_id=1693237843]
 layout_mode = 3
@@ -32,20 +33,16 @@ alignment = 2
 
 [node name="MoveButton1" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader" unique_id=68230619]
 layout_mode = 2
-theme_override_font_sizes/font_size = 5
 
 [node name="MoveButton2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader" unique_id=257267433]
 layout_mode = 2
-theme_override_font_sizes/font_size = 5
 
 [node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader" unique_id=966901239]
 layout_mode = 2
-theme_override_font_sizes/font_size = 5
 text = "x"
 
 [node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=963396165]
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
 
 [node name="InventorySlotDisplay" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=105231309 instance=ExtResource("2_1js3x")]
@@ -58,5 +55,5 @@ layout_mode = 2
 [node name="ShopInfo" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Footer" unique_id=85417471]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 6
+theme = ExtResource("3_ly86t")
 text_overrun_behavior = 2

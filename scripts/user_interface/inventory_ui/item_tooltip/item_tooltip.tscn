@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://ceehbegkfq21o"]
+
+[ext_resource type="Script" uid="uid://c1cfe8dkfswcf" path="res://scripts/user_interface/inventory_ui/item_tooltip/item_tooltip.gd" id="1_58nlb"]
+[ext_resource type="Theme" uid="uid://ux2ionofskrd" path="res://data/ui_elements/themes/small_text_theme.tres" id="2_wru87"]
+
+[node name="ItemTooltip" type="PanelContainer" unique_id=1430748071]
+custom_minimum_size = Vector2(120, 0)
+custom_maximum_size = Vector2(120, -1)
+offset_right = 40.0
+offset_bottom = 62.0
+mouse_filter = 2
+script = ExtResource("1_58nlb")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=966204936]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1924816962]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1025659268]
+layout_mode = 2
+theme = ExtResource("2_wru87")
+
+[node name="Tags" type="Label" parent="MarginContainer/VBoxContainer" unique_id=146097260]
+layout_mode = 2
+theme = ExtResource("2_wru87")
+
+[node name="Description" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1127578466]
+layout_mode = 2
+theme = ExtResource("2_wru87")
+
+[node name="Cost" type="Label" parent="MarginContainer/VBoxContainer" unique_id=696797636]
+layout_mode = 2
+theme = ExtResource("2_wru87")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxkj2ay4gkab3" path="res://scripts/interactions/pickups/item_pickup.gd" id="1_yt7n0"]
 [ext_resource type="Texture2D" uid="uid://1rfbnyh71l57" path="res://data/sprites/scrap_temp.png" id="2_7dau4"]
+[ext_resource type="Theme" uid="uid://ux2ionofskrd" path="res://data/ui_elements/themes/small_text_theme.tres" id="3_p16pl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_82f0l"]
 radius = 8.0
@@ -30,4 +31,5 @@ layout_mode = 1
 offset_top = -11.0
 offset_right = 10.0
 offset_bottom = 12.0
+theme = ExtResource("3_p16pl")
 text = "1"

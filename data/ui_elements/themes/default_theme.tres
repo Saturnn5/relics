@@ -1,0 +1,12 @@
+[gd_resource type="Theme" format=3 uid="uid://cdinylq787tf3"]
+
+[ext_resource type="FontFile" uid="uid://ipyqycvk03d6" path="res://data/ui_elements/fonts/m5x7.ttf" id="1_ymts0"]
+[ext_resource type="FontFile" uid="uid://dgtbekeo0jwu4" path="res://data/ui_elements/fonts/m3x6.ttf" id="2_3l4mb"]
+
+[resource]
+Button/font_sizes/font_size = 16
+Button/fonts/font = ExtResource("1_ymts0")
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("1_ymts0")
+TooltipLabel/font_sizes/font_size = 16
+TooltipLabel/fonts/font = ExtResource("2_3l4mb")

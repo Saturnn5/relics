@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://ux2ionofskrd"]
+
+[ext_resource type="FontFile" uid="uid://dgtbekeo0jwu4" path="res://data/ui_elements/fonts/m3x6.ttf" id="1_320vx"]
+
+[resource]
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("1_320vx")
