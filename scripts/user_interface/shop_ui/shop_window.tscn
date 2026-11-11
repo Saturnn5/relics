@@ -30,6 +30,14 @@ layout_mode = 2
 layout_mode = 2
 alignment = 2
 
+[node name="MoveButton1" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader" unique_id=68230619]
+layout_mode = 2
+theme_override_font_sizes/font_size = 5
+
+[node name="MoveButton2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader" unique_id=257267433]
+layout_mode = 2
+theme_override_font_sizes/font_size = 5
+
 [node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader" unique_id=966901239]
 layout_mode = 2
 theme_override_font_sizes/font_size = 5

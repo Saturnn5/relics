@@ -11,6 +11,8 @@ enum InventoryType {
 @onready var main_button: Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader/MainButton
 @onready var equip_button: Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader/EquipmentButton
 @onready var rune_button: Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/LeftHeader/RuneButton
+@onready var button1: Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader/MoveButton1
+@onready var button2: Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader/MoveButton2
 @onready var close_button: Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader/CloseButton
 @onready var title: Label = $PanelContainer/MarginContainer/VBoxContainer/Title
 @onready var info: Label = $PanelContainer/MarginContainer/VBoxContainer/Footer/InventoryInfo
@@ -21,9 +23,14 @@ var economy_component: EconomyComponent
 var current_inventory: InventoryType = InventoryType.MAIN
 
 func initialize(
-		panel_manager: PanelUIManager,
+		in_panel_manager: PanelUIManager,
+		in_col: PanelUIManager.Column,
 		in_inv_comp: InventoryComponent
 ) -> void:
+	move_button_1 = button1
+	move_button_2 = button2
+	super(in_panel_manager, in_col, in_inv_comp)
+	
 	inventory_component = in_inv_comp
 	if inventory_component != null and inventory_component.owner_entity != null:
 		economy_component = inventory_component.owner_entity.get_economy_component()
@@ -33,7 +40,7 @@ func initialize(
 	main_button.pressed.connect(switch_inventory.bind(InventoryType.MAIN))
 	equip_button.pressed.connect(switch_inventory.bind(InventoryType.EQUIPMENT))
 	rune_button.pressed.connect(switch_inventory.bind(InventoryType.RUNE))
-	close_button.pressed.connect(panel_manager.close_window_by_ref.bind(self))
+	close_button.pressed.connect(in_panel_manager.close_window_by_ref.bind(self))
 
 	switch_inventory(InventoryType.MAIN)
 

@@ -47,7 +47,7 @@ func open_window(
 	columns[slot].add_child(window)
 	active_windows[slot] = window
 
-	window.initialize(self, inv_comp)
+	window.initialize(self, slot, inv_comp)
 	window.on_window_opened()
 
 	return window
@@ -75,7 +75,7 @@ func open_shop_window(
 	columns[slot].add_child(window)
 	active_windows[slot] = window
 
-	window.initialize(self, null, shop_inventory, buyer_economy)
+	window.initialize(self, slot,null, shop_inventory, buyer_economy)
 	window.on_window_opened()
 
 	return window
@@ -146,3 +146,25 @@ func get_window_column(window : UIWindow) -> Column:
 		if active_windows[i] == window:
 			return i as Column
 	return -1
+
+func swap_windows(col_a: Column, col_b: Column) -> void:
+	if col_a == col_b: return
+	if col_a < Column.LEFT || col_a > Column.RIGHT || col_b < Column.LEFT || col_b > Column.RIGHT: return
+	
+	var win_a: UIWindow = active_windows[col_a]
+	var win_b: UIWindow = active_windows[col_b]
+	
+	active_windows[col_a] = win_b
+	active_windows[col_b] = win_a
+	
+	if is_instance_valid(win_a):
+		columns[col_a].remove_child(win_a)
+		columns[col_b].add_child(win_a)
+		win_a.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		win_a.on_column_changed(col_b)
+
+	if is_instance_valid(win_b):
+		columns[col_b].remove_child(win_b)
+		columns[col_a].add_child(win_b)
+		win_b.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		win_b.on_column_changed(col_a)

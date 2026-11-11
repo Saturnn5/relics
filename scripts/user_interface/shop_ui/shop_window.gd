@@ -1,5 +1,7 @@
 class_name ShopWindow extends UIWindow
 
+@onready var button1: Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/MoveButton1
+@onready var button2: Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/MoveButton2
 @onready var close_button: Button = $PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/CloseButton
 @onready var title: Label = $PanelContainer/MarginContainer/VBoxContainer/Title
 @onready var inventory_display: InventorySlotDisplay = $PanelContainer/MarginContainer/VBoxContainer/InventorySlotDisplay
@@ -7,20 +9,19 @@ class_name ShopWindow extends UIWindow
 
 var shop_inventory: ShopInventory
 var buyer_economy: EconomyComponent
-var panel_manager : PanelUIManager
 
 signal on_closed
 
 func initialize(
 		in_panel_manager: PanelUIManager,
+		in_col: PanelUIManager.Column,
 		in_inv_comp: InventoryComponent=null,
 		in_shop_inventory: ShopInventory=null,
 		in_economy: EconomyComponent=null
 ) -> void:
-	close_button.pressed.connect(close_window)
-	
-	if in_panel_manager:
-		panel_manager = in_panel_manager
+	move_button_1 = button1
+	move_button_2 = button2
+	super(in_panel_manager, in_col, in_inv_comp)
 
 	if in_economy:
 		buyer_economy = in_economy
@@ -32,6 +33,8 @@ func initialize(
 
 	if in_shop_inventory:
 		set_shop_inventory(in_shop_inventory)
+
+	close_button.pressed.connect(close_window)
 
 func close_window() -> void:
 	if panel_manager:
