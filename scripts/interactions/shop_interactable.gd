@@ -13,12 +13,14 @@ func initialize(
 		in_size: int,
 		items: Array[ItemData],
 		quantities: Array[int],
-		prices: Array[int]
+		prices: Array[int],
+		interact_radius: float = 12
 ) -> void:
 	size = in_size
 	initial_items = items
 	item_quantities = quantities
 	custom_prices = prices
+	$CollisionShape2D.shape.radius = interact_radius
 	_setup_inventory()
 
 func _ready() -> void:

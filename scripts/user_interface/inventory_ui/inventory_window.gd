@@ -56,13 +56,13 @@ func switch_inventory(type: InventoryType) -> void:
 	match type:
 		InventoryType.MAIN:
 			inventory_display.set_inventory(inventory_component.main_inventory)
-			title.text = "Main Inventory"
+			title.text = "Relic Bag"
 		InventoryType.EQUIPMENT:
 			inventory_display.set_inventory(inventory_component.equipment_inventory)
-			title.text = "Equipment Inventory"
+			title.text = "Equipment"
 		InventoryType.RUNE:
 			inventory_display.set_inventory(inventory_component.rune_inventory)
-			title.text = "Rune Inventory"
+			title.text = "Rune Bag"
 
 	if economy_component != null:
 		info.text = ("Coins: %d" % economy_component.get_coins())

@@ -41,7 +41,7 @@ func update_display() -> void:
 		desc_label.add_theme_color_override("font_color", Color(0.85, 0.85, 0.85))
 	desc_label.visible = desc_label.text != ""
 	# price for shop / base cost
-	cost_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2)) # Gold color
+	cost_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2))
 	# get cost(s)
 	var costs: Array[String] = []
 	if is_shop:

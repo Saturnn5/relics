@@ -73,7 +73,7 @@ func spawn_shop_interactable() -> void:
 		preload("res://data/items/scrap/scrap_basic.tres"),
 		preload("res://data/items/scrap/scrap_basic_2.tres"),
 		preload("res://data/items/scrap/scrap_basic_3.tres"),
-		preload("res://data/items/scrap/scrap_basic_3.tres"),
+		preload("res://data/items/relics/relic1.tres"),
 		preload("res://data/items/scrap/scrap_basic_3.tres"),
 		]
 	var item_quantities: Array[int] = [

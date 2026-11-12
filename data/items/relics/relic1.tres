@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c8fk3iwcpkac1"]
+
+[ext_resource type="Texture2D" uid="uid://1rfbnyh71l57" path="res://data/sprites/scrap_temp.png" id="1_xxgxv"]
+[ext_resource type="Script" uid="uid://or6o8xxed6lg" path="res://resources/inventory/item_data.gd" id="2_80sn4"]
+
+[resource]
+script = ExtResource("2_80sn4")
+tags = 2
+id = 1
+display_name = "Ancient Relic"
+description = "A relic of the lost city"
+rarity = 1
+icon = ExtResource("1_xxgxv")
+base_cost = 5
+metadata/_custom_type_script = "uid://or6o8xxed6lg"
