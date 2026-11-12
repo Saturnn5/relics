@@ -45,11 +45,14 @@ func drop_item(
 	if result:
 		if world_position == null:
 			world_position = owner_entity.get_global_position()
-		_spawn_item_pickup(item, quantity, world_position)
+		
+		world_position = cap_drop_range(world_position)
+				
+		spawn_item_pickup(item, quantity, world_position)
 		return true
 	return false
 
-func _spawn_item_pickup(
+func spawn_item_pickup(
 		item: ItemData,
 		quantity: int,
 		world_position: Vector2
@@ -57,11 +60,25 @@ func _spawn_item_pickup(
 	var drop: ItemPickup = pickup.instantiate()
 
 	get_tree().current_scene.add_child(drop)
+	
+	world_position = cap_drop_range(world_position)
 	drop.global_position = world_position
+	
 	drop.initialize(item, quantity)
 
 	if item.relic_data != null:
 		remove_modifiers(item, quantity, item.relic_data.on_pickup_stat_modifiers, relic_buff_ids)
+
+func cap_drop_range(
+		world_position: Vector2
+) -> Vector2:
+	if stats_component != null:
+		var max_range: float = stats_component.get_interaction_range()
+		var entity_pos: Vector2 = owner_entity.get_global_position()
+		var distance: float = entity_pos.distance_to(world_position)
+		if distance > max_range:
+			return entity_pos + (world_position - entity_pos).normalized() * max_range
+	return world_position
 
 func _equip_rune(
 		item: ItemData,

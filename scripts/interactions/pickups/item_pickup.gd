@@ -29,7 +29,6 @@ func refresh() -> void:
 		sprite.texture = item.icon
 	if quantity:
 		label.text = str(quantity)
-		print(quantity, ", ", (8 + sqrt(quantity)))
 		collision_shape.radius = 8 + sqrt(quantity)
 
 

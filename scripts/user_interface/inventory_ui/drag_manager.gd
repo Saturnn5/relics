@@ -78,7 +78,7 @@ func drop_to_world(pos: Vector2) -> bool:
 	if from_inventory is ShopInventory:
 		return false
 
-	from_inventory.inventory_component._spawn_item_pickup(item, quantity, pos)
+	from_inventory.inventory_component.spawn_item_pickup(item, quantity, pos)
 	return true
 
 func cancel_or_keep() -> void:
