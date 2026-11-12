@@ -7,15 +7,15 @@ var player: Node
 @onready var world: Node = $"../World"
 
 func _ready() -> void:
-	spawn_player()
+	_spawn_player()
 
-	setup_ui()
+	_setup_ui()
 
-	spawn_test_items()
+	_spawn_test_items()
 
-	spawn_shop_interactable()
+	_spawn_shop_interactable()
 
-func spawn_player() -> void:
+func _spawn_player() -> void:
 	player = player_scene.instantiate()
 
 	world.add_child(player)
@@ -23,7 +23,7 @@ func spawn_player() -> void:
 	player.global_position = Vector2(100, 100)
 
 
-func setup_ui() -> void:
+func _setup_ui() -> void:
 	UiManager.initialize(
 			player.inventory_component,
 			player.health_component,
@@ -31,22 +31,33 @@ func setup_ui() -> void:
 			player.economy_component
 	)
 
-func spawn_test_items() -> void:
+func spawn_item_pickup(
+		item: ItemData,
+		quantity: int,
+		position: Vector2
+) -> ItemPickup:
 	var pickup: ItemPickup = preload("res://scripts/interactions/pickups/item_pickup.tscn").instantiate()
-	var pickup2: ItemPickup = preload("res://scripts/interactions/pickups/item_pickup.tscn").instantiate()
-	var pickup3: ItemPickup = preload("res://scripts/interactions/pickups/item_pickup.tscn").instantiate()
-
-	pickup.global_position = Vector2(150, 150)
-	pickup2.global_position = Vector2(174, 150)
-	pickup3.global_position = Vector2(198, 150)
-
+	pickup.global_position = position
 	world.add_child(pickup)
-	world.add_child(pickup2)
-	world.add_child(pickup3)
+	pickup.initialize(item, quantity)
+	return pickup
 
-	pickup.initialize(preload("res://data/items/scrap/scrap_basic.tres"), 20)
-	pickup2.initialize(preload("res://data/items/scrap/scrap_basic_2.tres"), 20)
-	pickup3.initialize(preload("res://data/items/scrap/scrap_basic_3.tres"), 20)
+func _spawn_test_items() -> void:	
+	var pickup: ItemPickup = spawn_item_pickup(
+			preload("res://data/items/scrap/scrap_basic.tres"),
+			20,
+			Vector2(150, 150)
+	)
+	var pickup2: ItemPickup = spawn_item_pickup(
+			preload("res://data/items/scrap/scrap_basic_2.tres"),
+			20,
+			Vector2(175, 150)
+	)
+	spawn_item_pickup(
+			preload("res://data/items/scrap/scrap_basic_3.tres"),
+			20,
+			Vector2(200, 150)
+	)
 
 	var helm_data: EquipmentData = EquipmentData.new()
 	helm_data.equipment_type = InventorySlot.SlotType.HELMET
@@ -67,7 +78,7 @@ func spawn_test_items() -> void:
 	pickup2.item.rune_data = rune_data
 	pickup2.item.max_stack = 16
 
-func spawn_shop_interactable() -> void:
+func _spawn_shop_interactable() -> void:
 	var size: int = 5
 	var initial_items: Array[ItemData] = [
 		preload("res://data/items/scrap/scrap_basic.tres"),
