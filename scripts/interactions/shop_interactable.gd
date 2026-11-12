@@ -14,13 +14,11 @@ func initialize(
 		items: Array[ItemData],
 		quantities: Array[int],
 		prices: Array[int],
-		interact_radius: float = 12
 ) -> void:
 	size = in_size
 	initial_items = items
 	item_quantities = quantities
 	custom_prices = prices
-	$CollisionShape2D.shape.radius = interact_radius
 	_setup_inventory()
 
 func _ready() -> void:
@@ -62,7 +60,7 @@ func _process(_delta: float) -> void:
 		return
 
 	if interactor != null:
-		var max_distance_sqrd: float = interactor.get_stats_component().get_interaction_range() * interactor.get_stats_component().get_interaction_range() if interactor.get_stats_component() != null else 64.0 * 64.0
+		var max_distance_sqrd: float = interactor.get_stats_component().get_interaction_range() * interactor.get_stats_component().get_interaction_range() if interactor.get_stats_component() != null else 12.0 * 12.0
 		if global_position.distance_squared_to(interactor.global_position) > max_distance_sqrd:
 			close_shop()
 
