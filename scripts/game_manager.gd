@@ -53,30 +53,41 @@ func _spawn_test_items() -> void:
 			20,
 			Vector2(175, 150)
 	)
-	spawn_item_pickup(
+	var pickup3: ItemPickup = spawn_item_pickup(
 			preload("res://data/items/scrap/scrap_basic_3.tres"),
-			20,
+			1,
 			Vector2(200, 150)
 	)
 
 	var helm_data: EquipmentData = EquipmentData.new()
 	helm_data.equipment_type = InventorySlot.SlotType.HELMET
 	helm_data.on_equip_stat_modifiers = [
-		StatModifier.new(StatModifier.StatType.interaction_range, StatModifier.ModifierType.FLAT, 10)]
+		StatModifier.new(StatModifier.StatType.interaction_range, StatModifier.ModifierType.FLAT, 10)
+	]
 	pickup.item.equipment_data = helm_data
 
 	var relic_data: RelicData = RelicData.new()
 	relic_data.on_pickup_stat_modifiers = [
-		StatModifier.new(StatModifier.StatType.luck, StatModifier.ModifierType.MULTIPLICATIVE, 2)]
+		StatModifier.new(StatModifier.StatType.armor, StatModifier.ModifierType.MULTIPLICATIVE, 2)
+	]
 	pickup.item.relic_data = relic_data
-
 	pickup.item.max_stack = 16
 
 	var rune_data: RuneData = RuneData.new()
 	rune_data.on_equip_stat_modifiers = [
-		StatModifier.new(StatModifier.StatType.luck, StatModifier.ModifierType.ADDITIVE, 0.25)]
+		StatModifier.new(StatModifier.StatType.luck, StatModifier.ModifierType.ADDITIVE, 0.25)
+	]
 	pickup2.item.rune_data = rune_data
 	pickup2.item.max_stack = 16
+	
+	var relic_data2: RelicData = RelicData.new()
+	relic_data2.on_pickup_stat_modifiers = [
+		StatModifier.new(StatModifier.StatType.inventory_size, StatModifier.ModifierType.FLAT, 10),
+		StatModifier.new(StatModifier.StatType.equipment_inventory_size, StatModifier.ModifierType.FLAT, 10),
+		StatModifier.new(StatModifier.StatType.rune_inventory_size, StatModifier.ModifierType.FLAT, 10)
+	]
+	pickup3.item.relic_data = relic_data2
+	pickup3.item.max_stack = 16
 
 func _spawn_shop_interactable() -> void:
 	var size: int = 5

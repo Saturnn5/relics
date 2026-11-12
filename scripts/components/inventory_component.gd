@@ -25,14 +25,14 @@ func _on_stats_refreshed() -> void:
 	inventory_size = stats_component.get_inventory_size()
 	equipment_size = stats_component.get_equipment_inventory_size()
 	rune_size = stats_component.get_rune_inventory_size()
-	
+
 	while main_inventory.slots.size() != (int)(inventory_size):
 		if main_inventory.slots.size() < (int)(inventory_size):
 			main_inventory.add_slot(InventorySlot.SlotType.GENERIC)
 		else:
 			main_inventory.remove_slot(InventorySlot.SlotType.GENERIC)
-			
-	while equipment_inventory.slots.size() != (int)(equipment_size):
+
+	while (equipment_inventory.slots.size() != (int)(equipment_size)) && ((int)(equipment_size) > 4):
 		if equipment_inventory.slots.size() < (int)(equipment_size):
 			equipment_inventory.add_slot(InventorySlot.SlotType.ARTIFACT)
 		else:
