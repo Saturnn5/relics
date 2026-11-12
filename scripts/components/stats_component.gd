@@ -116,3 +116,6 @@ func get_sight_range() -> float: return current_stats.sight_range
 func get_interaction_range() -> float: return current_stats.interaction_range
 func get_interaction_speed() -> float: return current_stats.interaction_speed
 func get_luck() -> float: return current_stats.luck
+func get_inventory_size() -> float: return current_stats.inventory_size
+func get_equipment_inventory_size() -> float: return current_stats.equipment_inventory_size
+func get_rune_inventory_size() -> float: return current_stats.rune_inventory_size

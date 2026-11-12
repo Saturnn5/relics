@@ -2,18 +2,47 @@ class_name InventoryComponent extends Node
 
 var pickup: PackedScene = preload("res://scripts/interactions/pickups/item_pickup.tscn")
 
-var main_inventory: MainInventory = MainInventory.new(20, self)
+var main_inventory: MainInventory = MainInventory.new(12, self)
 var rune_inventory: RuneInventory = RuneInventory.new(1, self)
 var equipment_inventory: EquipmentInventory = EquipmentInventory.new(1, self)
 
-# buff ids for all items from each inventory
+# stat buff ids for all items from each inventory
 var equipment_buff_ids: Dictionary = {}
 var relic_buff_ids: Dictionary = {}
 var rune_buff_ids: Dictionary = {}
 
-@onready var owner_entity: Entity = $".."
+var inventory_size: float
+var equipment_size: float
+var rune_size: float
 
+@onready var owner_entity: Entity = $".."
 @onready var stats_component: StatsComponent = owner_entity.get_stats_component()
+
+func _ready() -> void:
+	stats_component.on_stats_changed.connect(_on_stats_refreshed)
+
+func _on_stats_refreshed() -> void:
+	inventory_size = stats_component.get_inventory_size()
+	equipment_size = stats_component.get_equipment_inventory_size()
+	rune_size = stats_component.get_rune_inventory_size()
+	
+	while main_inventory.slots.size() != (int)(inventory_size):
+		if main_inventory.slots.size() < (int)(inventory_size):
+			main_inventory.add_slot(InventorySlot.SlotType.GENERIC)
+		else:
+			main_inventory.remove_slot(InventorySlot.SlotType.GENERIC)
+			
+	while equipment_inventory.slots.size() != (int)(equipment_size):
+		if equipment_inventory.slots.size() < (int)(equipment_size):
+			equipment_inventory.add_slot(InventorySlot.SlotType.ARTIFACT)
+		else:
+			equipment_inventory.remove_slot(InventorySlot.SlotType.ARTIFACT)
+
+	while rune_inventory.slots.size() != (int)(rune_size):
+		if rune_inventory.slots.size() < (int)(rune_size):
+			rune_inventory.add_slot(InventorySlot.SlotType.RUNE)
+		else:
+			rune_inventory.remove_slot(InventorySlot.SlotType.RUNE)
 
 # returns true if the entire item stack was added
 func pickup_item(

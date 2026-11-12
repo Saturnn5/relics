@@ -9,11 +9,11 @@ var inventory: Inventory
 func set_inventory(inv: Inventory):
 	# disconnect previous inventory's signal
 	if inventory != null:
-		if inventory.inventory_changed.is_connected(refresh):
-			inventory.inventory_changed.disconnect(refresh)
+		if inventory.inventory_changed.is_connected(rebuild):
+			inventory.inventory_changed.disconnect(rebuild)
 
 	inventory = inv
-	inventory.inventory_changed.connect(refresh)
+	inventory.inventory_changed.connect(rebuild)
 
 	rebuild()
 
@@ -30,7 +30,7 @@ func rebuild():
 				inventory,
 				i
 		)
-
+# unused
 func refresh():
 	for child in grid.get_children():
 		child.refresh()

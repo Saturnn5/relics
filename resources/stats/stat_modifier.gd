@@ -29,6 +29,9 @@ enum StatType {
 	interaction_range,
 	interaction_speed,
 	luck,
+	inventory_size,
+	equipment_inventory_size,
+	rune_inventory_size
 }
 
 enum ModifierType {

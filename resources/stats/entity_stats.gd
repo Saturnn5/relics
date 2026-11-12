@@ -50,6 +50,9 @@ class_name EntityStats extends Resource
 @export var interaction_speed: float = 1.0
 # luck is used for every chance check
 @export var luck: float = 1.0
+@export var inventory_size: float = 1.0
+@export var equipment_inventory_size: float = 1.0
+@export var rune_inventory_size: float = 1.0
 
 func apply_modifier(buff: StatModifier) -> void:
 	var stat_name: String = StatModifier.StatType.keys()[buff.type]
