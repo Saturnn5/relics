@@ -64,6 +64,8 @@ func _spawn_test_items() -> void:
 	helm_data.on_equip_stat_modifiers = [
 		StatModifier.new(StatModifier.StatType.interaction_range, StatModifier.ModifierType.FLAT, 10)
 	]
+	# add equipment tag
+	pickup.item.tags |= 4
 	pickup.item.equipment_data = helm_data
 
 	var relic_data: RelicData = RelicData.new()
@@ -71,6 +73,8 @@ func _spawn_test_items() -> void:
 		StatModifier.new(StatModifier.StatType.armor, StatModifier.ModifierType.MULTIPLICATIVE, 2)
 	]
 	pickup.item.relic_data = relic_data
+	# add relic tag
+	pickup.item.tags |= 2
 	pickup.item.max_stack = 16
 
 	var rune_data: RuneData = RuneData.new()
@@ -78,6 +82,8 @@ func _spawn_test_items() -> void:
 		StatModifier.new(StatModifier.StatType.luck, StatModifier.ModifierType.ADDITIVE, 0.25)
 	]
 	pickup2.item.rune_data = rune_data
+	# add rune tag
+	pickup2.item.tags |= 8
 	pickup2.item.max_stack = 16
 	
 	var relic_data2: RelicData = RelicData.new()
@@ -87,6 +93,8 @@ func _spawn_test_items() -> void:
 		StatModifier.new(StatModifier.StatType.rune_inventory_size, StatModifier.ModifierType.FLAT, 10)
 	]
 	pickup3.item.relic_data = relic_data2
+	# add relic tag
+	pickup3.item.tags |= 2
 	pickup3.item.max_stack = 16
 
 func _spawn_shop_interactable() -> void:
