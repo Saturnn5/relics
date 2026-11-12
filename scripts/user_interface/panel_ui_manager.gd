@@ -1,6 +1,7 @@
 class_name PanelUIManager extends Control
 
 enum Column {
+	NOT_FOUND = -1,
 	LEFT,
 	MIDDLE,
 	RIGHT
@@ -145,7 +146,7 @@ func get_window_column(window : UIWindow) -> Column:
 	for i in active_windows.size():
 		if active_windows[i] == window:
 			return i as Column
-	return -1
+	return Column.NOT_FOUND
 
 func swap_windows(col_a: Column, col_b: Column) -> void:
 	if col_a == col_b: return
