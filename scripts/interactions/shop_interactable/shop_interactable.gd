@@ -1,13 +1,14 @@
 class_name ShopInteractable extends Interactable
 
-@export var size: int = 0
-@export var initial_items: Array[ItemData] = []
-@export var item_quantities: Array[int] = []
-@export var custom_prices: Array[int] = []
+var size: int = 0
+var initial_items: Array[ItemData] = []
+var item_quantities: Array[int] = []
+var custom_prices: Array[int] = []
 
 var shop_inventory: ShopInventory
 var active_shop_window: ShopWindow = null
 var interactor: Entity = null
+var is_active: bool = false
 
 func initialize(
 		in_size: int,
@@ -36,6 +37,7 @@ func _setup_inventory() -> void:
 		shop_inventory.set_shop_slot(i, item, quantity, custom_cost)
 
 func interact(entity: Entity) -> void:
+	if !is_active: return
 	interactor = entity
 	var economy: EconomyComponent = interactor.get_economy_component()
 
@@ -52,6 +54,7 @@ func _on_shop_window_closed() -> void:
 	interactor = null
 
 func _process(_delta: float) -> void:
+	if !is_active: return
 	if active_shop_window == null: return
 
 	if not is_instance_valid(active_shop_window):
@@ -75,4 +78,10 @@ func close_shop() -> void:
 	else:
 		active_shop_window = null
 		interactor = null
-	
+
+func set_inactive() -> void:
+	is_active = false
+	close_shop()
+
+func set_active() -> void:
+	is_active = true
