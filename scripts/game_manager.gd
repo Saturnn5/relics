@@ -125,6 +125,11 @@ func _spawn_shop_interactable() -> void:
 	
 	shop.global_position = Vector2(100, 100)
 	world.add_child(shop)
+
+func _spawn_merchant_npc() -> void:
+	var npc: NPC = preload("res://entities/NPCs/npc/npc.tscn").instantiate()
+	npc.global_position = Vector2(150, 100)
+	world.add_child(npc)
 	
 
 	

@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://bnmws68yfjpkm"]
+
+[ext_resource type="Script" uid="uid://ds1606iv6wm5x" path="res://entities/NPCs/npc/npc.gd" id="1_c7v15"]
+[ext_resource type="PackedScene" uid="uid://dbbgper3kb7fy" path="res://scripts/interactions/shop_interactable.tscn" id="2_c7v15"]
+[ext_resource type="Texture2D" uid="uid://dqdkejvubto8g" path="res://data/sprites/slime_temp.png" id="2_ox1q4"]
+[ext_resource type="Script" uid="uid://or6o8xxed6lg" path="res://resources/inventory/item_data.gd" id="3_6gol5"]
+[ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://scripts/state_machine/state_machine.gd" id="3_ggsw7"]
+[ext_resource type="Script" uid="uid://dpmq4vxwjwukn" path="res://scripts/state_machine/states/state_idle.gd" id="4_c7v15"]
+[ext_resource type="Resource" uid="uid://c8fk3iwcpkac1" path="res://data/items/relics/relic1.tres" id="4_im0me"]
+[ext_resource type="Script" uid="uid://b5v1y8cg7o42k" path="res://scripts/state_machine/states/state_walk.gd" id="5_6gol5"]
+[ext_resource type="Script" uid="uid://cr580bxnyg2g" path="res://scripts/state_machine/states/state_attack.gd" id="6_im0me"]
+[ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://scripts/components/attack_component/attack_component.tscn" id="7_n8ua5"]
+[ext_resource type="Script" uid="uid://chfpfanywb54o" path="res://scripts/components/movement_component.gd" id="8_wa2gx"]
+[ext_resource type="Script" uid="uid://cyioyabg0jvwp" path="res://scripts/components/health_component.gd" id="9_qpndl"]
+[ext_resource type="Script" uid="uid://crtudulpo5712" path="res://scripts/components/stats_component.gd" id="10_86ykd"]
+[ext_resource type="Resource" uid="uid://deeaqvf8vk0f6" path="res://data/stats/slime_stats.tres" id="11_coa4l"]
+[ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/hurt_box/hurt_box.tscn" id="12_cf24x"]
+[ext_resource type="Script" uid="uid://b2r4rng2nkm2f" path="res://scripts/components/detection_component.gd" id="13_2be8g"]
+[ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://scripts/components/action_buffer_component.gd" id="14_g0uve"]
+[ext_resource type="Script" uid="uid://qmftucxavmy5" path="res://scripts/components/entity_controllers/npc_controller.gd" id="15_50xne"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
+size = Vector2(12, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pidip"]
+size = Vector2(7.9681253, 6.6732945)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ces4k"]
+radius = 26.0
+
+[node name="npc" type="CharacterBody2D" unique_id=1647506384]
+collision_layer = 256
+collision_mask = 16
+script = ExtResource("1_c7v15")
+
+[node name="ShopInteractable" parent="." unique_id=464802077 instance=ExtResource("2_c7v15")]
+initial_items = Array[ExtResource("3_6gol5")]([ExtResource("4_im0me")])
+item_quantities = Array[int]([2])
+custom_prices = Array[int]([-1])
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=603365388]
+texture = ExtResource("2_ox1q4")
+
+[node name="CollisionHitbox" type="CollisionShape2D" parent="." unique_id=724031355]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_hsbk2")
+
+[node name="StateMachine" type="Node" parent="." unique_id=447571790]
+script = ExtResource("3_ggsw7")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=2108300350]
+script = ExtResource("4_c7v15")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=2028979301]
+script = ExtResource("5_6gol5")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1141885409]
+script = ExtResource("6_im0me")
+
+[node name="AttackComponent" parent="." unique_id=586112353 instance=ExtResource("7_n8ua5")]
+
+[node name="MovementComponent" type="Node" parent="." unique_id=1474839307]
+script = ExtResource("8_wa2gx")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=463645500]
+script = ExtResource("9_qpndl")
+
+[node name="StatsComponent" type="Node" parent="." unique_id=2140541073]
+script = ExtResource("10_86ykd")
+base_stats = ExtResource("11_coa4l")
+
+[node name="HurtBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("12_cf24x")]
+scale = Vector2(0.99999994, 0.99999994)
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1392705197]
+position = Vector2(-0.0022610982, 2.5002272)
+scale = Vector2(1.5060005, 0.75000024)
+shape = SubResource("RectangleShape2D_pidip")
+
+[node name="SightRange" type="Area2D" parent="." unique_id=1614062728]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SightRange" unique_id=145813721]
+shape = SubResource("CircleShape2D_ces4k")
+
+[node name="DetectionComponent" type="Node" parent="." unique_id=1126541364 node_paths=PackedStringArray("detection_area")]
+script = ExtResource("13_2be8g")
+detection_area = NodePath("../SightRange")
+
+[node name="ActionBufferComponent" type="Node" parent="." unique_id=1447715128]
+script = ExtResource("14_g0uve")
+
+[node name="NpcController" type="Node" parent="." unique_id=1750151151]
+script = ExtResource("15_50xne")

@@ -26,15 +26,14 @@ var tags: int
 @export var description: String
 
 @export var rarity: Rarity
+@export var max_stack: int = 1
+@export var base_cost: int = 0
 
 @export var relic_data: RelicData
 @export var equipment_data: EquipmentData
 @export var rune_data: RuneData
 
 @export var icon: Texture2D
-
-@export var max_stack: int = 1
-@export var base_cost: int = 0
 
 func has_tag(
 		tag: int

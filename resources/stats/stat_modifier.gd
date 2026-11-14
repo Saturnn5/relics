@@ -48,9 +48,9 @@ enum ModifierType {
 @export var value: float
 
 func _init(
-		in_type: StatType,
-		in_mod_type: ModifierType,
-		in_value: float
+		in_type: StatType = StatType.max_health,
+		in_mod_type: ModifierType = ModifierType.FLAT,
+		in_value: float = 0.0
 ) -> void:
 	type = in_type
 	modifier = in_mod_type

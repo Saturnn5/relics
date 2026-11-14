@@ -8,7 +8,7 @@ class_name EnemyController extends ControllerComponent
 @export var attack_range: float = 15.0
 @export var attack_speed: float = 0.5
 @export var investigate_range: float = 5.0
-@export var search_time_max: float = 1.5
+@export var search_time: float = 1.5
 @export var investigation_completion: float = 0.8
 
 @onready var detection: DetectionComponent = $"../DetectionComponent"
@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 
 	if _has_effective_target():
 		_handle_combat(delta)
-	elif _search_timer < search_time_max:
+	elif _search_timer < search_time:
 		_handle_investigate(delta)
 	else:
 		_handle_wander(delta)
@@ -54,7 +54,7 @@ func _update_target_memory(delta: float) -> void:
 		_search_timer += delta
 
 func _has_effective_target() -> bool:
-	return detection.has_target() or _search_timer < search_time_max
+	return detection.has_target() or _search_timer < search_time
 
 func _handle_investigate(_delta: float) -> void:
 	var target: Entity = detection.get_target()
