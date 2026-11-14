@@ -1,12 +1,9 @@
 [gd_scene format=3 uid="uid://bnmws68yfjpkm"]
 
 [ext_resource type="Script" uid="uid://ds1606iv6wm5x" path="res://entities/NPCs/NPC/npc.gd" id="1_c7v15"]
-[ext_resource type="PackedScene" uid="uid://dbbgper3kb7fy" path="res://scripts/interactions/shop_interactable/shop_interactable.tscn" id="2_c7v15"]
 [ext_resource type="Texture2D" uid="uid://dqdkejvubto8g" path="res://data/sprites/slime_temp.png" id="2_ox1q4"]
-[ext_resource type="Script" uid="uid://or6o8xxed6lg" path="res://resources/inventory/item_data.gd" id="3_6gol5"]
 [ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://scripts/state_machine/state_machine.gd" id="3_ggsw7"]
 [ext_resource type="Script" uid="uid://dpmq4vxwjwukn" path="res://scripts/state_machine/states/state_idle.gd" id="4_c7v15"]
-[ext_resource type="Resource" uid="uid://c8fk3iwcpkac1" path="res://data/items/relics/relic1.tres" id="4_im0me"]
 [ext_resource type="Script" uid="uid://b5v1y8cg7o42k" path="res://scripts/state_machine/states/state_walk.gd" id="5_6gol5"]
 [ext_resource type="Script" uid="uid://cr580bxnyg2g" path="res://scripts/state_machine/states/state_attack.gd" id="6_im0me"]
 [ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://scripts/components/attack_component/attack_component.tscn" id="7_n8ua5"]
@@ -15,6 +12,7 @@
 [ext_resource type="Script" uid="uid://crtudulpo5712" path="res://scripts/components/stats_component.gd" id="10_86ykd"]
 [ext_resource type="Resource" uid="uid://deeaqvf8vk0f6" path="res://data/stats/slime_stats.tres" id="11_coa4l"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/hurt_box/hurt_box.tscn" id="12_cf24x"]
+[ext_resource type="PackedScene" uid="uid://c853bccougqb8" path="res://scripts/components/shop_component/shop_component.tscn" id="12_d87dl"]
 [ext_resource type="Script" uid="uid://b2r4rng2nkm2f" path="res://scripts/components/detection_component.gd" id="13_2be8g"]
 [ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://scripts/components/action_buffer_component.gd" id="14_g0uve"]
 [ext_resource type="Script" uid="uid://qmftucxavmy5" path="res://scripts/components/entity_controllers/npc_controller.gd" id="15_50xne"]
@@ -32,11 +30,6 @@ radius = 26.0
 collision_layer = 256
 collision_mask = 16
 script = ExtResource("1_c7v15")
-
-[node name="ShopInteractable" parent="." unique_id=464802077 instance=ExtResource("2_c7v15")]
-initial_items = Array[ExtResource("3_6gol5")]([ExtResource("4_im0me")])
-item_quantities = Array[int]([2])
-custom_prices = Array[int]([-1])
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=603365388]
 texture = ExtResource("2_ox1q4")
@@ -68,6 +61,8 @@ script = ExtResource("9_qpndl")
 [node name="StatsComponent" type="Node" parent="." unique_id=2140541073]
 script = ExtResource("10_86ykd")
 base_stats = ExtResource("11_coa4l")
+
+[node name="ShopComponent" parent="." unique_id=764338863 instance=ExtResource("12_d87dl")]
 
 [node name="HurtBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("12_cf24x")]
 scale = Vector2(0.99999994, 0.99999994)
