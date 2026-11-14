@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ccw7ey24w5n6m"]
 
-[ext_resource type="Script" uid="uid://bgmqubk55ot0f" path="res://entities/player/player.gd" id="1_gx6sm"]
+[ext_resource type="Script" uid="uid://bgmqubk55ot0f" path="res://Entities/player/player.gd" id="1_gx6sm"]
 [ext_resource type="Texture2D" uid="uid://c33k1hlf1nf03" path="res://data/sprites/nator_temp.png" id="2_yqrof"]
 [ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://scripts/state_machine/state_machine.gd" id="3_3wlsy"]
 [ext_resource type="Script" uid="uid://dpmq4vxwjwukn" path="res://scripts/state_machine/states/state_idle.gd" id="4_b2kln"]
@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://b51amclubdecy" path="res://scripts/state_machine/states/state_interact.gd" id="8_b2kln"]
 [ext_resource type="Script" uid="uid://chfpfanywb54o" path="res://scripts/components/movement_component.gd" id="9_ghoj8"]
 [ext_resource type="Script" uid="uid://cyioyabg0jvwp" path="res://scripts/components/health_component.gd" id="10_t1t22"]
-[ext_resource type="Script" uid="uid://dex2djax7ih00" path="res://scripts/components/inventory_component.gd" id="11_50fht"]
+[ext_resource type="Script" uid="uid://dex2djax7ih00" path="res://scripts/components/inventory_component/inventory_component.gd" id="11_50fht"]
 [ext_resource type="Script" uid="uid://7wtsk6x4a2sf" path="res://scripts/components/interaction_component.gd" id="12_wuv6x"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/hurt_box/hurt_box.tscn" id="13_qpopc"]
 [ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://scripts/components/action_buffer_component.gd" id="14_wq0jh"]
