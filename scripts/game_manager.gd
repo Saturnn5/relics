@@ -14,6 +14,8 @@ func _ready() -> void:
 	_spawn_test_items()
 
 	_spawn_shop_interactable()
+	
+	_spawn_merchant_npc()
 
 func _spawn_player() -> void:
 	player = player_scene.instantiate()
@@ -120,16 +122,18 @@ func _spawn_shop_interactable() -> void:
 		1,
 		1
 	]
-	var shop: ShopInteractable = preload("res://scripts/interactions/shop_interactable.tscn").instantiate()
+	var shop: ShopInteractable = preload("res://scripts/interactions/shop_interactable/shop_interactable.tscn").instantiate()
 	shop.initialize(size, initial_items, item_quantities, custom_prices)
 	
 	shop.global_position = Vector2(100, 100)
 	world.add_child(shop)
 
 func _spawn_merchant_npc() -> void:
-	var npc: NPC = preload("res://entities/NPCs/npc/npc.tscn").instantiate()
+	var npc: NPC = preload("res://entities/NPCs/NPC/npc.tscn").instantiate()
 	npc.global_position = Vector2(150, 100)
 	world.add_child(npc)
+	
+	
 	
 
 	

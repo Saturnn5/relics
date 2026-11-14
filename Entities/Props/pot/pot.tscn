@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/hurt_box/hurt_box.tscn" id="2_ockub"]
 [ext_resource type="Script" uid="uid://du3w0ylc3v4yp" path="res://entities/props/pot/pot_state_idle.gd" id="4_68oek"]
 [ext_resource type="Script" uid="uid://cyioyabg0jvwp" path="res://scripts/components/health_component.gd" id="6_6yivy"]
-[ext_resource type="Script" uid="uid://conkktktmmvwj" path="state_machine.gd" id="6_605ef"]
+[ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://scripts/state_machine/state_machine.gd" id="6_605ef"]
 [ext_resource type="Script" uid="uid://chfpfanywb54o" path="res://scripts/components/movement_component.gd" id="7_dfwfm"]
 [ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://scripts/components/action_buffer_component.gd" id="8_oicna"]
 [ext_resource type="Script" uid="uid://c5nvijkl40gys" path="res://scripts/components/entity_controllers/pot_controller.gd" id="9_doyop"]
