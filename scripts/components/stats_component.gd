@@ -18,7 +18,7 @@ func add_buff(
 	var buff_id: int = next_buff_id
 	next_buff_id += 1
 
-	var active_buff := ActiveBuff.new(
+	var active_buff: ActiveBuff= ActiveBuff.new(
 			buff_id,
 			modifier,
 			duration

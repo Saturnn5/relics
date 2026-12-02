@@ -8,10 +8,10 @@ enum Rarity {
 	LEGENDARY
 }
 
-const TAG_SCRAP := 1
-const TAG_RELIC := 2
-const TAG_EQUIPMENT := 4
-const TAG_RUNE := 8
+const TAG_SCRAP: int = 1
+const TAG_RELIC: int = 2
+const TAG_EQUIPMENT: int = 4
+const TAG_RUNE: int = 8
 
 @export_flags(
 	"Scrap:1",

@@ -30,7 +30,7 @@ func rebuild():
 		c.queue_free()
 
 	for i in range(inventory.slots.size()):
-		var slot_ui := slot_scene.instantiate()
+		var slot_ui: InventorySlotUI = slot_scene.instantiate()
 
 		grid.add_child(slot_ui)
 

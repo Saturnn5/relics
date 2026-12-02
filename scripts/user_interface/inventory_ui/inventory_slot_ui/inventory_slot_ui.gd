@@ -153,7 +153,7 @@ func accept_item() -> void:
 		inventory.set_slot(slot_index, target_slot.quantity + qty_to_transfer, target_slot.item)
 		# handle leftover
 		var leftover: int = DragManager.quantity - qty_to_transfer
-		var from_slot_qty = DragManager.from_inventory.slots[DragManager.from_index].quantity + leftover
+		var from_slot_qty: int = DragManager.from_inventory.slots[DragManager.from_index].quantity + leftover
 		if leftover > 0:
 			DragManager.from_inventory.set_slot(DragManager.from_index, from_slot_qty, DragManager.item)
 		# end drag

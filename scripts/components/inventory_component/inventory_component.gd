@@ -51,17 +51,15 @@ func _on_stats_refreshed() -> void:
 			rune_inventory.remove_slot(InventorySlot.SlotType.RUNE)
 
 # returns true if the entire item stack was added
-func pickup_item(
+func add_item(
 		item: ItemData,
 		quantity: int
 ) -> bool:
 	if main_inventory.add_item(item, quantity):
-		if item.relic_data != null:
-			apply_modifiers(item, quantity, item.relic_data.on_pickup_stat_modifiers, relic_buff_ids)
 		return true
 	return false
 
-func drop_item(
+func drop_item_to_world(
 		item: ItemData,
 		quantity: int,
 		world_position: Vector2
@@ -86,7 +84,7 @@ func drop_item(
 		spawn_item_pickup(item, quantity, world_position)
 		return true
 	return false
-
+# used by drag manager to drop a held item
 func spawn_item_pickup(
 		item: ItemData,
 		quantity: int,
@@ -184,6 +182,8 @@ func on_item_added(
 		quantity: int,
 		inventory: Inventory
 ) -> void:
+	if item.relic_data != null:
+		apply_modifiers(item, quantity, item.relic_data.on_pickup_stat_modifiers, relic_buff_ids)
 	if item.equipment_data != null and inventory is EquipmentInventory:
 		apply_modifiers(item, quantity, item.equipment_data.on_equip_stat_modifiers, equipment_buff_ids)
 	if item.rune_data != null and inventory is RuneInventory:
@@ -194,6 +194,8 @@ func on_item_removed(
 		quantity: int,
 		inventory: Inventory
 ) -> void:
+	if item.relic_data != null:
+		remove_modifiers(item, quantity, item.relic_data.on_pickup_stat_modifiers, relic_buff_ids)
 	if item.equipment_data != null and inventory is EquipmentInventory:
 		remove_modifiers(item, quantity, item.equipment_data.on_equip_stat_modifiers, equipment_buff_ids)
 	if item.rune_data != null and inventory is RuneInventory:

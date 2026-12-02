@@ -86,7 +86,7 @@ func cancel_or_keep() -> void:
 	if from_inventory == null:
 		return
 
-	var slot := from_inventory.slots[from_index]
+	var slot: InventorySlot = from_inventory.slots[from_index]
 
 	# If original slot is empty, restore it
 	if slot == null or slot.is_empty():
@@ -95,15 +95,15 @@ func cancel_or_keep() -> void:
 
 	# If same item exists, try to merge back
 	if slot.item.id == item.id:
-		var total := slot.quantity + quantity
-		var max_stack := item.max_stack
+		var total: int = slot.quantity + quantity
+		var max_stack: int = item.max_stack
 
 		if total <= max_stack:
 			from_inventory.set_slot(from_index, total, item)
 		else:
 			from_inventory.set_slot(from_index, max_stack, item)
 
-			var leftover := total - max_stack
+			var leftover: int = total - max_stack
 			from_inventory.add_item(item, leftover)
 	else:
 		from_inventory.add_item(item, quantity)

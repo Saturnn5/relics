@@ -39,7 +39,7 @@ func consume_action(
 ) -> BufferedAction:
 	for i in range(actions.size()):
 		if actions[i].action == action_type:
-			var cmd := actions[i]
+			var cmd: BufferedAction = actions[i]
 			actions.remove_at(i)
 			return cmd
 	return null

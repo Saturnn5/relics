@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bnmws68yfjpkm"]
 
-[ext_resource type="Script" uid="uid://ds1606iv6wm5x" path="res://entities/NPCs/NPC/npc.gd" id="1_c7v15"]
+[ext_resource type="Script" uid="uid://ds1606iv6wm5x" path="res://entities/NPCs/NPC/npc.gd" id="1_d87dl"]
 [ext_resource type="Texture2D" uid="uid://dqdkejvubto8g" path="res://data/sprites/slime_temp.png" id="2_ox1q4"]
 [ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://scripts/state_machine/state_machine.gd" id="3_ggsw7"]
 [ext_resource type="Script" uid="uid://dpmq4vxwjwukn" path="res://scripts/state_machine/states/state_idle.gd" id="4_c7v15"]
@@ -29,7 +29,7 @@ radius = 26.0
 [node name="npc" type="CharacterBody2D" unique_id=1647506384]
 collision_layer = 256
 collision_mask = 16
-script = ExtResource("1_c7v15")
+script = ExtResource("1_d87dl")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=603365388]
 texture = ExtResource("2_ox1q4")

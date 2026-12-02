@@ -6,7 +6,7 @@ class_name MovementComponent extends Node
 
 var velocity: Vector2 = Vector2.ZERO
 
-var has_input := false
+var has_input: bool = false
 
 var movement_enabled: bool = true
 var is_attacking: bool = false
@@ -98,7 +98,7 @@ func dash_to(
 
 	# no curve -> use simple velocity dash
 	if curve == null:
-		var speed := distance / duration
+		var speed: float = distance / duration
 		dash(direction, speed, duration)
 		return
 
@@ -112,7 +112,7 @@ func dash_to(
 
 	while elapsed < duration:
 
-		var delta := get_physics_process_delta_time()
+		var delta: float = get_physics_process_delta_time()
 		elapsed += delta
 
 		var t: float = clamp(
@@ -137,7 +137,7 @@ func dash_to(
 				* frame_distance
 		)
 
-		var collision := owner_entity.move_and_collide(
+		var collision: KinematicCollision2D = owner_entity.move_and_collide(
 				motion
 		)
 

@@ -38,7 +38,7 @@ func interact(entity: Entity) -> void:
 	if inventory == null:
 		return
 
-	if inventory.pickup_item(item, quantity):
+	if inventory.add_item(item, quantity):
 		queue_free()
 
 func _process(_delta: float) -> void:

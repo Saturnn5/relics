@@ -34,7 +34,7 @@ func initialize(start_state_type: int) -> void:
 	current_state.enter()
 
 func _process(delta: float) -> void:
-	var next_type := current_state.process(delta)
+	var next_type: int = current_state.process(delta)
 
 	if next_type != StateType.Type.NULL:
 		switch_state(next_type)

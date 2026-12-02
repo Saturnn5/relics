@@ -17,7 +17,7 @@ func set_shop_slot(
 ) -> void:
 	if index < 0 or index >= slots.size():
 		return
-	var slot := slots[index]
+	var slot: InventorySlot= slots[index]
 	slot.item = p_item
 	slot.quantity = p_quantity
 	slot.custom_cost = p_custom_cost
@@ -56,8 +56,8 @@ func purchase_dragged_item(
 	if item == null or economy == null:
 		return false
 
-	var unit_cost := custom_cost if custom_cost >= 0 else item.base_cost
-	var total_cost := unit_cost * quantity
+	var unit_cost: int = custom_cost if custom_cost >= 0 else item.base_cost
+	var total_cost: int = unit_cost * quantity
 
 	if not economy.transaction(total_cost):
 		purchase_failed.emit(item, quantity, total_cost, "Insufficient funds")
