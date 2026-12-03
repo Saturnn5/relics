@@ -63,32 +63,17 @@ func _gui_input(event: InputEvent) -> void:
 			if DragManager.active:
 				accept_item(1)
 			else:
-				begin_drag_half()
+				begin_drag(0.5)
 
-
-func begin_drag() -> void:
+func begin_drag(
+		percentage: float = 1
+) -> void:
 	var slot: InventorySlot = inventory.slots[slot_index]
 
 	if slot == null or slot.is_empty():
 		return
-
-	DragManager.start_drag(
-			slot.item,
-			slot.quantity,
-			inventory,
-			slot_index,
-			slot.item.icon,
-	)
-	# used for removing items from slot immediately when drag begins
-	inventory.empty_slot(slot_index)
-
-func begin_drag_half() -> void:
-	var slot: InventorySlot = inventory.slots[slot_index]
-
-	if slot == null or slot.is_empty():
-		return
-
-	var amount_to_move = max(floori(slot.quantity * 0.5), 1)
+	# amount is percentage of slot quantity, at least 1
+	var amount_to_move: int = min((int)(percentage * slot.quantity), 1)
 
 	DragManager.start_drag(
 			slot.item,
