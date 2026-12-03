@@ -117,21 +117,6 @@ func set_slot(
 
 	num_items += quantity - slot.quantity
 
-	if slot.is_empty():
-		on_item_added(item, quantity)
-
-	elif slot.item.id == item.id:
-		var diff: int = quantity - slot.quantity
-
-		if diff > 0:
-			on_item_added(item, diff)
-		elif diff < 0:
-			on_item_removed(item, -diff)
-
-	else:
-		on_item_removed(slot.item, slot.quantity)
-		on_item_added(item, quantity)
-
 	slot.item = item
 	slot.quantity = quantity
 
@@ -147,13 +132,8 @@ func empty_slot(
 
 	num_items -= slot.quantity
 
-	var removed_item: ItemData = slot.item
-	var removed_quantity: int = slot.quantity
-
 	slot.item = null
 	slot.quantity = 0
-
-	on_item_removed(removed_item, removed_quantity)
 
 	inventory_changed.emit()
 
@@ -189,17 +169,3 @@ func remove_slot(
 		return true
 
 	return false
-
-func on_item_added(
-		item: ItemData,
-		quantity: int,
-) -> void:
-	if inventory_component != null:
-		inventory_component.on_item_added(item, quantity, self)
-
-func on_item_removed(
-		item: ItemData,
-		quantity: int,
-) -> void:
-	if inventory_component != null:
-		inventory_component.on_item_removed(item, quantity, self)

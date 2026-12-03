@@ -13,7 +13,7 @@ func _ready() -> void:
 
 	_spawn_test_items()
 
-	_spawn_shop_interactable()
+	#_spawn_shop_interactable()
 	
 	_spawn_merchant_npc()
 
@@ -64,7 +64,7 @@ func _spawn_test_items() -> void:
 	var helm_data: EquipmentData = EquipmentData.new()
 	helm_data.equipment_type = InventorySlot.SlotType.HELMET
 	helm_data.on_equip_stat_modifiers = [
-		StatModifier.new(StatModifier.StatType.interaction_range, StatModifier.ModifierType.FLAT, 10)
+		StatModifier.new(StatModifier.StatType.armor, StatModifier.ModifierType.FLAT, 10)
 	]
 	# add equipment tag
 	pickup.item.tags |= 4

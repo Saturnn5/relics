@@ -72,12 +72,13 @@ func finish_drop() -> void:
 	clear()
 
 func drop_to_world(pos: Vector2) -> bool:
-	if from_inventory == null or from_inventory.inventory_component == null:
-		return false
+	if from_inventory == null: return false
 	# if the player tries to drop an item from a shop inventory, reject
-	if from_inventory is ShopInventory:
-		return false
-
+	if from_inventory is ShopInventory: return false
+	
+	# if there is no inventory component, reject
+	if from_inventory.inventory_component == null: return false
+	# make inventory component spawn item pickup
 	from_inventory.inventory_component.spawn_item_pickup(item, quantity, pos)
 	return true
 

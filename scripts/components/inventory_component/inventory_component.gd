@@ -56,6 +56,7 @@ func add_item(
 		quantity: int
 ) -> bool:
 	if main_inventory.add_item(item, quantity):
+		apply_item_buffs(item, quantity, main_inventory)
 		return true
 	return false
 
@@ -99,8 +100,7 @@ func spawn_item_pickup(
 	
 	drop.initialize(item, quantity)
 
-	if item.relic_data != null:
-		remove_modifiers(item, quantity, item.relic_data.on_pickup_stat_modifiers, relic_buff_ids)
+	remove_item_buffs(item, quantity, DragManager.from_inventory)
 
 func cap_drop_range(
 		world_position: Vector2
@@ -112,58 +112,6 @@ func cap_drop_range(
 		if distance > max_range:
 			return entity_pos + (world_position - entity_pos).normalized() * max_range
 	return world_position
-
-func _equip_rune(
-		item: ItemData,
-		quantity: int
-) -> bool:
-	if ! main_inventory.remove_item(item, quantity):
-		return false
-
-	if rune_inventory.add_item(item, quantity):
-		return true
-
-	main_inventory.add_item(item, quantity)
-	return false
-
-func _unequip_rune(
-		item: ItemData,
-		quantity: int
-) -> bool:
-	if ! rune_inventory.remove_item(item, quantity):
-		return false
-
-	if main_inventory.add_item(item, quantity):
-		return true
-
-	rune_inventory.add_item(item, quantity)
-	return false
-
-func _equip_item(
-		item: ItemData,
-		quantity: int
-) -> bool:
-	if ! main_inventory.remove_item(item, quantity):
-		return false
-
-	if equipment_inventory.add_item(item, quantity):
-		return true
-
-	main_inventory.add_item(item, quantity)
-	return false
-
-func _unequip_item(
-		item: ItemData,
-		quantity: int
-) -> bool:
-	if ! equipment_inventory.remove_item(item, quantity):
-		return false
-
-	if main_inventory.add_item(item, quantity):
-		return true
-
-	equipment_inventory.add_item(item, quantity)
-	return false
 
 func get_item_count() -> int:
 	return main_inventory.num_items + rune_inventory.num_items + equipment_inventory.num_items
@@ -177,27 +125,67 @@ func has_item(
 			or equipment_inventory.find_item(item.id) != -1
 	)
 
-func on_item_added(
+func apply_item_buffs(
 		item: ItemData,
 		quantity: int,
 		inventory: Inventory
+) -> void:
+	apply_item_relic_buffs(item, quantity)
+	apply_item_equipment_buffs(item, quantity, inventory)
+	apply_item_rune_buffs(item, quantity, inventory)
+
+func apply_item_relic_buffs(
+		item: ItemData,
+		quantity: int
 ) -> void:
 	if item.relic_data != null:
 		apply_modifiers(item, quantity, item.relic_data.on_pickup_stat_modifiers, relic_buff_ids)
-	if item.equipment_data != null and inventory is EquipmentInventory:
-		apply_modifiers(item, quantity, item.equipment_data.on_equip_stat_modifiers, equipment_buff_ids)
-	if item.rune_data != null and inventory is RuneInventory:
-		apply_modifiers(item, quantity, item.rune_data.on_equip_stat_modifiers, rune_buff_ids)
 
-func on_item_removed(
+func apply_item_equipment_buffs(
 		item: ItemData,
 		quantity: int,
 		inventory: Inventory
 ) -> void:
+	if item.equipment_data != null and inventory is EquipmentInventory:
+		apply_modifiers(item, quantity, item.equipment_data.on_equip_stat_modifiers, equipment_buff_ids)
+
+func apply_item_rune_buffs(
+		item: ItemData,
+		quantity: int,
+		inventory: Inventory
+) -> void:
+	if item.rune_data != null and inventory is RuneInventory:
+		apply_modifiers(item, quantity, item.rune_data.on_equip_stat_modifiers, rune_buff_ids)
+
+func remove_item_buffs(
+		item: ItemData,
+		quantity: int,
+		inventory: Inventory
+) -> void:
+	remove_item_relic_buffs(item, quantity)
+	remove_item_equipment_buffs(item, quantity, inventory)
+	remove_item_rune_buffs(item, quantity, inventory)
+
+func remove_item_relic_buffs(
+		item: ItemData,
+		quantity: int,
+) -> void:
 	if item.relic_data != null:
 		remove_modifiers(item, quantity, item.relic_data.on_pickup_stat_modifiers, relic_buff_ids)
+
+func remove_item_equipment_buffs(
+		item: ItemData,
+		quantity: int,
+		inventory: Inventory
+) -> void:
 	if item.equipment_data != null and inventory is EquipmentInventory:
 		remove_modifiers(item, quantity, item.equipment_data.on_equip_stat_modifiers, equipment_buff_ids)
+
+func remove_item_rune_buffs(
+		item: ItemData,
+		quantity: int,
+		inventory: Inventory
+) -> void:
 	if item.rune_data != null and inventory is RuneInventory:
 		remove_modifiers(item, quantity, item.rune_data.on_equip_stat_modifiers, rune_buff_ids)
 
