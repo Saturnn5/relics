@@ -105,13 +105,15 @@ func begin_drag_half() -> void:
 	)
 
 func accept_item(
-		quantity: int=DragManager.quantity
+		quantity: int = DragManager.quantity,
+		item: ItemData = DragManager.item,
+		from_inventory: Inventory = DragManager.from_inventory
 ) -> void:
 	var target_slot: InventorySlot = inventory.slots[slot_index]
 	# prevent items from moving into a shop inventory, or moving around inside
 	# implement selling?
 	if inventory is ShopInventory:
-		if DragManager.from_inventory is not ShopInventory:
+		if from_inventory is not ShopInventory:
 			# reject dropping player items into shop slots
 			DragManager.cancel_or_keep()
 			DragManager.clear()
@@ -125,23 +127,23 @@ func accept_item(
 	if target_slot == null or target_slot.is_empty():
 		# check if slot can hold item
 		# if not, cancel drag
-		if not target_slot.accepts(DragManager.item):
+		if not target_slot.accepts(item):
 			DragManager.cancel_or_keep()
 			DragManager.clear()
 			return
 		# check for transaction
 		# if so, attempt to purchase item.
-		if DragManager.from_inventory is ShopInventory:
+		if from_inventory is ShopInventory:
 			if ! _process_transaction(quantity): return
 		# move item into slot
-		inventory.set_slot(slot_index, quantity, DragManager.item)
+		inventory.set_slot(slot_index, quantity, item)
 		DragManager.remove_from_drag(quantity)
 		# update buffs
-		_process_item_buffs(DragManager.item, quantity, DragManager.from_inventory, 0)
+		_process_item_buffs(item, quantity, from_inventory, 0)
 		return
 
 	# CASE 2: stack together
-	if target_slot.item.id == DragManager.item.id:
+	if target_slot.item.id == item.id:
 		var target_slot_qty: int = target_slot.quantity
 		var available_space: int = target_slot.item.max_stack - target_slot_qty
 		# if there is no space, cancel drag
@@ -152,7 +154,7 @@ func accept_item(
 		# find amount to move
 		var qty_to_transfer: int = min(quantity, available_space)
 		# check for transaction
-		if DragManager.from_inventory is ShopInventory:
+		if from_inventory is ShopInventory:
 			if ! _process_transaction(qty_to_transfer): return
 		# move item into slot
 		inventory.set_slot(slot_index, target_slot_qty + qty_to_transfer, target_slot.item)
@@ -160,25 +162,25 @@ func accept_item(
 		# var leftover: int = quantity - qty_to_transfer
 		DragManager.remove_from_drag(qty_to_transfer)
 		# update buffs
-		_process_item_buffs(DragManager.item, qty_to_transfer, DragManager.from_inventory, target_slot_qty)
+		_process_item_buffs(item, qty_to_transfer, from_inventory, target_slot_qty)
 		return
 
 	# CASE 3: Swapping slots
 	# check for transaction
-	if DragManager.from_inventory is ShopInventory:
+	if from_inventory is ShopInventory:
 		# swapping isn't allowed with shops
 		DragManager.cancel_or_keep()
 		DragManager.clear()
 		return
 	# do the swap
-	if target_slot.accepts(DragManager.item):
+	if target_slot.accepts(item):
 		# save old item
 		var temp_item: ItemData = target_slot.item
 		var temp_qty: int = target_slot.quantity
 		# move drag item into slot
-		inventory.set_slot(slot_index, quantity, DragManager.item)
+		inventory.set_slot(slot_index, quantity, item)
 		# update buffs
-		_process_item_buffs(DragManager.item, quantity, DragManager.from_inventory, temp_qty, true)
+		_process_item_buffs(item, quantity, from_inventory, temp_qty, true)
 		# pick up the old item
 		DragManager.start_drag(
 				temp_item,
@@ -188,14 +190,18 @@ func accept_item(
 				temp_item.icon
 		)
 
-func _process_transaction(quantity: int) -> bool:
-	var shop_inv: ShopInventory = DragManager.from_inventory as ShopInventory
+func _process_transaction(
+		quantity: int,
+		item: ItemData = DragManager.item,
+		from_inventory: Inventory = DragManager.from_inventory
+) -> bool:
+	var shop_inv: ShopInventory = from_inventory as ShopInventory
 	var economy: EconomyComponent = _get_buyer_economy()
 	# gets the custom cost override from the target slot
-	var from_slot: InventorySlot = DragManager.from_inventory.slots[DragManager.from_index]
+	var from_slot: InventorySlot = from_inventory.slots[DragManager.from_index]
 	var custom_cost: int = from_slot.custom_cost if from_slot != null else -1
 	# if transaction fails, cancel drag
-	if not shop_inv.purchase_dragged_item(DragManager.item, quantity, economy, custom_cost):
+	if not shop_inv.purchase_dragged_item(item, quantity, economy, custom_cost):
 		DragManager.cancel_or_keep()
 		DragManager.clear()
 		return false
@@ -254,7 +260,7 @@ func _process_item_buff_changes(
 				)
 	# BUFF APPLICATION
 	# if not moving into an inventory with component, ignore
-	if from_inventory != null:
+	if inventory != null:
 		if inventory.inventory_component != null:
 			# apply buffs
 			if inventory is MainInventory or inventory is EquipmentInventory or inventory is RuneInventory:
