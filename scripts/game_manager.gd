@@ -130,7 +130,7 @@ func _spawn_shop_interactable() -> void:
 	shop.initialize(size, initial_items, item_quantities, custom_prices)
 
 func _spawn_merchant_npc() -> void:
-	var npc: NPC = preload("res://entities/NPCs/NPC/npc.tscn").instantiate()
+	var npc: NPC = preload("res://scripts/entities/NPCs/NPC/npc.tscn").instantiate()
 
 	var size: int = 5
 	var initial_items: Array[ItemData] = [

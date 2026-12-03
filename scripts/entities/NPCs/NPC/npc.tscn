@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bnmws68yfjpkm"]
 
-[ext_resource type="Script" uid="uid://ds1606iv6wm5x" path="res://entities/NPCs/NPC/npc.gd" id="1_d87dl"]
-[ext_resource type="Texture2D" uid="uid://dqdkejvubto8g" path="res://data/sprites/slime_temp.png" id="2_ox1q4"]
+[ext_resource type="Script" uid="uid://ds1606iv6wm5x" path="res://scripts/entities/NPCs/NPC/npc.gd" id="1_d87dl"]
+[ext_resource type="Texture2D" uid="uid://c4yelj3asf38u" path="res://data/sprites/merchant.png" id="2_d87dl"]
 [ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://scripts/state_machine/state_machine.gd" id="3_ggsw7"]
 [ext_resource type="Script" uid="uid://dpmq4vxwjwukn" path="res://scripts/state_machine/states/state_idle.gd" id="4_c7v15"]
 [ext_resource type="Script" uid="uid://b5v1y8cg7o42k" path="res://scripts/state_machine/states/state_walk.gd" id="5_6gol5"]
@@ -18,10 +18,10 @@
 [ext_resource type="Script" uid="uid://qmftucxavmy5" path="res://scripts/components/entity_controllers/npc_controller.gd" id="15_50xne"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
-size = Vector2(12, 5)
+size = Vector2(8, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pidip"]
-size = Vector2(7.9681253, 6.6732945)
+size = Vector2(5.30968, 10.671484)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ces4k"]
 radius = 26.0
@@ -32,10 +32,10 @@ collision_mask = 16
 script = ExtResource("1_d87dl")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=603365388]
-texture = ExtResource("2_ox1q4")
+texture = ExtResource("2_d87dl")
 
 [node name="CollisionHitbox" type="CollisionShape2D" parent="." unique_id=724031355]
-position = Vector2(0, 2.5)
+position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_hsbk2")
 
 [node name="StateMachine" type="Node" parent="." unique_id=447571790]
@@ -69,8 +69,8 @@ scale = Vector2(0.99999994, 0.99999994)
 health_component = NodePath("../HealthComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1392705197]
-position = Vector2(-0.0022610982, 2.5002272)
-scale = Vector2(1.5060005, 0.75000024)
+position = Vector2(-0.0018083215, 4.0000005)
+scale = Vector2(1.506001, 0.7500005)
 shape = SubResource("RectangleShape2D_pidip")
 
 [node name="SightRange" type="Area2D" parent="." unique_id=1614062728]
