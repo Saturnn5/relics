@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cow4ka1oakap5"]
 
-[ext_resource type="Script" uid="uid://54vf5qouiowl" path="res://scripts/user_interface/panel_ui_manager.gd" id="1_nlded"]
+[ext_resource type="Script" uid="uid://54vf5qouiowl" path="res://scripts/user_interface/panel_ui_manager/panel_ui_manager.gd" id="1_nlded"]
 
 [node name="PanelUIManager" type="Control" unique_id=548729937]
 layout_mode = 3

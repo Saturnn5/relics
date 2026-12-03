@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bsd8oe7eap4fp"]
 
-[ext_resource type="Script" uid="uid://bylwb77e4dcg3" path="res://scripts/user_interface/hud_ui/stat_bar.gd" id="1_ux8ws"]
+[ext_resource type="Script" uid="uid://bylwb77e4dcg3" path="res://scripts/user_interface/hud_ui/stat_bar/stat_bar.gd" id="1_ux8ws"]
 
 [node name="StatBar" type="ProgressBar" unique_id=1982349135]
 anchors_preset = 15

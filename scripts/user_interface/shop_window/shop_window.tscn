@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ch0bdy34d3bo8"]
 
-[ext_resource type="Script" uid="uid://cjd76rtvmpygd" path="res://scripts/user_interface/shop_ui/shop_window.gd" id="1_eo5ns"]
-[ext_resource type="PackedScene" uid="uid://brq8vrjfg5x3x" path="res://scripts/user_interface/inventory_ui/inventory_slot_display.tscn" id="2_1js3x"]
+[ext_resource type="Script" uid="uid://cjd76rtvmpygd" path="res://scripts/user_interface/shop_window/shop_window.gd" id="1_eo5ns"]
+[ext_resource type="PackedScene" uid="uid://brq8vrjfg5x3x" path="res://scripts/user_interface/inventory_ui/inventory_slot_display/inventory_slot_display.tscn" id="2_1js3x"]
 [ext_resource type="Theme" uid="uid://ux2ionofskrd" path="res://data/ui_elements/themes/small_text_theme.tres" id="3_ly86t"]
 
 [node name="ShopWindow" type="Control" unique_id=1693237843]
