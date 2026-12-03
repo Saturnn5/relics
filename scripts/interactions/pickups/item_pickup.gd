@@ -38,7 +38,11 @@ func interact(entity: Entity) -> void:
 	if inventory == null:
 		return
 
-	if inventory.add_item(item, quantity):
+	var leftover: int = inventory.add_item(item, quantity)
+	if leftover > 0:
+		quantity = leftover
+		refresh()
+	else:
 		queue_free()
 
 func _process(_delta: float) -> void:

@@ -54,11 +54,15 @@ func _on_stats_refreshed() -> void:
 func add_item(
 		item: ItemData,
 		quantity: int
-) -> bool:
-	if main_inventory.add_item(item, quantity):
+) -> int:
+	var leftover: int = main_inventory.add_item(item, quantity)
+	# if only some was added, apply buffs for them
+	# if not, apply buffs for the whole stack
+	if leftover != 0:
+		apply_item_buffs(item, quantity - leftover, main_inventory)
+	else:
 		apply_item_buffs(item, quantity, main_inventory)
-		return true
-	return false
+	return leftover
 
 func drop_item_to_world(
 		item: ItemData,

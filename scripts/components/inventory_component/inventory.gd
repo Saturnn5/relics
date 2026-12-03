@@ -25,7 +25,7 @@ func _init(
 func add_item(
 		item: ItemData,
 		quantity: int
-) -> bool:
+) -> int:
 	var slot: InventorySlot
 
 	for i in range(slots.size()):
@@ -38,7 +38,7 @@ func add_item(
 		if slot.is_empty():
 			if quantity <= item.max_stack:
 				set_slot(i, quantity, item)
-				return true
+				return 0
 
 			set_slot(i, item.max_stack, item)
 			return add_item(item, quantity - item.max_stack)
@@ -46,7 +46,6 @@ func add_item(
 		# Existing stack
 		if slot.item.id != item.id:
 			continue
-
 		if slot.quantity >= item.max_stack:
 			continue
 
@@ -54,16 +53,16 @@ func add_item(
 
 		if total <= item.max_stack:
 			set_slot(i, total, item)
-			return true
+			return 0
 
 		set_slot(i, item.max_stack, item)
 		return add_item(item, total - item.max_stack)
-	return false
+	return quantity
 
 func remove_item(
 		item: ItemData,
 		quantity: int
-) -> bool:
+) -> int:
 	var slot: InventorySlot
 
 	for i in range(slots.size()):
@@ -71,24 +70,23 @@ func remove_item(
 
 		if slot.is_empty():
 			continue
-
 		if slot.item.id != item.id:
 			continue
 
 		var difference: int = slot.quantity - quantity
-
+		# if stack is larger than quantity to remove
 		if difference > 0:
 			set_slot(i, difference, item)
-			return true
-
+			return 0
+		# if stack isn't larger than quantity to remove, empty slot
 		empty_slot(i)
-
+		# if stack is smaller than quantity to remove, call again
 		if difference < 0:
 			return remove_item(item, -difference)
+		# if stack is equal to quantity to remove, the work is already done
+		return 0
 
-		return true
-
-	return false
+	return quantity
 
 func find_item(
 		id: int

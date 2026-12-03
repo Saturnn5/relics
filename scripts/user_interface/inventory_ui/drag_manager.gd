@@ -64,7 +64,7 @@ func finish_drop() -> void:
 	var ui_hover: Control = get_viewport().gui_get_hovered_control()
 
 	if ui_hover == null:
-		if ! drop_to_world(world_mouse_pos):
+		if !drop_to_world(world_mouse_pos):
 			cancel_or_keep()
 	else:
 		cancel_or_keep()
@@ -102,12 +102,19 @@ func cancel_or_keep() -> void:
 		if total <= max_stack:
 			from_inventory.set_slot(from_index, total, item)
 		else:
+			# when there is leftover, fill the slot
 			from_inventory.set_slot(from_index, max_stack, item)
 
 			var leftover: int = total - max_stack
-			from_inventory.add_item(item, leftover)
+			# try to add leftover to the inventory
+			# if it doesn't fit, cancel
+			var extra: int = from_inventory.add_item(item, leftover)
+			if extra > 0:
+				drop_to_world(get_viewport().get_mouse_position())
 	else:
-		from_inventory.add_item(item, quantity)
+		var extra: int = from_inventory.add_item(item, quantity)
+		if extra > 0:
+			drop_to_world(get_viewport().get_mouse_position())
 
 	from_inventory.inventory_changed.emit()
 
