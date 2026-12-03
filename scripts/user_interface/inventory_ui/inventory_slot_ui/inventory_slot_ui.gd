@@ -61,7 +61,7 @@ func _gui_input(event: InputEvent) -> void:
 			accept_event()
 
 			if DragManager.active:
-				drop_one_item()
+				accept_item(1)
 			else:
 				begin_drag_half()
 
@@ -104,7 +104,9 @@ func begin_drag_half() -> void:
 			slot.item
 	)
 
-func accept_item() -> void:
+func accept_item(
+		quantity: int=DragManager.quantity
+) -> void:
 	var target_slot: InventorySlot = inventory.slots[slot_index]
 	# prevent items from moving into a shop inventory, or moving around inside
 	# implement selling?
@@ -130,13 +132,12 @@ func accept_item() -> void:
 		# check for transaction
 		# if so, attempt to purchase item.
 		if DragManager.from_inventory is ShopInventory:
-			if ! _process_transaction(DragManager.quantity): return
+			if ! _process_transaction(quantity): return
 		# move item into slot
-		inventory.set_slot(slot_index, DragManager.quantity, DragManager.item)
+		inventory.set_slot(slot_index, quantity, DragManager.item)
+		DragManager.remove_from_drag(quantity)
 		# update buffs
-		_process_item_buffs(DragManager.item, DragManager.quantity, DragManager.from_inventory, 0)
-		# end drag
-		DragManager.clear()
+		_process_item_buffs(DragManager.item, quantity, DragManager.from_inventory, 0)
 		return
 
 	# CASE 2: stack together
@@ -149,22 +150,17 @@ func accept_item() -> void:
 			DragManager.clear()
 			return
 		# find amount to move
-		var qty_to_transfer: int = min(DragManager.quantity, available_space)
+		var qty_to_transfer: int = min(quantity, available_space)
 		# check for transaction
 		if DragManager.from_inventory is ShopInventory:
 			if ! _process_transaction(qty_to_transfer): return
 		# move item into slot
 		inventory.set_slot(slot_index, target_slot_qty + qty_to_transfer, target_slot.item)
 		# handle leftover
-		var leftover: int = DragManager.quantity - qty_to_transfer
-		var from_slot_qty: int = DragManager.from_inventory.slots[DragManager.from_index].quantity + leftover
-		if leftover > 0:
-			DragManager.from_inventory.set_slot(DragManager.from_index, from_slot_qty, DragManager.item)
+		# var leftover: int = quantity - qty_to_transfer
+		DragManager.remove_from_drag(qty_to_transfer)
 		# update buffs
 		_process_item_buffs(DragManager.item, qty_to_transfer, DragManager.from_inventory, target_slot_qty)
-		#TODO: HANDLE LEFTOVER
-		# end drag
-		DragManager.clear()
 		return
 
 	# CASE 3: Swapping slots
@@ -180,9 +176,9 @@ func accept_item() -> void:
 		var temp_item: ItemData = target_slot.item
 		var temp_qty: int = target_slot.quantity
 		# move drag item into slot
-		inventory.set_slot(slot_index, DragManager.quantity, DragManager.item)
+		inventory.set_slot(slot_index, quantity, DragManager.item)
 		# update buffs
-		_process_item_buffs(DragManager.item, DragManager.quantity, DragManager.from_inventory, temp_qty, true)
+		_process_item_buffs(DragManager.item, quantity, DragManager.from_inventory, temp_qty, true)
 		# pick up the old item
 		DragManager.start_drag(
 				temp_item,
@@ -191,52 +187,6 @@ func accept_item() -> void:
 				slot_index,
 				temp_item.icon
 		)
-
-func drop_one_item() -> void:
-	var target_slot: InventorySlot = inventory.slots[slot_index]
-	# prevent items from moving into a shop inventory, or moving around inside
-	if inventory is ShopInventory:
-		if DragManager.from_inventory is not ShopInventory:
-			# reject dropping player items into shop slots
-			DragManager.cancel_or_keep()
-			DragManager.clear()
-			return
-		# doesn't allow for moving items in shop inventory
-		DragManager.cancel_or_keep()
-		DragManager.clear()
-		return
-
-	# CASE 1: put into empty slot
-	if target_slot == null or target_slot.is_empty():
-		# check if slot can hold item
-		# if not, cancel drag
-		if not target_slot.accepts(DragManager.item):
-			DragManager.cancel_or_keep()
-			DragManager.clear()
-			return
-		# check for transaction
-		# if so, attempt to purchase item.
-		if DragManager.from_inventory is ShopInventory:
-			if ! _process_transaction(1): return
-		# move item into slot and remove one from drag
-		inventory.set_slot(slot_index, 1, DragManager.item)
-		DragManager.remove_one_from_drag()
-		return
-
-	# CASE 2: stack together
-	if target_slot.item.id == DragManager.item.id:
-		var available_space: int = target_slot.item.max_stack - target_slot.quantity
-		# if there is no space, cancel drag
-		if available_space <= 0:
-			DragManager.cancel_or_keep()
-			DragManager.clear()
-			return
-		# check for transaction
-		if DragManager.from_inventory is ShopInventory:
-			if ! _process_transaction(1): return
-		# move item into slot and update drag
-		inventory.set_slot(slot_index, target_slot.quantity + 1, target_slot.item)
-		DragManager.remove_one_from_drag()
 
 func _process_transaction(quantity: int) -> bool:
 	var shop_inv: ShopInventory = DragManager.from_inventory as ShopInventory
@@ -264,10 +214,11 @@ func _process_item_buffs(
 		swap: bool=false
 ) -> void:
 	# if not moving from an inventory with component, ignore
-	if from_inventory.inventory_component != null:
-		# remove buffs for items in slot
-		if quantity_in_slot > 0 || swap:
-			from_inventory.inventory_component.remove_item_buffs(item, quantity_in_slot, inventory)
+	if from_inventory != null:
+		if from_inventory.inventory_component != null:
+			# remove buffs for items in slot
+			if quantity_in_slot > 0 || swap:
+				from_inventory.inventory_component.remove_item_buffs(item, quantity_in_slot, inventory)
 	# apply buffs for all items now in slot
 	_process_item_buff_changes(item, quantity + quantity_in_slot, from_inventory)
 
@@ -278,48 +229,50 @@ func _process_item_buff_changes(
 ) -> void:
 	# BUFF REMOVAL
 	# if not moving from an inventory with component, ignore
-	if from_inventory.inventory_component != null:
-		# if moving into shop, always remove all buffs.
-		# if moving from player inventory to player inventory,
-		# check if inventory is equipment or rune,
-		# then check if from and to inventories differ.
-		if inventory is ShopInventory and from_inventory is not ShopInventory:
-			from_inventory.inventory_component.remove_item_relic_buffs(
-					item,
-					quantity
-			)
-		if from_inventory is EquipmentInventory and inventory is not EquipmentInventory:
-			from_inventory.inventory_component.remove_item_equipment_buffs(
-					item,
-					quantity,
-					from_inventory
-			)
-		if from_inventory is RuneInventory and inventory is not RuneInventory:
-			from_inventory.inventory_component.remove_item_rune_buffs(
-					item,
-					quantity,
-					from_inventory
-			)
-	# BUFF APPLICATION
-	# if not moving into an inventory with component, ignore
-	if inventory.inventory_component != null:
-		# apply buffs
-		if inventory is MainInventory or inventory is EquipmentInventory or inventory is RuneInventory:
-			if from_inventory is not MainInventory and from_inventory is not EquipmentInventory and from_inventory is not RuneInventory:
-				# on item added runs checks for all three types (relic, equipment, rune)
-				inventory.inventory_component.apply_item_relic_buffs(
+	if from_inventory != null:
+		if from_inventory.inventory_component != null:
+			# if moving into shop, always remove all buffs.
+			# if moving from player inventory to player inventory,
+			# check if inventory is equipment or rune,
+			# then check if from and to inventories differ.
+			if inventory is ShopInventory and from_inventory is not ShopInventory:
+				from_inventory.inventory_component.remove_item_relic_buffs(
 						item,
 						quantity
 				)
-		if inventory is EquipmentInventory and from_inventory is not EquipmentInventory:
-			inventory.inventory_component.apply_item_equipment_buffs(
-					item,
-					quantity,
-					inventory
-			)
-		if inventory is RuneInventory and from_inventory is not RuneInventory:
-			inventory.inventory_component.apply_item_rune_buffs(
-					item,
-					quantity,
-					inventory
-			)
+			if from_inventory is EquipmentInventory and inventory is not EquipmentInventory:
+				from_inventory.inventory_component.remove_item_equipment_buffs(
+						item,
+						quantity,
+						from_inventory
+				)
+			if from_inventory is RuneInventory and inventory is not RuneInventory:
+				from_inventory.inventory_component.remove_item_rune_buffs(
+						item,
+						quantity,
+						from_inventory
+				)
+	# BUFF APPLICATION
+	# if not moving into an inventory with component, ignore
+	if from_inventory != null:
+		if inventory.inventory_component != null:
+			# apply buffs
+			if inventory is MainInventory or inventory is EquipmentInventory or inventory is RuneInventory:
+				if from_inventory is not MainInventory and from_inventory is not EquipmentInventory and from_inventory is not RuneInventory:
+					# on item added runs checks for all three types (relic, equipment, rune)
+					inventory.inventory_component.apply_item_relic_buffs(
+							item,
+							quantity
+					)
+			if inventory is EquipmentInventory and from_inventory is not EquipmentInventory:
+				inventory.inventory_component.apply_item_equipment_buffs(
+						item,
+						quantity,
+						inventory
+				)
+			if inventory is RuneInventory and from_inventory is not RuneInventory:
+				inventory.inventory_component.apply_item_rune_buffs(
+						item,
+						quantity,
+						inventory
+				)

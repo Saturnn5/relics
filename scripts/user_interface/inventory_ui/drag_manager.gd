@@ -111,11 +111,13 @@ func cancel_or_keep() -> void:
 
 	from_inventory.inventory_changed.emit()
 
-func remove_one_from_drag() -> void:
+func remove_from_drag(
+		in_q: int
+) -> void:
 	if ! active:
 		return
 
-	quantity -= 1
+	quantity -= in_q
 
 	if quantity <= 0:
 		clear()
