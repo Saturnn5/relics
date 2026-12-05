@@ -7,6 +7,7 @@ func initialize(
 		size: int,
 		items: Array[ItemData],
 		quantities: Array[int],
-		prices: Array[int],
+		prices: Array[int] = [],
+		shop_economy: EconomyComponent = null
 ) -> void:
-	$ShopComponent.initialize(size, items, quantities, prices)
+	$ShopComponent.initialize(size, items, quantities, prices, shop_economy)

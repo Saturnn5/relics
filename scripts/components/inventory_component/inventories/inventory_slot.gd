@@ -46,5 +46,5 @@ func get_cost() -> int:
 		return custom_cost
 	if item != null:
 		return item.base_cost
-	return 0
+	return -1
 	

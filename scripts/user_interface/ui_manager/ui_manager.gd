@@ -32,7 +32,8 @@ func open_inventory() -> UIWindow:
 
 func open_shop(
 		shop_inventory: ShopInventory,
-		economy: EconomyComponent=null
+		economy: EconomyComponent=null,
+		shop_economy: EconomyComponent=null
 ) -> ShopWindow:
 	var buyer_economy: EconomyComponent = economy if economy else economy_component
 
@@ -40,7 +41,8 @@ func open_shop(
 			shop_window_scene,
 			PanelUIManager.Panel_Positions.DEFAULT,
 			shop_inventory,
-			buyer_economy
+			buyer_economy,
+			shop_economy
 	)
 
 func close_window(

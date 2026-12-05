@@ -73,7 +73,7 @@ func begin_drag(
 	if slot == null or slot.is_empty():
 		return
 	# amount is percentage of slot quantity, at least 1
-	var amount_to_move: int = min((int)(percentage * slot.quantity), 1)
+	var amount_to_move: int = max((int)(percentage * slot.quantity), 1)
 
 	DragManager.start_drag(
 			slot.item,
@@ -95,31 +95,33 @@ func accept_item(
 		from_inventory: Inventory = DragManager.from_inventory
 ) -> void:
 	var target_slot: InventorySlot = inventory.slots[slot_index]
-	# prevent items from moving into a shop inventory, or moving around inside
-	# implement selling?
-	if inventory is ShopInventory:
-		if from_inventory is not ShopInventory:
-			# reject dropping player items into shop slots
-			DragManager.cancel_or_keep()
-			DragManager.clear()
-			return
-		# doesn't allow for moving items in shop inventory
-		DragManager.cancel_or_keep()
-		DragManager.clear()
-		return
 
 	# CASE 1: put into empty slot
 	if target_slot == null or target_slot.is_empty():
 		# check if slot can hold item
 		# if not, cancel drag
 		if not target_slot.accepts(item):
+			print("can't take it")
 			DragManager.cancel_or_keep()
 			DragManager.clear()
 			return
-		# check for transaction
-		# if so, attempt to purchase item.
-		if from_inventory is ShopInventory:
-			if ! _process_transaction(quantity): return
+		# buy/sell checks
+		var from_shop: bool = from_inventory is ShopInventory
+		if inventory is ShopInventory:
+			if from_shop:
+				# moving from shop to shop or same shop, block shop to shop movement
+				if from_inventory != inventory:
+					DragManager.cancel_or_keep()
+					DragManager.clear()
+					return
+			else:
+				# moving from player inventory to shop, process sell
+				if !_process_sell(quantity, item, from_inventory):
+					return
+		# moving from shop to player inventory, process transaction
+		elif from_shop:
+			if ! _process_transaction(quantity):
+				return
 		# move item into slot
 		inventory.set_slot(slot_index, quantity, item)
 		DragManager.remove_from_drag(quantity)
@@ -138,8 +140,21 @@ func accept_item(
 			return
 		# find amount to move
 		var qty_to_transfer: int = min(quantity, available_space)
-		# check for transaction
-		if from_inventory is ShopInventory:
+		# buy/sell checks
+		var from_shop: bool = from_inventory is ShopInventory
+		if inventory is ShopInventory:
+			if from_shop:
+				# moving from shop to shop or same shop, check if inventories match and then let it through
+				if from_inventory != inventory:
+					DragManager.cancel_or_keep()
+					DragManager.clear()
+					return
+			else:
+				# moving from player inventory to shop, process sell
+				if !_process_sell(qty_to_transfer, item, from_inventory):
+					return
+		# moving from shop to player inventory, process transaction
+		elif from_inventory is ShopInventory:
 			if ! _process_transaction(qty_to_transfer): return
 		# move item into slot
 		inventory.set_slot(slot_index, target_slot_qty + qty_to_transfer, target_slot.item)
@@ -181,20 +196,56 @@ func _process_transaction(
 		from_inventory: Inventory = DragManager.from_inventory
 ) -> bool:
 	var shop_inv: ShopInventory = from_inventory as ShopInventory
-	var economy: EconomyComponent = _get_buyer_economy()
+	var economy: EconomyComponent = _get_inventory_economy()
 	# gets the custom cost override from the target slot
 	var from_slot: InventorySlot = from_inventory.slots[DragManager.from_index]
 	var custom_cost: int = from_slot.custom_cost if from_slot != null else -1
+
+	var shop_economy: EconomyComponent = _get_inventory_economy(shop_inv)
+	if(not shop_economy):
+		shop_economy = shop_inv.shop_economy
 	# if transaction fails, cancel drag
-	if not shop_inv.purchase_dragged_item(item, quantity, economy, custom_cost):
+	if not shop_inv.purchase_item(item, quantity, economy, shop_economy, custom_cost):
 		DragManager.cancel_or_keep()
 		DragManager.clear()
 		return false
 	return true
 
-func _get_buyer_economy() -> EconomyComponent:
-	if inventory.inventory_component != null && inventory.inventory_component.owner_entity != null:
-		return inventory.inventory_component.owner_entity.get_economy_component()
+func _process_sell(
+		quantity: int,
+		item: ItemData = DragManager.item,
+		from_inventory: Inventory = DragManager.from_inventory
+) -> bool:
+	if from_inventory.inventory_component == null or from_inventory.inventory_component.owner_entity == null:
+		return false
+
+	var source_economy: EconomyComponent = _get_inventory_economy(from_inventory)
+	if(not source_economy):
+		source_economy = from_inventory.shop_economy
+
+	var target_economy: EconomyComponent = _get_inventory_economy(inventory)
+	if(not target_economy):
+		target_economy = inventory.shop_economy
+
+	if source_economy == null or target_economy == null: return false
+
+	# gets the cost of the item, custom cost takes priority
+	var from_slot: InventorySlot = from_inventory.slots[DragManager.from_index]
+	var cost: int = from_slot.custom_cost if from_slot != null else -1
+	if cost < 0:
+		cost = item.base_cost * quantity
+	
+	if target_economy.can_afford(cost):
+		target_economy.remove_coins(cost)
+		source_economy.add_coins(cost)
+		return true
+	return false
+
+func _get_inventory_economy(
+		in_inv: Inventory = inventory
+) -> EconomyComponent:
+	if in_inv.inventory_component != null && in_inv.inventory_component.owner_entity != null:
+		return in_inv.inventory_component.owner_entity.get_economy_component()
 	return null
 
 func _process_item_buffs(

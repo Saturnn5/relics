@@ -57,7 +57,8 @@ func open_shop_window(
 		window_scene: PackedScene,
 		in_slot: Panel_Positions,
 		shop_inventory: ShopInventory,
-		buyer_economy: EconomyComponent
+		buyer_economy: EconomyComponent,
+		shop_economy: EconomyComponent
 ) -> ShopWindow:
 	var slot: Column
 
@@ -76,7 +77,7 @@ func open_shop_window(
 	columns[slot].add_child(window)
 	active_windows[slot] = window
 
-	window.initialize(self, slot,null, shop_inventory, buyer_economy)
+	window.initialize(self, slot,null, shop_inventory, buyer_economy, shop_economy)
 	window.on_window_opened()
 
 	return window

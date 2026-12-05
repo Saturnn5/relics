@@ -9,5 +9,6 @@ tags = 4
 id = 1
 display_name = "Ruins Rubble"
 description = "A piece of the ruins of the Lost City"
+base_cost = 1
 icon = ExtResource("1_kscmw")
 metadata/_custom_type_script = "uid://or6o8xxed6lg"

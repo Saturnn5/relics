@@ -1,13 +1,17 @@
 class_name ShopInventory extends Inventory
 
+var shop_economy: EconomyComponent
+
 signal item_purchased(item: ItemData, quantity: int, total_cost: int)
 signal purchase_failed(item: ItemData, quantity: int, total_cost: int, reason: String)
 
 func _init(
 		size: int,
+		in_shop_economy: EconomyComponent,
 		parent: InventoryComponent=null
 ) -> void:
 	super(size, parent)
+	shop_economy = in_shop_economy
 
 func set_shop_slot(
 		index: int,
@@ -47,10 +51,11 @@ func can_purchase(
 	var total_cost: int = get_total_cost(index, quantity)
 	return economy.can_afford(total_cost)
 
-func purchase_dragged_item(
+func purchase_item(
 		item: ItemData,
 		quantity: int,
 		economy: EconomyComponent,
+		other_economy: EconomyComponent,
 		custom_cost: int=-1
 ) -> bool:
 	if item == null or economy == null:
@@ -59,7 +64,7 @@ func purchase_dragged_item(
 	var unit_cost: int = custom_cost if custom_cost >= 0 else item.base_cost
 	var total_cost: int = unit_cost * quantity
 
-	if not economy.transaction(total_cost):
+	if not economy.transaction(total_cost, other_economy):
 		purchase_failed.emit(item, quantity, total_cost, "Insufficient funds")
 		return false
 

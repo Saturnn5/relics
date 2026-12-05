@@ -49,10 +49,16 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Footer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=49633648]
+[node name="Footer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=788081017]
 layout_mode = 2
 
 [node name="ShopInfo" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Footer" unique_id=85417471]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_ly86t")
+text_overrun_behavior = 2
+
+[node name="ShopCoins" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Footer" unique_id=567168281]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("3_ly86t")

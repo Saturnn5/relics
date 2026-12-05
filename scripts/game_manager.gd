@@ -147,17 +147,20 @@ func _spawn_merchant_npc() -> void:
 		1,
 		1
 	]
-	var custom_prices: Array[int] = [
-		1,
-		1,
-		1,
-		1,
-		1
-	]
+	var custom_prices: Array[int] = []
+	#	1,
+	#	1,
+	#	1,
+	#	1,
+	#	1
+	#]
+	var shop_economy: EconomyComponent = EconomyComponent.new()
+	shop_economy.add_coins(50)
+	
 	npc.global_position = Vector2(150, 100)
 	world.add_child(npc)
 	
-	npc.initialize(size, initial_items, item_quantities, custom_prices)
+	npc.initialize(size, initial_items, item_quantities, custom_prices, shop_economy)
 	
 	
 	

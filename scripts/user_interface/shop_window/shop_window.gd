@@ -6,9 +6,11 @@ class_name ShopWindow extends UIWindow
 @onready var title: Label = $PanelContainer/MarginContainer/VBoxContainer/Title
 @onready var inventory_display: InventorySlotDisplay = $PanelContainer/MarginContainer/VBoxContainer/InventorySlotDisplay
 @onready var shop_info: Label = $PanelContainer/MarginContainer/VBoxContainer/Footer/ShopInfo
+@onready var shop_coins: Label = $PanelContainer/MarginContainer/VBoxContainer/Footer/ShopCoins
 
 var shop_inventory: ShopInventory
 var buyer_economy: EconomyComponent
+var shop_economy: EconomyComponent
 
 signal on_closed
 
@@ -17,19 +19,25 @@ func initialize(
 		in_col: PanelUIManager.Column,
 		in_inv_comp: InventoryComponent=null,
 		in_shop_inventory: ShopInventory=null,
-		in_economy: EconomyComponent=null
+		in_economy: EconomyComponent=null,
+		in_shop_economy: EconomyComponent=null
 ) -> void:
 	move_button_1 = button1
 	move_button_2 = button2
 	super(in_panel_manager, in_col, in_inv_comp)
-
+	
 	if in_economy:
 		buyer_economy = in_economy
 	elif in_inv_comp and in_inv_comp.owner_entity:
 		buyer_economy = in_inv_comp.owner_entity.get_economy_component()
+	
+	if in_shop_economy:
+		shop_economy = in_shop_economy
+	else:
+		shop_economy = EconomyComponent.new()
 
-	if buyer_economy:
-		buyer_economy.coins_changed.connect(_on_coins_changed)
+	if shop_economy:
+		shop_economy.coins_changed.connect(_on_coins_changed)
 
 	if in_shop_inventory:
 		set_shop_inventory(in_shop_inventory)
@@ -52,7 +60,7 @@ func on_window_closed() -> void:
 			shop_inventory.item_purchased.disconnect(_on_item_purchased)
 		if shop_inventory.purchase_failed.is_connected(_on_purchase_failed):
 			shop_inventory.purchase_failed.disconnect(_on_purchase_failed)
-	if buyer_economy and is_instance_valid(buyer_economy):
+	if shop_economy and is_instance_valid(shop_economy):
 		if buyer_economy.coins_changed.is_connected(_on_coins_changed):
 			buyer_economy.coins_changed.disconnect(_on_coins_changed)
 	on_closed.emit()
@@ -70,14 +78,18 @@ func set_shop_inventory(
 	shop_inventory = in_shop_inventory
 	inventory_display.set_inventory(shop_inventory)
 	set_title(shop_title)
+	
+	if shop_economy:
+		shop_coins.text = "Coins: %d" % [shop_economy.get_coins()]
 
 	if shop_inventory:
 		shop_inventory.item_purchased.connect(_on_item_purchased)
 		shop_inventory.purchase_failed.connect(_on_purchase_failed)
 		inventory_display.set_inventory(shop_inventory)
 
-func _on_coins_changed(_new_amount: int, _change: int) -> void:
-	pass
+func _on_coins_changed(new_amount: int, change: int) -> void:
+	var change_sign: String = "+" if change > 0 else ""
+	shop_coins.text = "Coins: %d (%s%d)" % [new_amount, change_sign, change]
 
 func _on_item_purchased(item: ItemData, quantity: int, total_cost: int) -> void:
 	var item_name: String = item.display_name if item else "Item"

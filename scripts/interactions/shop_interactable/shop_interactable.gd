@@ -6,6 +6,7 @@ var item_quantities: Array[int] = []
 var custom_prices: Array[int] = []
 
 var shop_inventory: ShopInventory
+var shop_economy: EconomyComponent = null
 var active_shop_window: ShopWindow = null
 var interactor: Entity = null
 var is_active: bool = false
@@ -14,19 +15,21 @@ func initialize(
 		in_size: int,
 		items: Array[ItemData],
 		quantities: Array[int],
-		prices: Array[int],
+		prices: Array[int] = [],
+		in_shop_economy: EconomyComponent = null
 ) -> void:
 	size = in_size
 	initial_items = items
 	item_quantities = quantities
 	custom_prices = prices
+	shop_economy = in_shop_economy
 	_setup_inventory()
 
 func _ready() -> void:
 	_setup_inventory()
 
 func _setup_inventory() -> void:
-	shop_inventory = ShopInventory.new(size, null)
+	shop_inventory = ShopInventory.new(size, shop_economy, null)
 
 	for i in range(min(size, initial_items.size())):
 		var item: ItemData = initial_items[i]
@@ -45,7 +48,7 @@ func interact(entity: Entity) -> void:
 		close_shop()
 		return
 
-	active_shop_window = UiManager.open_shop(shop_inventory, economy)
+	active_shop_window = UiManager.open_shop(shop_inventory, economy, shop_economy)
 	if active_shop_window:
 		active_shop_window.on_closed.connect(_on_shop_window_closed)
 
@@ -65,7 +68,7 @@ func _process(_delta: float) -> void:
 	if interactor != null:
 		var max_distance_sqrd: float = interactor.get_stats_component().get_interaction_range() * interactor.get_stats_component().get_interaction_range() if interactor.get_stats_component() != null else 12.0 * 12.0
 		if global_position.distance_squared_to(interactor.global_position) > max_distance_sqrd:
-			close_shop()
+			close_shop()	
 
 func close_shop() -> void:
 	if is_instance_valid(active_shop_window):
