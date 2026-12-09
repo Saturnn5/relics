@@ -26,6 +26,7 @@ func check_interact() -> void:
 	target = null
 
 	for area in overlaps:
+		print("checking interact")
 		if area is Interactable:
 			if target == null:
 				target = area
@@ -34,6 +35,7 @@ func check_interact() -> void:
 				target = area
 
 	if target:
+		print("has target")
 		# /5 for debugging
 		await get_tree().create_timer(interaction_speed / 5).timeout
 		# after waiting, check if the interactable is still in range

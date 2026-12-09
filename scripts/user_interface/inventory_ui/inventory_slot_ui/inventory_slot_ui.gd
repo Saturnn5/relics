@@ -231,14 +231,14 @@ func _process_sell(
 
 	# gets the cost of the item, custom cost takes priority
 	var from_slot: InventorySlot = from_inventory.slots[DragManager.from_index]
-	var cost: int = from_slot.custom_cost if from_slot != null else -1
+	var from_slot_cost: int = from_slot.custom_cost
+	var cost: int = from_slot_cost if from_slot != null else -1
 	if cost < 0:
 		cost = item.base_cost * quantity
 	
 	if target_economy.can_afford(cost):
 		target_economy.remove_coins(cost)
 		source_economy.add_coins(cost)
-		return true
 	return false
 
 func _get_inventory_economy(

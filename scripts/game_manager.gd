@@ -38,7 +38,7 @@ func spawn_item_pickup(
 		quantity: int,
 		position: Vector2
 ) -> ItemPickup:
-	var pickup: ItemPickup = preload("res://scripts/interactions/pickups/item_pickup.tscn").instantiate()
+	var pickup: ItemPickup = preload("res://scripts/interaction/pickups/item_pickup.tscn").instantiate()
 	pickup.global_position = position
 	world.add_child(pickup)
 	pickup.initialize(item, quantity)
@@ -122,7 +122,7 @@ func _spawn_shop_interactable() -> void:
 		1,
 		1
 	]
-	var shop: ShopInteractable = preload("res://scripts/interactions/shop_interactable/shop_interactable.tscn").instantiate()
+	var shop: ShopInteractable = preload("res://scripts/interaction/shop_interactable/shop_interactable.tscn").instantiate()
 	
 	shop.global_position = Vector2(100, 100)
 	world.add_child(shop)
@@ -147,13 +147,13 @@ func _spawn_merchant_npc() -> void:
 		1,
 		1
 	]
-	var custom_prices: Array[int] = []
+	var custom_prices: Array[int] = [
 	#	1,
 	#	1,
 	#	1,
 	#	1,
 	#	1
-	#]
+	]
 	var shop_economy: EconomyComponent = EconomyComponent.new()
 	shop_economy.add_coins(50)
 	

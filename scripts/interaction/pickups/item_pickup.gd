@@ -3,7 +3,7 @@ class_name ItemPickup extends Interactable
 @export var item: ItemData
 @export var quantity: int
 
-const scene: PackedScene = preload("res://scripts/interactions/pickups/item_pickup.tscn")
+const scene: PackedScene = preload("res://scripts/interaction/pickups/item_pickup.tscn")
 
 var stop_monitoring: bool = false
 

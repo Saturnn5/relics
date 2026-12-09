@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dxbqjpfsgk11u"]
 
-[ext_resource type="Script" uid="uid://cxkj2ay4gkab3" path="res://scripts/interactions/pickups/item_pickup.gd" id="1_yt7n0"]
+[ext_resource type="Script" uid="uid://cxkj2ay4gkab3" path="res://scripts/interaction/pickups/item_pickup.gd" id="1_yt7n0"]
 [ext_resource type="Texture2D" uid="uid://1rfbnyh71l57" path="res://data/sprites/scrap_temp.png" id="2_7dau4"]
 [ext_resource type="Theme" uid="uid://ux2ionofskrd" path="res://data/ui_elements/themes/small_text_theme.tres" id="3_p16pl"]
 

@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cgfdnglwrrles"]
+
+[ext_resource type="Script" uid="uid://csbbql4a4hrt4" path="res://scripts/user_interface/inventory_ui/inventory_window/inventory_window.gd" id="1_jkibs"]
+[ext_resource type="Theme" uid="uid://ux2ionofskrd" path="res://data/ui_elements/themes/small_text_theme.tres" id="3_ui5t2"]
+[ext_resource type="Script" uid="uid://c7x6ndjev3oty" path="res://scripts/user_interface/dialogue/dialogue_display/dialogue_display.gd" id="3_uvpd8"]
+
+[node name="DialogueWindow" type="Control" unique_id=17396490]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jkibs")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1081677672]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=324113101]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=2021818895]
+layout_mode = 2
+
+[node name="ButtonHeader" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=396625638]
+layout_mode = 2
+
+[node name="RightHeader" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader" unique_id=1393421698]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 2
+
+[node name="MoveButton1" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader" unique_id=227371144]
+layout_mode = 2
+
+[node name="MoveButton2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader" unique_id=1796176052]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ButtonHeader/RightHeader" unique_id=62019638]
+layout_mode = 2
+text = "x"
+
+[node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2055732060]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 3
+
+[node name="NPCText" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1689373191]
+layout_mode = 2
+
+[node name="DialogueDisplay" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=544361310]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("3_uvpd8")
+metadata/_custom_type_script = "uid://c7x6ndjev3oty"
+
+[node name="Footer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=389250344]
+layout_mode = 2
+
+[node name="InventoryInfo" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/Footer" unique_id=2029541460]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_ui5t2")

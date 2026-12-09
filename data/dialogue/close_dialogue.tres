@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueOption" format=3 uid="uid://c3mlp48ulnije"]
+
+[ext_resource type="Script" uid="uid://bedr31xuwmmfb" path="res://resources/dialogue_option.gd" id="1_3owob"]
+
+[resource]
+script = ExtResource("1_3owob")
+text = "You left..."
+option_text = "(Leave)"
+metadata/_custom_type_script = "uid://bedr31xuwmmfb"

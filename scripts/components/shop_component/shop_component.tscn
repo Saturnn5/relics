@@ -1,9 +1,6 @@
 [gd_scene format=3 uid="uid://c853bccougqb8"]
 
 [ext_resource type="Script" uid="uid://cm13l5lj5c4xg" path="res://scripts/components/shop_component/shop_component.gd" id="1_r24wl"]
-[ext_resource type="PackedScene" uid="uid://dbbgper3kb7fy" path="res://scripts/interactions/shop_interactable/shop_interactable.tscn" id="2_yvqhx"]
 
 [node name="ShopComponent" type="Node2D" unique_id=1023466051]
 script = ExtResource("1_r24wl")
-
-[node name="ShopInteractable" parent="." unique_id=464802077 instance=ExtResource("2_yvqhx")]

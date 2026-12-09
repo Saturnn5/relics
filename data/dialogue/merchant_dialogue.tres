@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueOption" format=3 uid="uid://cowvpugfy5xrl"]
+
+[ext_resource type="Script" uid="uid://bedr31xuwmmfb" path="res://resources/dialogue_option.gd" id="1_hak24"]
+[ext_resource type="Resource" uid="uid://c3mlp48ulnije" path="res://data/dialogue/close_dialogue.tres" id="2_bph0y"]
+
+[sub_resource type="Resource" id="Resource_uvpd8"]
+script = ExtResource("1_hak24")
+text = "No way jose"
+option_text = "Open your shop"
+metadata/_custom_type_script = "uid://bedr31xuwmmfb"
+
+[sub_resource type="Resource" id="Resource_bph0y"]
+script = ExtResource("1_hak24")
+text = "How fares you?"
+option_text = "Hello sir"
+next_dialogues = Array[ExtResource("1_hak24")]([SubResource("Resource_uvpd8")])
+metadata/_custom_type_script = "uid://bedr31xuwmmfb"
+
+[sub_resource type="Resource" id="Resource_didf8"]
+script = ExtResource("1_hak24")
+text = "What up"
+metadata/_custom_type_script = "uid://bedr31xuwmmfb"
+
+[resource]
+script = ExtResource("1_hak24")
+text = "Greetings!"
+next_dialogues = Array[ExtResource("1_hak24")]([SubResource("Resource_bph0y"), SubResource("Resource_didf8"), ExtResource("2_bph0y")])
+metadata/_custom_type_script = "uid://bedr31xuwmmfb"

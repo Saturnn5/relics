@@ -1,6 +1,6 @@
 class_name InventoryComponent extends Node
 
-var pickup: PackedScene = preload("res://scripts/interactions/pickups/item_pickup.tscn")
+var pickup: PackedScene = preload("res://scripts/interaction/pickups/item_pickup.tscn")
 
 var main_inventory: MainInventory = MainInventory.new(12, self)
 var rune_inventory: RuneInventory = RuneInventory.new(1, self)
