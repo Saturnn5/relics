@@ -1,6 +1,6 @@
 class_name InventorySlotUI extends Control
 
-@export var tooltip_scene: PackedScene = preload("res://scripts/user_interface/inventory_ui/item_tooltip/item_tooltip.tscn")
+@export var tooltip_scene: PackedScene = preload("res://scripts/user_interface/inventory_ui/inventory_slot_ui/item_tooltip/item_tooltip.tscn")
 
 var inventory: Inventory
 var slot_index: int
@@ -101,7 +101,6 @@ func accept_item(
 		# check if slot can hold item
 		# if not, cancel drag
 		if not target_slot.accepts(item):
-			print("can't take it")
 			DragManager.cancel_or_keep()
 			DragManager.clear()
 			return

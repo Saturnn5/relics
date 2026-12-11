@@ -53,3 +53,5 @@ func close_window(
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
 		open_inventory()
+
+func get_ui_root() -> Control: return root

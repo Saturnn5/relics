@@ -1,6 +1,7 @@
 class_name Interaction extends Resource
 
 @export var display_name: String = "" 
+@export var icon: Texture2D = null
 
 func can_interact(
 		_entity: Entity,

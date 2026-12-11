@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bnvv23n0a5q5b"]
+
+[ext_resource type="Script" uid="uid://hijbnm7bu276" path="res://scripts/user_interface/interaction_menu_ui/interaction_menu.gd" id="1_tdior"]
+
+[node name="InteractionMenu" type="Control" unique_id=2031714588]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tdior")
+
+[node name="OptionContainer" type="Control" parent="." unique_id=1366682559]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

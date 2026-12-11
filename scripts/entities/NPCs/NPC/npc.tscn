@@ -20,7 +20,9 @@
 [ext_resource type="PackedScene" uid="uid://2ga0wjmxo2m8" path="res://scripts/components/interactable_component/interactable_component.tscn" id="15_w0lia"]
 [ext_resource type="Script" uid="uid://ccrejl33uvalb" path="res://resources/interaction.gd" id="16_f1dn0"]
 [ext_resource type="Script" uid="uid://qmftucxavmy5" path="res://scripts/components/entity_controllers/npc_controller.gd" id="16_gcu8y"]
+[ext_resource type="Texture2D" uid="uid://du6nu2wrgwhx" path="res://data/sprites/coin.png" id="17_jjkjd"]
 [ext_resource type="Script" uid="uid://yios038yyyhj" path="res://scripts/interaction/interactions/shop_interaction.gd" id="17_krwqq"]
+[ext_resource type="Texture2D" uid="uid://c4ykc7ybh3qc8" path="res://data/sprites/skull.png" id="19_krwqq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
 size = Vector2(8, 8)
@@ -28,6 +30,13 @@ size = Vector2(8, 8)
 [sub_resource type="Resource" id="Resource_qdfb5"]
 script = ExtResource("17_krwqq")
 display_name = "Open Shop"
+icon = ExtResource("17_jjkjd")
+metadata/_custom_type_script = "uid://yios038yyyhj"
+
+[sub_resource type="Resource" id="Resource_krwqq"]
+script = ExtResource("17_krwqq")
+display_name = "Shop2"
+icon = ExtResource("19_krwqq")
 metadata/_custom_type_script = "uid://yios038yyyhj"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pidip"]
@@ -84,7 +93,7 @@ metadata/_custom_type_script = "uid://dex2djax7ih00"
 
 [node name="InteractableComponent" parent="." unique_id=1882238488 instance=ExtResource("15_w0lia")]
 position = Vector2(0, 4)
-interactions = Array[ExtResource("16_f1dn0")]([SubResource("Resource_qdfb5")])
+interactions = Array[ExtResource("16_f1dn0")]([SubResource("Resource_qdfb5"), SubResource("Resource_krwqq")])
 
 [node name="HurtBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("13_vcc4e")]
 scale = Vector2(0.99999994, 0.99999994)

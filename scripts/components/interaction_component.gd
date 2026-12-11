@@ -4,6 +4,8 @@ class_name InteractionComponent extends Node
 
 var target: Interactable = null
 var interacting: bool = false
+var menu_target: InteractableComponent = null
+
 var interaction_range: float
 var interaction_speed: float
 
@@ -18,15 +20,22 @@ func _ready() -> void:
 	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	_on_stats_refreshed()
 
+func _process(_delta: float) -> void:
+	# ensure target remains in range
+	if target:
+		if target.global_position.distance_squared_to(owner.global_position) \
+				> interaction_range * interaction_range:
+			end_menu_interaction(target)
+			target = null
+
 func check_interact() -> void:
-	if interacting: return
+	if interacting or menu_target: return
 	interacting = true
 
 	var overlaps: Array[Area2D] = interact_area.get_overlapping_areas()
 	target = null
 
 	for area in overlaps:
-		print("checking interact")
 		if area is Interactable:
 			if target == null:
 				target = area
@@ -35,7 +44,6 @@ func check_interact() -> void:
 				target = area
 
 	if target:
-		print("has target")
 		# /5 for debugging
 		await get_tree().create_timer(interaction_speed / 5).timeout
 		# after waiting, check if the interactable is still in range
@@ -44,15 +52,22 @@ func check_interact() -> void:
 
 	interacting = false
 
-func _process(_delta: float) -> void:
-	# ensure target remains in range
-	if target:
-		if target.global_position.distance_squared_to(owner.global_position) \
-				> interaction_range * interaction_range:
-			target = null
-
 func _on_stats_refreshed() -> void:
 	interaction_range = stats_component.get_interaction_range()
 	interaction_speed = stats_component.get_interaction_speed()
 
 	collision_shape.shape.radius = interaction_range
+
+func begin_menu_interaction(in_target: InteractableComponent) -> bool:
+	if menu_target != null:
+		return false
+
+	menu_target = in_target
+	return true
+
+
+func end_menu_interaction(in_target: InteractableComponent) -> void:
+	if menu_target != in_target:
+		return
+
+	menu_target = null

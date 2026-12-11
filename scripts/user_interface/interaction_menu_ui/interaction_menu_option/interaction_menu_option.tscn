@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d17nsbocvcvrg"]
+
+[ext_resource type="Script" uid="uid://d27ubga3tkp46" path="res://scripts/user_interface/interaction_menu_ui/interaction_menu_option/interaction_menu_option.gd" id="1_on1pa"]
+[ext_resource type="Texture2D" uid="uid://d3n5uilnpyu8x" path="res://icon.svg" id="2_602j4"]
+
+[node name="InteractionMenuOption" type="Control" unique_id=1633275353]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -300.0
+offset_bottom = -220.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_on1pa")
+
+[node name="Panel" type="Panel" parent="." unique_id=1384897002]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1933008511]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 18.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_602j4")
+expand_mode = 1

@@ -40,7 +40,6 @@ func open_window(
 	var window: UIWindow = window_scene.instantiate() as UIWindow
 
 	if window == null:
-		print("window scene must have a control root")
 		return
 
 	window.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -69,7 +68,6 @@ func open_shop_window(
 	var window: ShopWindow = window_scene.instantiate() as ShopWindow
 
 	if window == null:
-		print("window scene must have a control root")
 		return
 
 	window.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
