@@ -2,10 +2,10 @@ class_name PlayerControllerComponent extends ControllerComponent
 
 func _process(_delta: float) -> void:
 	action_buffer.move_direction = Input.get_vector(
-			"a",
-			"d",
-			"w",
-			"s"
+			"move left",
+			"move right",
+			"move up",
+			"move down"
 	)
 
 	action_buffer.aim_direction = (
