@@ -4,11 +4,8 @@
 [ext_resource type="Theme" uid="uid://ux2ionofskrd" path="res://data/ui_elements/themes/small_text_theme.tres" id="2_ft4tg"]
 
 [node name="InteractionTooltip" type="PanelContainer" unique_id=1499892182]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = 5.0
+offset_bottom = 17.0
 script = ExtResource("1_pndbj")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=754107071]
@@ -26,4 +23,6 @@ theme_override_constants/separation = 2
 
 [node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=899853481]
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
 theme = ExtResource("2_ft4tg")

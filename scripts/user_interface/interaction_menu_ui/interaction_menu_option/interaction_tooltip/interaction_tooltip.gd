@@ -6,3 +6,4 @@ func initialize(
 		in_text: String
 ) -> void:
 	title.text = in_text
+	pass

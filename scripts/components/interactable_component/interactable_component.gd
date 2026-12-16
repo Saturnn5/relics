@@ -65,6 +65,7 @@ func close_interaction_menu() -> void:
 	interacting_entity = null
 
 func _on_interaction_selected(interaction: Interaction) -> void:
+	print(interaction.display_name)
 	interaction.execute(interacting_entity, get_parent() as Entity)
 	close_interaction_menu()
 

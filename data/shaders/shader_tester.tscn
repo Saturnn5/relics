@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cy1xgqphr4joe"]
+
+[ext_resource type="Shader" uid="uid://nwx4i16ch04d" path="res://data/shaders/white_outline.gdshader" id="1_otl1p"]
+[ext_resource type="Texture2D" uid="uid://cwex1h2acwut4" path="res://data/sprites/book.png" id="2_6rx8q"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ei7w3"]
+shader = ExtResource("1_otl1p")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 1.0
+
+[node name="ShaderTester" type="Control" unique_id=618375751]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1541986783]
+material = SubResource("ShaderMaterial_ei7w3")
+texture = ExtResource("2_6rx8q")
