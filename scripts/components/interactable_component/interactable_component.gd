@@ -1,6 +1,5 @@
 class_name InteractableComponent extends Interactable
 
-@export var interaction_menu_scene: PackedScene = preload("res://scripts/user_interface/interaction_menu_ui/interaction_menu.tscn")
 @export	var interactions: Array[Interaction] = []
 
 var interact_radius: float = 12.0
@@ -43,11 +42,7 @@ func open_interaction_menu(
 	
 	interacting_entity = entity
 
-	active_menu = interaction_menu_scene.instantiate() as InteractionMenu
-	
-	UiManager.get_ui_root().add_child(active_menu)
-
-	active_menu.initialize(available_interactions)
+	active_menu = await UiManager.make_interaction_menu(available_interactions, global_position)
 
 	active_menu.interaction_selected.connect(_on_interaction_selected)
 	active_menu.menu_closed.connect(_on_menu_closed)

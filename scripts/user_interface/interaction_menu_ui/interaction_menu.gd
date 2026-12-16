@@ -9,8 +9,8 @@ class_name InteractionMenu extends Control
 signal interaction_selected(interaction: Interaction)
 signal menu_closed
 
-var options: Array[InteractionMenuOption]
-var interactions: Array[Interaction]
+var options: Array[InteractionMenuOption] = []
+var interactions: Array[Interaction] = []
 
 var selected_option: InteractionMenuOption = null
 
@@ -22,6 +22,10 @@ func _process(_delta: float) -> void:
 func initialize(in_interactions: Array[Interaction]) -> void:
 	interactions = in_interactions
 	populate_menu()
+	
+	await get_tree().process_frame
+
+	position_options()
 
 func clear_menu() -> void:
 	for option in option_container.get_children():
@@ -78,8 +82,6 @@ func populate_menu() -> void:
 		option_container.add_child(option)
 		option.initialize(interaction)
 		options.append(option)
-		
-	position_options()
 
 func set_selected_option(in_option: InteractionMenuOption) -> void:
 	if selected_option == in_option:
@@ -99,8 +101,10 @@ func update_selection(mouse_position: Vector2) -> void:
 	var closest_option: InteractionMenuOption = null
 	var closest_distance: float = -1.0
 	
-	if direction.length() < DEAD_ZONE: selected_option = null
-
+	if direction.length() < DEAD_ZONE:
+		set_selected_option(null)
+		return
+	
 	for option: InteractionMenuOption in options:
 		var option_direction: Vector2 = option.position + option.size / 2.0 - size / 2.0
 

@@ -1,14 +1,15 @@
 class_name UIManager extends CanvasLayer
 
-@export var hud_ui: HUD
-@export var panel_ui: PanelUIManager
 @export var inventory_window_scene: PackedScene
 @export var shop_window_scene: PackedScene
+@export var interaction_menu_scene: PackedScene
 
 var inventory_component: InventoryComponent
 var economy_component: EconomyComponent
 
 @onready var root: Control = $Root
+@onready var hud_ui: HUD = $Root/Hud
+@onready var panel_ui: PanelUIManager = $Root/PanelUIManager
 
 func initialize(
 		in_inventory_component: InventoryComponent,
@@ -49,6 +50,22 @@ func close_window(
 		window: UIWindow
 ) -> void:
 	panel_ui.close_window_by_ref(window)
+
+func make_interaction_menu(
+		interactions: Array[Interaction],
+		position: Vector2
+) -> InteractionMenu:
+	var menu: InteractionMenu = interaction_menu_scene.instantiate() as InteractionMenu
+	if menu == null: return null
+
+	get_ui_root().add_child(menu)
+	
+	await menu.initialize(interactions)
+	
+	var screen_position: Vector2 = get_viewport().get_canvas_transform() * position
+	menu.global_position = screen_position - menu.size / 2.0
+	
+	return menu
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
