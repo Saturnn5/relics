@@ -12,8 +12,6 @@ func _ready() -> void:
 	_setup_ui()
 
 	_spawn_test_items()
-
-	#_spawn_shop_interactable()
 	
 	_spawn_merchant_npc()
 
@@ -98,36 +96,6 @@ func _spawn_test_items() -> void:
 	# add relic tag
 	pickup3.item.tags |= 2
 	pickup3.item.max_stack = 16
-
-func _spawn_shop_interactable() -> void:
-	var size: int = 5
-	var initial_items: Array[ItemData] = [
-		preload("res://data/items/scrap/scrap_basic.tres"),
-		preload("res://data/items/scrap/scrap_basic_2.tres"),
-		preload("res://data/items/scrap/scrap_basic_3.tres"),
-		preload("res://data/items/relics/relic1.tres"),
-		preload("res://data/items/scrap/scrap_basic_3.tres"),
-		]
-	var item_quantities: Array[int] = [
-		10,
-		10,
-		1,
-		1,
-		1
-	]
-	var custom_prices: Array[int] = [
-		1,
-		1,
-		1,
-		1,
-		1
-	]
-	var shop: ShopInteractable = preload("res://scripts/interaction/shop_interactable/shop_interactable.tscn").instantiate()
-	
-	shop.global_position = Vector2(100, 100)
-	world.add_child(shop)
-
-	shop.initialize(size, initial_items, item_quantities, custom_prices)
 
 func _spawn_merchant_npc() -> void:
 	var npc: NPC = preload("res://scripts/entities/NPCs/NPC/npc.tscn").instantiate()
