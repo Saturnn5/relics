@@ -10,6 +10,8 @@ var active: bool = false
 
 var ui_root: Control
 
+var input_layer: InputLayerEntry
+
 func start_drag(
 		p_item: ItemData,
 		p_quantity: int,
@@ -33,7 +35,10 @@ func start_drag(
 
 	ui_root.add_child(icon)
 
-	InputManager.set_input_layer(InputManager.Layer.INVENTORY)
+	input_layer = InputManager.push_layer(
+			InputManager.InputLayer.INVENTORY,
+			self
+	)
 
 func clear() -> void:
 	active = false
@@ -46,7 +51,7 @@ func clear() -> void:
 		icon.queue_free()
 		icon = null
 
-	InputManager.set_input_layer(InputManager.Layer.GAMEPLAY)
+	InputManager.remove_layer(input_layer)
 
 func _process(_delta: float) -> void:
 	if active and icon:

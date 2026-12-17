@@ -7,6 +7,8 @@ var interact_radius: float = 12.0
 var active_menu: InteractionMenu
 var interacting_entity: Entity
 
+var input_layer: InputLayerEntry
+
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
 func _ready() -> void:
@@ -47,7 +49,10 @@ func open_interaction_menu(
 	active_menu.interaction_selected.connect(_on_interaction_selected)
 	active_menu.menu_closed.connect(_on_menu_closed)
 
-	InputManager.set_input_layer(InputManager.Layer.INTERACTION_MENU)
+	input_layer = InputManager.push_layer(
+			InputManager.InputLayer.INTERACTION_MENU,
+			self
+	)
 
 func update_menu_position() -> void:
 	if active_menu == null:
@@ -66,7 +71,10 @@ func close_interaction_menu() -> void:
 	interacting_entity.get_interaction_component().end_menu_interaction(self)
 	interacting_entity = null
 
-	InputManager.set_input_layer(InputManager.Layer.GAMEPLAY)
+	if input_layer == null: return
+	
+	InputManager.remove_layer(input_layer)
+	input_layer = null
 
 func _on_interaction_selected(interaction: Interaction) -> void:
 	interaction.execute(interacting_entity, get_parent() as Entity)

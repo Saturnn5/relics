@@ -15,7 +15,7 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if InputManager.current_layer != InputManager.Layer.GAMEPLAY:
+	if not InputManager.is_layer_active(InputManager.InputLayer.GAMEPLAY):
 		return
 
 	if event.is_action_pressed("lmb"):
