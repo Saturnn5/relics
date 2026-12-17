@@ -1,12 +1,15 @@
 class_name PlayerControllerComponent extends ControllerComponent
 
 func _process(_delta: float) -> void:
-	action_buffer.move_direction = Input.get_vector(
-			"move left",
-			"move right",
-			"move up",
-			"move down"
-	)
+	if InputManager.can_process_input(InputManager.InputGroup.MOVEMENT):
+		action_buffer.move_direction = Input.get_vector(
+				"move left",
+				"move right",
+				"move up",
+				"move down"
+		)
+	else:
+		action_buffer.move_direction = Vector2.ZERO
 
 	action_buffer.aim_direction = (
 			get_viewport().get_mouse_position()
