@@ -1,16 +1,5 @@
 extends Node
 
-enum InputLayer {
-	GAMEPLAY,
-	# used when a ui panel is open
-	UI,
-	# used when drag manager is currently holding an item
-	INVENTORY,
-	# used for the interaction menu
-	INTERACTION_MENU,
-	BLOCKED
-}
-
 enum InputGroup {
 	MOVEMENT,
 	COMBAT,
@@ -24,7 +13,6 @@ var _gameplay_entry: InputLayerEntry
 
 func _ready() -> void:
 	_gameplay_entry = push_layer(
-			InputLayer.GAMEPLAY,
 			self
 	)
 	
@@ -36,10 +24,9 @@ func _ready() -> void:
 	]
 
 func push_layer(
-		layer: InputLayer,
 		p_owner: Object
 ) -> InputLayerEntry:
-	var entry: InputLayerEntry = InputLayerEntry.new(layer, p_owner)
+	var entry: InputLayerEntry = InputLayerEntry.new(p_owner)
 	layer_stack.append(entry)
 	
 	return entry
@@ -68,6 +55,3 @@ func can_process_input(group: InputGroup) -> bool:
 			return false
 	
 	return false
-
-func _process(_delta: float) -> void:
-	print(layer_stack.back().layer)

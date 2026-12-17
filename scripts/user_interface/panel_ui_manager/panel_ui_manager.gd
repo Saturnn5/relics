@@ -182,10 +182,7 @@ func swap_windows(col_a: Column, col_b: Column) -> void:
 	update_input_layer()
 
 func add_input_layer() -> void:
-	input_entry = InputManager.push_layer(
-			InputManager.InputLayer.UI,
-			self
-	)
+	input_entry = InputManager.push_layer(self)
 
 	input_entry.allowed_groups = [
 		InputManager.InputGroup.MOVEMENT,
