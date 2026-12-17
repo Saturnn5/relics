@@ -2,6 +2,8 @@ class_name StateMachine extends Node
 
 @export var starting_state: StateType.Type = StateType.Type.IDLE
 
+signal on_state_changed(State)
+
 var states: Dictionary = {}
 var current_state: State
 var action_priority: Dictionary = {
@@ -12,9 +14,15 @@ var action_priority: Dictionary = {
 
 @onready var action_buffer: ActionBufferComponent = $"../ActionBufferComponent" if $"..".has_node(
 		"ActionBufferComponent") else null
+@onready var input_controller: StateMachineInputController = $"StateMachineInputController" if has_node(
+		"StateMachineInputController") else null
 
 func _ready() -> void:
 	_collect_states()
+	# if this is true, we know it's attached to the player
+	if input_controller != null:
+		input_controller.initialize(self)
+		
 	initialize(starting_state)
 
 func _collect_states() -> void:
@@ -32,6 +40,7 @@ func initialize(start_state_type: int) -> void:
 
 	current_state = start_state
 	current_state.enter()
+	on_state_changed.emit(current_state)
 
 func _process(delta: float) -> void:
 	var next_type: int = current_state.process(delta)
@@ -69,3 +78,4 @@ func switch_state(next_type: int) -> void:
 	current_state.exit()
 	current_state = next_state
 	current_state.enter()
+	on_state_changed.emit(current_state)

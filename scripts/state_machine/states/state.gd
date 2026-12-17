@@ -2,6 +2,10 @@ class_name State extends Node
 
 var state_type: StateType.Type
 
+var allowed_input_groups: Array[InputManager.InputGroup] = []
+var consumed_input_groups: Array[InputManager.InputGroup] = []
+var blocks_lower_layers: bool = false
+
 @onready var action_buffer: ActionBufferComponent = $"../../ActionBufferComponent" if $"../..".has_node(
 		"ActionBufferComponent") else null
 
@@ -24,4 +28,12 @@ func process(_delta: float) -> int:
 # Physics process update in current state
 func physics(_delta: float) -> int:
 	return StateType.Type.NULL
+
+# Returns true if the state has input restrictions
+func has_input_restrictions() -> bool:
+	return (
+		not allowed_input_groups.is_empty()
+		or not consumed_input_groups.is_empty()
+		or blocks_lower_layers
+	)	
 
