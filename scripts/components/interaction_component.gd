@@ -25,7 +25,7 @@ func _process(_delta: float) -> void:
 	if target:
 		if target.global_position.distance_squared_to(owner.global_position) \
 				> interaction_range * interaction_range:
-			end_menu_interaction(target)
+			if target is InteractableComponent: end_menu_interaction(target)
 			target = null
 
 func check_interact() -> void:

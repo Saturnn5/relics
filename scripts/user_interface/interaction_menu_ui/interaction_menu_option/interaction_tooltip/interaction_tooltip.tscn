@@ -6,6 +6,7 @@
 [node name="InteractionTooltip" type="PanelContainer" unique_id=1499892182]
 offset_right = 5.0
 offset_bottom = 17.0
+mouse_filter = 2
 script = ExtResource("1_pndbj")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=754107071]

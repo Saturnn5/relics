@@ -4,7 +4,6 @@ class_name InteractionMenu extends Control
 
 @export var radius: float = 50.0
 @export var arc_angle: float = 120.0
-@export var DEAD_ZONE: float = 12.0
 
 signal interaction_selected(interaction: Interaction)
 signal menu_closed
@@ -102,10 +101,6 @@ func update_selection(mouse_position: Vector2) -> void:
 	var closest_option: InteractionMenuOption = null
 	var closest_distance: float = -1.0
 	
-	if direction.length() < DEAD_ZONE:
-		set_selected_option(null)
-		return
-	
 	for option: InteractionMenuOption in options:
 		var option_direction: Vector2 = option.position + option.size / 2.0 - size / 2.0
 
@@ -123,7 +118,9 @@ func get_selected_interaction() -> Interaction:
 	return selected_option.get_interaction()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") or event.is_action_pressed("lmb"):
+	if InputManager.current_layer != InputManager.Layer.INTERACTION_MENU: return
+	
+	if event.is_action_pressed("lmb"):
 		if selected_option != null:
 			interaction_selected.emit(selected_option.interaction)
 
@@ -132,4 +129,3 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ui cancel"):
 		menu_closed.emit()
 		get_viewport().set_input_as_handled()
-	

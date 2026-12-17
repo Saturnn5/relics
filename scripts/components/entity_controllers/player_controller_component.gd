@@ -21,8 +21,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("lmb"):
 		action_buffer.push(Action.Type.ATTACK)
 
-	if event.is_action_pressed("dash"):
+	elif event.is_action_pressed("dash"):
 		action_buffer.push(Action.Type.DASH)
 
-	if event.is_action_pressed('interact'):
+	elif event.is_action_pressed('interact'):
 		action_buffer.push(Action.Type.INTERACT)

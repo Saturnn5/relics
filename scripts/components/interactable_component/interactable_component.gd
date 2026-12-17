@@ -47,6 +47,8 @@ func open_interaction_menu(
 	active_menu.interaction_selected.connect(_on_interaction_selected)
 	active_menu.menu_closed.connect(_on_menu_closed)
 
+	InputManager.set_input_layer(InputManager.Layer.INTERACTION_MENU)
+
 func update_menu_position() -> void:
 	if active_menu == null:
 		return
@@ -63,6 +65,8 @@ func close_interaction_menu() -> void:
 	
 	interacting_entity.get_interaction_component().end_menu_interaction(self)
 	interacting_entity = null
+
+	InputManager.set_input_layer(InputManager.Layer.GAMEPLAY)
 
 func _on_interaction_selected(interaction: Interaction) -> void:
 	interaction.execute(interacting_entity, get_parent() as Entity)

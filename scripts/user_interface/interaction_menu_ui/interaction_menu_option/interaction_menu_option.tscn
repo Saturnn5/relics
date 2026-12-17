@@ -13,6 +13,7 @@ offset_right = -300.0
 offset_bottom = -220.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_on1pa")
 
 [node name="Panel" type="Panel" parent="." unique_id=1384897002]
@@ -20,6 +21,7 @@ custom_minimum_size = Vector2(20, 20)
 layout_mode = 0
 offset_right = 20.0
 offset_bottom = 20.0
+mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1933008511]
 layout_mode = 0
@@ -29,5 +31,6 @@ offset_right = 18.0
 offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("2_602j4")
 expand_mode = 1
