@@ -35,12 +35,11 @@ func move(direction: Vector2, delta: float) -> void:
 	if ! movement_enabled:
 		return
 
-	has_input = direction != Vector2.ZERO
 	var target_velocity: Vector2 = direction * move_speed
 
 	velocity = velocity.lerp(
 			target_velocity,
-			acceleration * delta
+			clamp(acceleration * delta, 0.0, 1.0)
 	)
 
 func update(delta: float) -> void:
@@ -176,9 +175,12 @@ func end_dashing() -> void:
 	is_dashing = false
 	enable_movement()
 
+func set_has_input(direction: Vector2) -> void:
+	has_input = direction != Vector2.ZERO
+
 func _on_stats_refreshed() -> void:
 	move_speed = stats_component.get_movement_speed()
 	dash_distance = stats_component.get_dash_distance()
 	dash_speed = stats_component.get_dash_speed()
-	dash_duration = 0.5 / dash_speed
+	dash_duration = 0.5 / maxf(dash_speed, 0.001)
 	dash_cooldown = stats_component.get_dash_cooldown()

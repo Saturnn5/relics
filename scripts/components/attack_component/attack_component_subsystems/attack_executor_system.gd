@@ -14,8 +14,9 @@ func execute_action(
 		action: AttackAction,
 		context: AttackContextData
 ) -> void:
-	if action.dash:
-		if action.dash.lock_movement:
+	# lock movement
+	var locked_movement: bool = (action.dash != null and action.dash.lock_movement)
+	if locked_movement:
 			movement_component.disable_movement()
 
 	# foreswing dash check
@@ -43,8 +44,9 @@ func execute_action(
 	try_dash(action, context, AttackDashData.DashPhase.BACKSWING)
 
 	await get_tree().create_timer(action.timing.backswing).timeout
-
-	movement_component.enable_movement()
+	# unlock movement
+	if locked_movement:
+		movement_component.enable_movement()
 
 func try_dash(
 		action: AttackAction,

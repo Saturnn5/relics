@@ -6,8 +6,12 @@ func _ready() -> void:
 	state_type = StateType.Type.WALK
 
 func process(_delta: float) -> int:
-	if action_buffer.move_direction == Vector2.ZERO:
+	var direction: Vector2 = action_buffer.move_direction
+	
+	movement_component.set_has_input(direction)
+	
+	if direction == Vector2.ZERO:
 		return StateType.Type.IDLE
 
-	movement_component.move(action_buffer.move_direction, _delta)
+	movement_component.move(direction, _delta)
 	return StateType.Type.NULL
