@@ -7,6 +7,8 @@ class_name UIManager extends CanvasLayer
 var inventory_component: InventoryComponent
 var economy_component: EconomyComponent
 
+var input_entry: InputLayerEntry
+
 @onready var root: Control = $Root
 @onready var hud_ui: HUD = $Root/Hud
 @onready var panel_ui: PanelUIManager = $Root/PanelUIManager

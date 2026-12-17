@@ -14,12 +14,14 @@ enum Panel_Positions {
 	RIGHT
 }
 
+var columns: Array[Control] = []
+var active_windows: Array[UIWindow] = [null, null, null]
+
+var input_entry: InputLayerEntry
+
 @onready var left_col: Control = $ColumnContainer/Left
 @onready var middle_col: Control = $ColumnContainer/Middle
 @onready var right_col: Control = $ColumnContainer/Right
-
-var columns: Array[Control] = []
-var active_windows: Array[UIWindow] = [null, null, null]
 
 func _ready() -> void:
 	columns.append(left_col)
@@ -50,6 +52,8 @@ func open_window(
 	window.initialize(self, slot, inv_comp)
 	window.on_window_opened()
 
+	update_input_layer()
+
 	return window
 
 func open_shop_window(
@@ -77,6 +81,8 @@ func open_shop_window(
 
 	window.initialize(self, slot,null, shop_inventory, buyer_economy, shop_economy)
 	window.on_window_opened()
+
+	update_input_layer()
 
 	return window
 
@@ -114,6 +120,8 @@ func close_window_by_col(column: Column) -> void:
 		window.close()
 
 	active_windows[column] = null
+	
+	update_input_layer()
 
 func close_window_by_ref(window: UIWindow):
 	for i in active_windows.size():
@@ -123,6 +131,8 @@ func close_window_by_ref(window: UIWindow):
 				active_windows[i].close()
 
 			active_windows[i] = null
+	
+	update_input_layer()
 
 
 func clear_column(column: Column) -> void:
@@ -168,3 +178,32 @@ func swap_windows(col_a: Column, col_b: Column) -> void:
 		columns[col_a].add_child(win_b)
 		win_b.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		win_b.on_column_changed(col_a)
+	
+	update_input_layer()
+
+func add_input_layer() -> void:
+	input_entry = InputManager.push_layer(
+			InputManager.InputLayer.UI,
+			self
+	)
+
+	input_entry.allowed_groups = [
+		InputManager.InputGroup.MOVEMENT,
+		InputManager.InputGroup.UI
+	]
+
+	input_entry.consumed_groups = [
+		InputManager.InputGroup.COMBAT,
+		InputManager.InputGroup.INTERACTION
+	]
+
+func update_input_layer() -> void:
+	var middle_window: UIWindow = active_windows[Column.MIDDLE]
+	
+	if is_instance_valid(middle_window):
+		if input_entry != null: return
+		
+		add_input_layer()
+	elif input_entry != null:
+		InputManager.remove_layer(input_entry)
+		input_entry = null

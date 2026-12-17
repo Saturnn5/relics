@@ -118,7 +118,10 @@ func get_selected_interaction() -> Interaction:
 	return selected_option.get_interaction()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not InputManager.is_layer_active(InputManager.InputLayer.INTERACTION_MENU): return
+	if not InputManager.can_process_input(
+			InputManager.InputGroup.UI
+	):
+		return
 	
 	if event.is_action_pressed("lmb"):
 		if selected_option != null:

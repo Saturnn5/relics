@@ -15,14 +15,20 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not InputManager.is_layer_active(InputManager.InputLayer.GAMEPLAY):
-		return
-
 	if event.is_action_pressed("lmb"):
-		action_buffer.push(Action.Type.ATTACK)
+		if InputManager.can_process_input(
+				InputManager.InputGroup.COMBAT
+		):
+			action_buffer.push(Action.Type.ATTACK)
 
 	elif event.is_action_pressed("dash"):
-		action_buffer.push(Action.Type.DASH)
+		if InputManager.can_process_input(
+				InputManager.InputGroup.MOVEMENT
+		):
+			action_buffer.push(Action.Type.DASH)
 
 	elif event.is_action_pressed('interact'):
-		action_buffer.push(Action.Type.INTERACT)
+		if InputManager.can_process_input(
+				InputManager.InputGroup.INTERACTION
+		):
+			action_buffer.push(Action.Type.INTERACT)

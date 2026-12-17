@@ -10,7 +10,7 @@ var active: bool = false
 
 var ui_root: Control
 
-var input_layer: InputLayerEntry
+var input_entry: InputLayerEntry
 
 func start_drag(
 		p_item: ItemData,
@@ -35,10 +35,23 @@ func start_drag(
 
 	ui_root.add_child(icon)
 
-	input_layer = InputManager.push_layer(
+	add_input_layer()
+
+func add_input_layer() -> void:
+	input_entry = InputManager.push_layer(
 			InputManager.InputLayer.INVENTORY,
 			self
 	)
+
+	input_entry.allowed_groups = [
+		InputManager.InputGroup.MOVEMENT,
+		InputManager.InputGroup.UI,
+		]
+
+	input_entry.consumed_groups = [
+		InputManager.InputGroup.COMBAT,
+		InputManager.InputGroup.INTERACTION
+	]
 
 func clear() -> void:
 	active = false
@@ -51,7 +64,8 @@ func clear() -> void:
 		icon.queue_free()
 		icon = null
 
-	InputManager.remove_layer(input_layer)
+	InputManager.remove_layer(input_entry)
+	input_entry = null
 
 func _process(_delta: float) -> void:
 	if active and icon:
@@ -88,7 +102,6 @@ func drop_to_world(pos: Vector2) -> bool:
 	return true
 
 func cancel_or_keep() -> void:
-	# If item was never actually moved out safely, restore it
 	if from_inventory == null:
 		return
 
