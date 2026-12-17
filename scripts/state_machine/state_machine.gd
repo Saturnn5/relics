@@ -56,12 +56,6 @@ func _physics_process(delta: float) -> void:
 
 	current_state.physics(delta)
 
-func _input(event: InputEvent) -> void:
-	if current_state == null:
-		return
-
-	current_state.handle_input(event)
-
 func switch_state(next_type: int) -> void:
 	if not states.has(next_type):
 		push_warning("State not found: %s" % next_type)

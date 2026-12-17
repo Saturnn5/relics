@@ -21,11 +21,7 @@ func exit() -> void:
 func process(_delta: float) -> int:
 	return StateType.Type.NULL
 
-# Phsics process update in current state
+# Physics process update in current state
 func physics(_delta: float) -> int:
-	return StateType.Type.NULL
-
-# Input events in current state 
-func handle_input(_event: InputEvent) -> int:
 	return StateType.Type.NULL
 
