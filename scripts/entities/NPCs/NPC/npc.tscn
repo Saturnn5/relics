@@ -23,6 +23,8 @@
 [ext_resource type="Texture2D" uid="uid://du6nu2wrgwhx" path="res://data/sprites/coin.png" id="17_jjkjd"]
 [ext_resource type="Script" uid="uid://yios038yyyhj" path="res://scripts/interaction/interactions/shop_interaction.gd" id="17_krwqq"]
 [ext_resource type="Texture2D" uid="uid://c4ykc7ybh3qc8" path="res://data/sprites/skull.png" id="19_krwqq"]
+[ext_resource type="Texture2D" uid="uid://cwex1h2acwut4" path="res://data/sprites/book.png" id="20_ddxid"]
+[ext_resource type="Texture2D" uid="uid://h00tsgyafwye" path="res://data/sprites/bracelet.png" id="21_47en2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
 size = Vector2(8, 8)
@@ -37,6 +39,18 @@ metadata/_custom_type_script = "uid://yios038yyyhj"
 script = ExtResource("17_krwqq")
 display_name = "Shop2"
 icon = ExtResource("19_krwqq")
+metadata/_custom_type_script = "uid://yios038yyyhj"
+
+[sub_resource type="Resource" id="Resource_pndbj"]
+script = ExtResource("17_krwqq")
+display_name = "Shop3"
+icon = ExtResource("20_ddxid")
+metadata/_custom_type_script = "uid://yios038yyyhj"
+
+[sub_resource type="Resource" id="Resource_4g41a"]
+script = ExtResource("17_krwqq")
+display_name = "shop4"
+icon = ExtResource("21_47en2")
 metadata/_custom_type_script = "uid://yios038yyyhj"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pidip"]
@@ -93,7 +107,7 @@ metadata/_custom_type_script = "uid://dex2djax7ih00"
 
 [node name="InteractableComponent" parent="." unique_id=1882238488 instance=ExtResource("15_w0lia")]
 position = Vector2(0, 4)
-interactions = Array[ExtResource("16_f1dn0")]([SubResource("Resource_qdfb5"), SubResource("Resource_krwqq")])
+interactions = Array[ExtResource("16_f1dn0")]([SubResource("Resource_qdfb5"), SubResource("Resource_krwqq"), SubResource("Resource_pndbj"), SubResource("Resource_4g41a")])
 
 [node name="HurtBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("13_vcc4e")]
 scale = Vector2(0.99999994, 0.99999994)

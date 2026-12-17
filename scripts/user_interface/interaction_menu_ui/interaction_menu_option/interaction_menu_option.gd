@@ -42,17 +42,41 @@ func set_selected(in_selected: bool) -> void:
 func show_tooltip() -> void:
 	# clears any previously active tooltip
 	if active_tooltip: hide_tooltip()
-	
+		
 	active_tooltip = tooltip_scene.instantiate()
+	active_tooltip.hide()
 	add_child(active_tooltip)
 	
-	active_tooltip.position.y = active_tooltip.position.y + size.y + 1
-	
 	active_tooltip.initialize(interaction.display_name)
+
+	await get_tree().process_frame
+
+	#active_tooltip.position.y = active_tooltip.position.y + size.y + 1
+	position_tooltip(active_tooltip)
+	active_tooltip.show()
 
 func hide_tooltip() -> void:
 	if active_tooltip == null: return
 	
 	active_tooltip.queue_free()
 	active_tooltip = null
-	
+
+func position_tooltip(tooltip: InteractionTooltip) -> void:
+	var menu: InteractionMenu = get_parent().get_parent() as InteractionMenu
+
+	var option_center: Vector2 = size / 2.0
+	var menu_center: Vector2 = menu.size / 2.0
+
+	var direction: Vector2 = global_position + option_center - menu.global_position - menu_center
+
+	var gap: float = 3.0
+	var offset: Vector2 = Vector2.ZERO
+
+	if abs(direction.x) > abs(direction.y):
+		offset.x = (icon_texture.size.x + tooltip.size.x) / 2.0 + gap
+		offset.x *= sign(direction.x)
+	else:
+		offset.y = (icon_texture.size.y + tooltip.size.y) / 2.0 + gap
+		offset.y *= sign(direction.y)
+
+	tooltip.position = size / 2.0 + offset - tooltip.size / 2.0

@@ -2,7 +2,7 @@ class_name InteractionMenu extends Control
 
 @export var option_scene: PackedScene = preload("res://scripts/user_interface/interaction_menu_ui/interaction_menu_option/interaction_menu_option.tscn")
 
-@export var radius: float = 32.0
+@export var radius: float = 50.0
 @export var arc_angle: float = 120.0
 @export var DEAD_ZONE: float = 12.0
 
@@ -73,6 +73,7 @@ func position_options() -> void:
 
 	for option: InteractionMenuOption in options:
 		option.position -= min_position
+		option.position.y -= option.size.y
 
 func populate_menu() -> void:
 	clear_menu()

@@ -6,4 +6,5 @@ func initialize(
 		in_text: String
 ) -> void:
 	title.text = in_text
-	pass
+	await get_tree().process_frame
+	reset_size()
