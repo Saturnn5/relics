@@ -17,7 +17,7 @@ enum Panel_Positions {
 var columns: Array[Control] = []
 var active_windows: Array[UIWindow] = [null, null, null]
 
-var input_entry: InputLayerEntry
+var middle_column_input_layer: InputLayerEntry
 
 @onready var left_col: Control = $ColumnContainer/Left
 @onready var middle_col: Control = $ColumnContainer/Middle
@@ -93,20 +93,26 @@ func get_slot(
 	if preferred_slot == Panel_Positions.LEFT:
 		for i in active_windows.size():
 			if active_windows[i] == null:
+				# skip middle col when interactive ui is present
+				if i == 1 and UiManager.is_interactive_ui_present(): continue
 				return i as Column
 	# for right preference, open in rightmost slot
 	elif preferred_slot == Panel_Positions.RIGHT:
 		for i in active_windows.size():
+			# skip middle col when interactive ui is present
+			if i == 1 and UiManager.is_interactive_ui_present(): continue			
 			# iterate backwards
 			if active_windows[2 - i] == null:
 				return (2 - i) as Column
 	# for middle or default/no preference, check middle -> right -> left
 	elif preferred_slot == Panel_Positions.MIDDLE || preferred_slot == Panel_Positions.DEFAULT:
 		for i in active_windows.size():
+			# skip middle col when interactive ui is present
+			if i == 1 and UiManager.is_interactive_ui_present(): continue
 			# 0 -> 1, 1 -> 2, 2 -> 0
 			if active_windows[(i + 1) % 3] == null:
 				return ((i + 1) % 3) as Column
-	# fallback; when all columns are full, return right
+	# fallback; when all columns are invalid, return right
 	return Column.RIGHT
 
 func close_window_by_col(column: Column) -> void:
@@ -181,26 +187,28 @@ func swap_windows(col_a: Column, col_b: Column) -> void:
 	
 	update_input_layer()
 
-func add_input_layer() -> void:
-	input_entry = InputManager.push_layer(self)
+func add_input_layer() -> InputLayerEntry:
+	var entry: InputLayerEntry = InputManager.push_layer(self)
 
-	input_entry.allowed_groups = [
+	entry.allowed_groups = [
 		InputManager.InputGroup.MOVEMENT,
 		InputManager.InputGroup.UI
 	]
 
-	input_entry.consumed_groups = [
+	entry.consumed_groups = [
 		InputManager.InputGroup.COMBAT,
 		InputManager.InputGroup.INTERACTION
 	]
+	
+	return entry
 
 func update_input_layer() -> void:
 	var middle_window: UIWindow = active_windows[Column.MIDDLE]
 	
 	if is_instance_valid(middle_window):
-		if input_entry != null: return
+		if middle_column_input_layer != null: return
 		
-		add_input_layer()
-	elif input_entry != null:
-		InputManager.remove_layer(input_entry)
-		input_entry = null
+		middle_column_input_layer = add_input_layer()
+	elif middle_column_input_layer != null:
+		InputManager.remove_layer(middle_column_input_layer)
+		middle_column_input_layer = null

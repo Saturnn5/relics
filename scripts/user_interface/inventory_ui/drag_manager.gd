@@ -10,7 +10,7 @@ var active: bool = false
 
 var ui_root: Control
 
-var input_entry: InputLayerEntry
+var input_layer: InputLayerEntry
 
 func start_drag(
 		p_item: ItemData,
@@ -35,20 +35,22 @@ func start_drag(
 
 	ui_root.add_child(icon)
 
-	add_input_layer()
+	input_layer = add_input_layer()
 
-func add_input_layer() -> void:
-	input_entry = InputManager.push_layer(self)
+func add_input_layer() -> InputLayerEntry:
+	var entry: InputLayerEntry = InputManager.push_layer(self)
 
-	input_entry.allowed_groups = [
+	entry.allowed_groups = [
 		InputManager.InputGroup.MOVEMENT,
 		InputManager.InputGroup.UI,
 		]
 
-	input_entry.consumed_groups = [
+	entry.consumed_groups = [
 		InputManager.InputGroup.COMBAT,
 		InputManager.InputGroup.INTERACTION
 	]
+	
+	return entry
 
 func clear() -> void:
 	active = false
@@ -61,8 +63,8 @@ func clear() -> void:
 		icon.queue_free()
 		icon = null
 
-	InputManager.remove_layer(input_entry)
-	input_entry = null
+	InputManager.remove_layer(input_layer)
+	input_layer = null
 
 func _process(_delta: float) -> void:
 	if active and icon:

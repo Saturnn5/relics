@@ -7,7 +7,8 @@ class_name UIManager extends CanvasLayer
 var inventory_component: InventoryComponent
 var economy_component: EconomyComponent
 
-var input_entry: InputLayerEntry
+var active_interaction_menu: InteractionMenu = null
+var interaction_menu_input_layer: InputLayerEntry
 
 @onready var root: Control = $Root
 @onready var hud_ui: HUD = $Root/Hud
@@ -53,7 +54,22 @@ func close_window(
 ) -> void:
 	panel_ui.close_window_by_ref(window)
 
-func make_interaction_menu(
+func add_interaction_menu_input_layer() -> InputLayerEntry:
+	var entry: InputLayerEntry = InputManager.push_layer(self)
+
+	entry.allowed_groups = [
+		InputManager.InputGroup.MOVEMENT,
+		InputManager.InputGroup.UI
+	]
+
+	entry.consumed_groups = [
+		InputManager.InputGroup.COMBAT,
+		InputManager.InputGroup.INTERACTION
+	]
+	
+	return entry
+
+func open_interaction_menu(
 		interactions: Array[Interaction],
 		position: Vector2
 ) -> InteractionMenu:
@@ -67,10 +83,27 @@ func make_interaction_menu(
 	var screen_position: Vector2 = get_viewport().get_canvas_transform() * position
 	menu.global_position = screen_position - menu.size / 2.0
 	
+	
+	active_interaction_menu = menu
+	interaction_menu_input_layer = add_interaction_menu_input_layer()
+	
 	return menu
+
+func close_interaction_menu() -> void:
+	if active_interaction_menu != null:	
+		active_interaction_menu.queue_free()
+		active_interaction_menu = null
+	
+	InputManager.remove_layer(interaction_menu_input_layer)
+	if interaction_menu_input_layer != null: interaction_menu_input_layer = null
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
 		open_inventory()
 
 func get_ui_root() -> Control: return root
+
+# returns true if an interactive ui element is present
+# used by panel manager to block opening panels on top of interactive ui
+func is_interactive_ui_present() -> bool:
+	return is_instance_valid(active_interaction_menu)
