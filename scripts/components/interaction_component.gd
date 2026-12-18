@@ -2,18 +2,18 @@ class_name InteractionComponent extends Node
 
 @export var interact_area: Area2D
 
-var target: Interactable = null
 var interacting: bool = false
-var menu_target: InteractableComponent = null
+var reserved_targets: Array[InteractableComponent] = []
 
 var interaction_range: float
 var interaction_speed: float
 
 @onready var collision_shape: CollisionShape2D = interact_area.get_node("CollisionShape2D")
 
-@onready var action_buffer: ActionBufferComponent = $"../ActionBufferComponent" if $"..".has_node(
+@onready var owner_entity: Entity = $".."
+@onready var action_buffer: ActionBufferComponent = $"../ActionBufferComponent" if owner_entity.has_node(
 		"ActionBufferComponent") else null
-@onready var stats_component: StatsComponent = $"..".get_stats_component()
+@onready var stats_component: StatsComponent = owner_entity.get_stats_component()
 
 func _ready() -> void:
 	await get_tree().process_frame
@@ -21,34 +21,55 @@ func _ready() -> void:
 	_on_stats_refreshed()
 
 func _process(_delta: float) -> void:
-	# ensure target remains in range
-	if target:
+	# ensure target(s) remains in range
+	for target in reserved_targets:
 		if target.global_position.distance_squared_to(owner.global_position) \
-				> interaction_range * interaction_range:
-			if target is InteractableComponent: end_menu_interaction(target)
-			target = null
+					> interaction_range * interaction_range:
+			end_interaction(target)
+			break
+
+func find_closest_target() -> Interactable:
+	var closest_target: Interactable = null
+	var closest_distance: float = INF
+
+	for area in interact_area.get_overlapping_areas():
+		if area is not Interactable: continue
+		
+		var distance: float = area.global_position.distance_squared_to(
+				owner_entity.global_position)
+		
+		if distance < closest_distance:
+			closest_distance = distance
+			closest_target = area
+	
+	return closest_target
 
 func check_interact() -> void:
-	if interacting or menu_target: return
+	if interacting: return
 	interacting = true
+	
+	var target: Interactable = null
 
-	var overlaps: Array[Area2D] = interact_area.get_overlapping_areas()
-	target = null
+	target = find_closest_target()
+	
+	if target == null:
+		interacting = false
+		return
+	
+	if not target.try_reserve(owner_entity):
+		interacting = false
+		return
+	
+	reserved_targets.append(target)
+	# /5 for debugging
+	await get_tree().create_timer(interaction_speed / 5).timeout
 
-	for area in overlaps:
-		if area is Interactable:
-			if target == null:
-				target = area
-			elif area.global_position.distance_squared_to(owner.global_position) \
-					< target.global_position.distance_squared_to(owner.global_position):
-				target = area
-
-	if target:
-		# /5 for debugging
-		await get_tree().create_timer(interaction_speed / 5).timeout
+	if is_instance_valid(target):
 		# after waiting, check if the interactable is still in range
 		if interact_area.get_overlapping_areas().has(target):
 			target.interact(owner)
+		else:
+			end_interaction(target)
 
 	interacting = false
 
@@ -58,16 +79,15 @@ func _on_stats_refreshed() -> void:
 
 	collision_shape.shape.radius = interaction_range
 
-func begin_menu_interaction(in_target: InteractableComponent) -> bool:
-	if menu_target != null:
-		return false
-
-	menu_target = in_target
+func begin_interaction(in_target: Interactable) -> bool:
+	# if in_target hasn't been reserved by check_interact, return false
+	if not reserved_targets.has(in_target): return false
+	
+	reserved_targets.append(in_target)
 	return true
 
+func end_interaction(in_target: Interactable) -> void:
+	if not reserved_targets.has(in_target): return
 
-func end_menu_interaction(in_target: InteractableComponent) -> void:
-	if menu_target != in_target:
-		return
-
-	menu_target = null
+	in_target.release(owner_entity)
+	reserved_targets.erase(in_target)

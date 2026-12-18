@@ -46,6 +46,10 @@ debug_color = Color(0.65882355, 0.003921569, 0.9882353, 0.41960785)
 [node name="StateMachine" type="Node" parent="." unique_id=1187794442]
 script = ExtResource("3_3wlsy")
 
+[node name="StateMachineInputController" type="Node" parent="StateMachine" unique_id=1585154940]
+script = ExtResource("9_2bw0v")
+metadata/_custom_type_script = "uid://dvtms735mhwbf"
+
 [node name="Idle" type="Node" parent="StateMachine" unique_id=580192971]
 script = ExtResource("4_b2kln")
 
@@ -60,10 +64,6 @@ script = ExtResource("7_eyb6c")
 
 [node name="Interact" type="Node" parent="StateMachine" unique_id=1576947800]
 script = ExtResource("8_b2kln")
-
-[node name="StateMachineInputController" type="Node" parent="StateMachine" unique_id=1585154940]
-script = ExtResource("9_2bw0v")
-metadata/_custom_type_script = "uid://dvtms735mhwbf"
 
 [node name="AttackComponent" parent="." unique_id=586112353 instance=ExtResource("8_221hk")]
 

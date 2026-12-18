@@ -38,7 +38,7 @@ func open_interaction_menu(
 		available_interactions: Array[Interaction]
 ) -> void:
 	var player_interaction: InteractionComponent = entity.get_interaction_component()
-	if not player_interaction.begin_menu_interaction(self): return
+	if not player_interaction.begin_interaction(self):	return
 	
 	interacting_entity = entity
 
@@ -61,7 +61,7 @@ func close_interaction_menu() -> void:
 	UiManager.close_interaction_menu()
 	active_menu = null
 	
-	interacting_entity.get_interaction_component().end_menu_interaction(self)
+	interacting_entity.get_interaction_component().end_interaction(self)
 	interacting_entity = null
 	
 func _on_interaction_selected(interaction: Interaction) -> void:
@@ -81,5 +81,18 @@ func interact(entity: Entity) -> void:
 		return
 	
 	open_interaction_menu(entity, available_interactions)
+
+func try_reserve(entity: Entity) -> bool:
+	if interacting_entity != null or entity == null: return false
+
+	interacting_entity = entity
+	return true
+
+func release(entity: Entity) -> void:
+	if interacting_entity != entity: return
+
+	close_interaction_menu()
+	
+	interacting_entity = null
 
 	

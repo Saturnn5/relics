@@ -36,7 +36,7 @@ func spawn_item_pickup(
 		quantity: int,
 		position: Vector2
 ) -> ItemPickup:
-	var pickup: ItemPickup = preload("res://scripts/interaction/pickups/item_pickup.tscn").instantiate()
+	var pickup: ItemPickup = preload("res://scripts/interaction/interactables/pickups/item_pickup.tscn").instantiate()
 	pickup.global_position = position
 	world.add_child(pickup)
 	pickup.initialize(item, quantity)
