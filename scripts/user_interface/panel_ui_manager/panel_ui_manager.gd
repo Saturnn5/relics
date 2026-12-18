@@ -7,7 +7,7 @@ enum Column {
 	RIGHT
 }
 
-enum Panel_Positions {
+enum PanelPosition {
 	DEFAULT,
 	LEFT,
 	MIDDLE,
@@ -30,74 +30,88 @@ func _ready() -> void:
 
 func open_window(
 		window_scene: PackedScene,
-		in_slot: Panel_Positions,
-		inv_comp: InventoryComponent
+		in_slot: PanelPosition,
+		inv_comp: InventoryComponent = null,
+		configure: Callable = Callable()
 ) -> UIWindow:
-	var slot: Column
-
-	slot = get_slot(in_slot)
-
-	clear_column(slot)
+	print("running open window")
+	print("vars: ", window_scene, " - ", in_slot, " - ", inv_comp, " - ", configure)
+	var slot: Column = get_slot(in_slot)
+	# probably useless
+	if slot == Column.NOT_FOUND:
+		return null
 
 	var window: UIWindow = window_scene.instantiate() as UIWindow
-
+	print("window instantiated")
 	if window == null:
-		return
+		return null
+
+	clear_column(slot)
 
 	window.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	columns[slot].add_child(window)
 	active_windows[slot] = window
-
+	print("trying initialize")
 	window.initialize(self, slot, inv_comp)
-	window.on_window_opened()
+	print("window initialized")
+	if configure.is_valid():
+		configure.call(window)
 
+	window.on_window_opened()
 	update_input_layer()
 
 	return window
 
 func open_shop_window(
 		window_scene: PackedScene,
-		in_slot: Panel_Positions,
+		in_slot: PanelPosition,
 		shop_inventory: ShopInventory,
 		buyer_economy: EconomyComponent,
 		shop_economy: EconomyComponent
 ) -> ShopWindow:
-	var slot: Column
+	var configure: Callable = func(window: UIWindow) -> void:
+		(window as ShopWindow).initialize_shop(
+				shop_inventory,
+				buyer_economy,
+				shop_economy
+		)
 
-	slot = get_slot(in_slot)
+	return open_window(
+			window_scene,
+			in_slot,
+			shop_inventory.inventory_component,
+			configure
+	) as ShopWindow
 
-	clear_column(slot)
-
-	var window: ShopWindow = window_scene.instantiate() as ShopWindow
-
-	if window == null:
-		return
-
-	window.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	columns[slot].add_child(window)
-	active_windows[slot] = window
-
-	window.initialize(self, slot,null, shop_inventory, buyer_economy, shop_economy)
-	window.on_window_opened()
-
-	update_input_layer()
-
-	return window
+func open_dialogue_window(
+		window_scene: PackedScene,
+		in_slot: PanelPosition,
+		dialogue_component: DialogueComponent
+) -> DialogueWindow:
+	print("opening dialogue window")
+	var configure: Callable = func(window: UIWindow) -> void:
+		(window as DialogueWindow).initialize_dialogue(dialogue_component)
+	
+	return open_window(
+			window_scene,
+			in_slot,
+			null,
+			configure
+	) as DialogueWindow
 
 func get_slot(
-		preferred_slot: Panel_Positions=Panel_Positions.DEFAULT
+		preferred_slot: PanelPosition=PanelPosition.DEFAULT
 ) -> Column:
 	# for left preference, open in leftmost slot
-	if preferred_slot == Panel_Positions.LEFT:
+	if preferred_slot == PanelPosition.LEFT:
 		for i in active_windows.size():
 			if active_windows[i] == null:
 				# skip middle col when interactive ui is present
 				if i == 1 and UiManager.is_interactive_ui_present(): continue
 				return i as Column
 	# for right preference, open in rightmost slot
-	elif preferred_slot == Panel_Positions.RIGHT:
+	elif preferred_slot == PanelPosition.RIGHT:
 		for i in active_windows.size():
 			# skip middle col when interactive ui is present
 			if i == 1 and UiManager.is_interactive_ui_present(): continue			
@@ -105,14 +119,14 @@ func get_slot(
 			if active_windows[2 - i] == null:
 				return (2 - i) as Column
 	# for middle or default/no preference, check middle -> right -> left
-	elif preferred_slot == Panel_Positions.MIDDLE || preferred_slot == Panel_Positions.DEFAULT:
+	elif preferred_slot == PanelPosition.MIDDLE || preferred_slot == PanelPosition.DEFAULT:
 		for i in active_windows.size():
 			# skip middle col when interactive ui is present
 			if i == 1 and UiManager.is_interactive_ui_present(): continue
 			# 0 -> 1, 1 -> 2, 2 -> 0
 			if active_windows[(i + 1) % 3] == null:
 				return ((i + 1) % 3) as Column
-	# fallback; when all columns are invalid, return right
+	# fallback; when all columns are full/invalid, replace right window
 	return Column.RIGHT
 
 func close_window_by_col(column: Column) -> void:
@@ -132,14 +146,8 @@ func close_window_by_col(column: Column) -> void:
 func close_window_by_ref(window: UIWindow):
 	for i in active_windows.size():
 		if active_windows[i] == window:
-			if is_instance_valid(active_windows[i]):
-				active_windows[i].on_window_closed()
-				active_windows[i].close()
-
-			active_windows[i] = null
-	
-	update_input_layer()
-
+			close_window_by_col(i as Column)
+			return
 
 func clear_column(column: Column) -> void:
 	close_window_by_col(column)

@@ -13,5 +13,5 @@ func execute(
 	var dialogue: DialogueComponent = target.get_node_or_null("DialogueComponent")
 	
 	if dialogue == null: return
-	
+
 	dialogue.start_dialogue(entity)

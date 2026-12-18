@@ -2,6 +2,7 @@ class_name UIManager extends CanvasLayer
 
 @export var inventory_window_scene: PackedScene
 @export var shop_window_scene: PackedScene
+@export var dialogue_window_scene: PackedScene
 @export var interaction_menu_scene: PackedScene
 
 var inventory_component: InventoryComponent
@@ -27,14 +28,14 @@ func initialize(
 
 	DragManager.ui_root = root
 
-func open_inventory() -> UIWindow:
+func open_inventory_panel() -> UIWindow:
 	return panel_ui.open_window(
 			inventory_window_scene,
-			PanelUIManager.Panel_Positions.LEFT,
+			PanelUIManager.PanelPosition.LEFT,
 			inventory_component
 	)
 
-func open_shop(
+func open_shop_panel(
 		shop_inventory: ShopInventory,
 		economy: EconomyComponent=null,
 		shop_economy: EconomyComponent=null
@@ -43,10 +44,20 @@ func open_shop(
 
 	return panel_ui.open_shop_window(
 			shop_window_scene,
-			PanelUIManager.Panel_Positions.DEFAULT,
+			PanelUIManager.PanelPosition.DEFAULT,
 			shop_inventory,
 			buyer_economy,
 			shop_economy
+	)
+
+func open_dialogue_panel(
+		dialogue_component: DialogueComponent
+) -> DialogueWindow:
+	print("opening dialogue panel")
+	return panel_ui.open_dialogue_window(
+			dialogue_window_scene,
+			PanelUIManager.PanelPosition.DEFAULT,
+			dialogue_component
 	)
 
 func close_window(
@@ -99,7 +110,7 @@ func close_interaction_menu() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
-		open_inventory()
+		open_inventory_panel()
 
 func get_ui_root() -> Control: return root
 

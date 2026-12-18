@@ -72,7 +72,7 @@ func open_shop(entity: Entity) -> void:
 	interactor = entity
 	var economy: EconomyComponent = interactor.get_economy_component()
 
-	active_shop_window = UiManager.open_shop(
+	active_shop_window = UiManager.open_shop_panel(
 			shop_inventory,
 			economy,
 			shop_economy

@@ -6,7 +6,7 @@ signal option_selected(out_dialogue: DialogueOption)
 
 var dialogue_options: Array[DialogueOptionUI]
 
-@onready var container: VBoxContainer = $Panel/VBoxContainer
+#@onready var container: VBoxContainer = $Panel/VBoxContainer
 
 func add_dialogue(
 		dialogue: DialogueOption
@@ -14,7 +14,10 @@ func add_dialogue(
 	var dialogue_option: DialogueOptionUI = dialogue_option_ui_scene.instantiate()
 	dialogue_option.initialize(dialogue)
 	dialogue_option.option_selected.connect(option_selected.emit)
-	container.add_child(dialogue_option)
+	
+	print($Panel)
+	print($Panel/VBoxContainer)
+	#container.add_child(dialogue_option)
 
 func populate_display(
 		selected_dialogue: DialogueOption
@@ -23,8 +26,9 @@ func populate_display(
 		add_dialogue(option)
 
 func clear_display() -> void:
-	for option in container.get_children():
-		option.queue_free()
+	#for option in container.get_children():
+	#	option.queue_free()
+	pass
 
 func update_display(
 		selected_dialogue: DialogueOption

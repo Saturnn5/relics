@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cgfdnglwrrles"]
 
-[ext_resource type="Script" uid="uid://csbbql4a4hrt4" path="res://scripts/user_interface/inventory_ui/inventory_window/inventory_window.gd" id="1_jkibs"]
+[ext_resource type="Script" uid="uid://bclp3pf5f1jkn" path="res://scripts/user_interface/dialogue/dialogue_window/dialogue_window.gd" id="1_my0r7"]
+[ext_resource type="PackedScene" uid="uid://ckvjgphq8rese" path="res://scripts/user_interface/dialogue/dialogue_option_ui/dialogue_option_ui.tscn" id="3_my0r7"]
 [ext_resource type="Theme" uid="uid://ux2ionofskrd" path="res://data/ui_elements/themes/small_text_theme.tres" id="3_ui5t2"]
 [ext_resource type="Script" uid="uid://c7x6ndjev3oty" path="res://scripts/user_interface/dialogue/dialogue_display/dialogue_display.gd" id="3_uvpd8"]
 
@@ -11,7 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_jkibs")
+script = ExtResource("1_my0r7")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1081677672]
 layout_mode = 1
@@ -57,6 +58,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("3_uvpd8")
+dialogue_option_ui_scene = ExtResource("3_my0r7")
 metadata/_custom_type_script = "uid://c7x6ndjev3oty"
 
 [node name="Footer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=389250344]
