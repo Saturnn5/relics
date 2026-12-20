@@ -53,7 +53,6 @@ func open_shop_panel(
 func open_dialogue_panel(
 		dialogue_component: DialogueComponent
 ) -> DialogueWindow:
-	print("opening dialogue panel")
 	return panel_ui.open_dialogue_window(
 			dialogue_window_scene,
 			PanelUIManager.PanelPosition.DEFAULT,

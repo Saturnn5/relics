@@ -34,15 +34,12 @@ func open_window(
 		inv_comp: InventoryComponent = null,
 		configure: Callable = Callable()
 ) -> UIWindow:
-	print("running open window")
-	print("vars: ", window_scene, " - ", in_slot, " - ", inv_comp, " - ", configure)
 	var slot: Column = get_slot(in_slot)
 	# probably useless
 	if slot == Column.NOT_FOUND:
 		return null
 
 	var window: UIWindow = window_scene.instantiate() as UIWindow
-	print("window instantiated")
 	if window == null:
 		return null
 
@@ -52,9 +49,9 @@ func open_window(
 
 	columns[slot].add_child(window)
 	active_windows[slot] = window
-	print("trying initialize")
+	
 	window.initialize(self, slot, inv_comp)
-	print("window initialized")
+	
 	if configure.is_valid():
 		configure.call(window)
 
@@ -89,7 +86,6 @@ func open_dialogue_window(
 		in_slot: PanelPosition,
 		dialogue_component: DialogueComponent
 ) -> DialogueWindow:
-	print("opening dialogue window")
 	var configure: Callable = func(window: UIWindow) -> void:
 		(window as DialogueWindow).initialize_dialogue(dialogue_component)
 	

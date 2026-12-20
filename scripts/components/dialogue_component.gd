@@ -37,9 +37,7 @@ func start_dialogue(entity: Entity) -> void:
 
 	interactor = entity
 
-	print("just before")
 	active_window = UiManager.open_dialogue_panel(self)
-	print("just after")
 	
 	if active_window:
 		active_window.on_closed.connect(_on_window_closed)
