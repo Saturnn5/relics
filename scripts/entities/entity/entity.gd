@@ -34,15 +34,9 @@ func _ready() -> void:
 
 func _physics_process(_delta):
 	state_machine._physics_process(_delta)
-
-	movement_component.update(_delta)
-
-	movement_component.move(
-			action_buffer.move_direction,
-			_delta
-	)
-
-	velocity = movement_component.velocity
+	# movement component is responsible for calculating velocity
+	# entity moves with the velocity
+	velocity = movement_component.update(_delta)
 	move_and_slide()
 
 func update_direction(new_direction: Vector2) -> bool:

@@ -28,6 +28,7 @@ func attack(
 ) -> void:
 	if attacking: return
 	attacking = true
+	movement_component.set_attacking()
 
 	var move: AttackMove = combo.get_move_and_step()
 	if move == null:
@@ -44,6 +45,7 @@ func attack(
 	)
 
 	attacking = false
+	movement_component.unset_attacking()
 	attack_ended.emit()
 
 func get_hitbox_scene() -> PackedScene:

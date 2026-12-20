@@ -31,7 +31,7 @@ func _ready() -> void:
 	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	_on_stats_refreshed()
 
-func move(direction: Vector2, delta: float) -> void:
+func update_velocity(direction: Vector2, delta: float) -> void:
 	if ! movement_enabled:
 		return
 
@@ -42,7 +42,7 @@ func move(direction: Vector2, delta: float) -> void:
 			clamp(acceleration * delta, 0.0, 1.0)
 	)
 
-func update(delta: float) -> void:
+func update(delta: float) -> Vector2:
 	# dash cooldown
 	if dash_cooldown_timer > 0.0:
 		dash_cooldown_timer -= delta
@@ -53,22 +53,24 @@ func update(delta: float) -> void:
 
 		if dash_timer <= 0.0:
 			end_dashing()
-		return
-
+		return velocity
+	
 	# attack drag
 	if is_attacking:
 		velocity = velocity.move_toward(
 				Vector2.ZERO,
 				friction * attack_friction_multiplier * move_speed * delta
 		)
-		return
+		return velocity
 
 	# only apply friction if no input
-	if ! has_input:
+	if !has_input:
 		velocity = velocity.move_toward(
 				Vector2.ZERO,
 				friction * move_speed * delta
 		)
+	
+	return velocity
 
 func dash(
 		direction: Vector2,
@@ -159,10 +161,10 @@ func disable_movement() -> void:
 func enable_movement() -> void:
 	movement_enabled = true
 
-func start_attacking() -> void:
+func set_attacking() -> void:
 	is_attacking = true
 
-func end_attacking() -> void:
+func unset_attacking() -> void:
 	is_attacking = false
 
 func start_dashing() -> void:

@@ -13,5 +13,5 @@ func process(_delta: float) -> int:
 	if direction == Vector2.ZERO:
 		return StateType.Type.IDLE
 
-	movement_component.move(direction, _delta)
+	movement_component.update_velocity(direction, _delta)
 	return StateType.Type.NULL
