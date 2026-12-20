@@ -1,10 +1,7 @@
 class_name Player extends Entity
 
-var input_direction: Vector2 = Vector2.DOWN
-
 var scrap_basic: ItemData = preload("res://data/items/scrap/scrap_basic.tres")
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	state_machine.initialize(StateType.Type.IDLE)
 
