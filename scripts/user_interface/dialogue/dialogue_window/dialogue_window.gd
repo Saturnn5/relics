@@ -30,6 +30,8 @@ func initialize_dialogue(_in_dialogue_component: DialogueComponent) -> void:
 	dialogue_display.option_selected.connect(update_dialogue_display)
 	title.text = "Dialogue"
 
+	update_dialogue_display()
+
 func update_dialogue_display(
 		selected_dialogue: DialogueOption = null
 ) -> void:

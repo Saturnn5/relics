@@ -6,7 +6,6 @@ var scrap_basic: ItemData = preload("res://data/items/scrap/scrap_basic.tres")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	PlayerManager.player = self
 	state_machine.initialize(StateType.Type.IDLE)
 
 	var split: AttackMove = create_triple_shot()
