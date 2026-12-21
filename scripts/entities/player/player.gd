@@ -2,7 +2,10 @@ class_name Player extends Entity
 
 var scrap_basic: ItemData = preload("res://data/items/scrap/scrap_basic.tres")
 
-func _ready() -> void:
+func _ready() -> void:	
+	attack_component = AttackComponent.new()
+	add_child(attack_component)
+
 	state_machine.initialize(StateType.Type.IDLE)
 
 	var split: AttackMove = create_triple_shot()
@@ -15,6 +18,7 @@ func _ready() -> void:
 	var stomp: AttackMove = create_stomp_attack()
 	#add_triple_shockwave(stomp.actions[0])
 
+	await get_tree().process_frame
 	attack_component.combo.moves.append(split)
 	attack_component.combo.moves.append(lunge)
 	attack_component.combo.moves.append(stomp)

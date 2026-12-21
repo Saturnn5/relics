@@ -2,16 +2,17 @@ class_name State extends Node
 
 var state_type: StateType.Type
 
+var owner_entity: Entity
+var action_buffer: ActionBufferComponent
+
 var allowed_input_groups: Array[InputManager.InputGroup] = []
 var consumed_input_groups: Array[InputManager.InputGroup] = []
 var blocks_lower_layers: bool = false
 
-@onready var action_buffer: ActionBufferComponent = $"../../ActionBufferComponent" if $"../..".has_node(
-		"ActionBufferComponent") else null
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass  # Replace with function body.
+	owner_entity = get_parent().get_parent()
+	action_buffer = owner_entity.get_action_buffer()
 
 # What happens when the state is entered
 func enter() -> void:

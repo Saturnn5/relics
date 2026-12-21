@@ -6,9 +6,9 @@ signal hit_target(
 		context: AttackContextData
 )
 
-signal chain_ended(
-		context: AttackContextData
-)
+signal lifetime_ended()
+
+signal chain_ended(context: AttackContextData)
 
 var attack: Attack
 var action: AttackAction
@@ -16,14 +16,9 @@ var context: AttackContextData
 
 var collider: CollisionShape2D
 
-@onready var lifetime_component: LifetimeComponent = $LifetimeComponent
+var lifetime: LifetimeComponent
 
-func _ready() -> void:
-	area_entered.connect(_area_entered)
-	lifetime_component.on_expired.connect(_on_expired)
-	pass
-
-func initialize(
+func _init(
 		p_action: AttackAction,
 		p_context: AttackContextData
 ) -> void:
@@ -31,11 +26,15 @@ func initialize(
 	attack = action.hitbox.attack
 	context = p_context
 
-	lifetime_component.start_lifetime(action.hitbox.lifespan)
-
 	_build_shape(action.hitbox.shape_data)
 
 	context.chain.active_objects += 1
+
+func _ready() -> void:
+	area_entered.connect(_area_entered)
+
+	lifetime = LifetimeComponent.new(self)
+	lifetime.start_lifetime(action.hitbox.lifespan)
 
 func _build_shape(shape_data: HitboxShapeData) -> void:
 	collider = CollisionShape2D.new()
@@ -46,6 +45,9 @@ func _build_shape(shape_data: HitboxShapeData) -> void:
 	# and checks against enemies
 	set_collision_mask_value(2, false)
 	set_collision_mask_value(9, true)
+
+	monitoring = true
+	monitorable = false
 
 	add_child(collider)
 
@@ -61,7 +63,10 @@ func _area_entered(a: Area2D) -> void:
 					context
 			)
 
-func _on_expired():
+func _exit_tree():
+	lifetime = null
+	lifetime_ended.emit()
+	
 	context.chain.active_objects -= 1
 	if context.chain.active_objects <= 0:
 		if action.spawned_attacks.size() <= 0:

@@ -1,7 +1,18 @@
-class_name AttackExecutorSystem extends Node
+class_name AttackExecutorSystem extends RefCounted
 
-@onready var attack_component: AttackComponent = $".."
-@onready var movement_component: MovementComponent = $"../../MovementComponent"
+var attack_component: AttackComponent
+var movement_component: MovementComponent
+
+var spawner_system: AttackSpawnerSystem
+
+func _init(
+		atk_comp: AttackComponent,
+		mov_comp: MovementComponent
+) -> void:
+	attack_component = atk_comp
+	movement_component = mov_comp
+	
+	spawner_system = AttackSpawnerSystem.new(attack_component, self)
 
 func execute_move(
 		move: AttackMove,
@@ -23,14 +34,14 @@ func execute_action(
 	try_dash(action, context, AttackDashData.DashPhase.FORESWING)
 
 	# foreswing
-	await get_tree().create_timer(action.timing.foreswing).timeout
+	await attack_component.get_tree().create_timer(action.timing.foreswing).timeout
 
 	# create hitbox
-	attack_component.spawner.spawn_hitbox(action, context)
+	spawner_system.spawn_hitbox(action, context)
 
 	for spawn_data in action.spawned_attacks:
 		if spawn_data.trigger == AttackSpawnData.SpawnTrigger.IMMEDIATE:
-			attack_component.spawner.spawn_child_attack(
+			spawner_system.spawn_child_attack(
 					spawn_data,
 					context
 			)
@@ -38,12 +49,12 @@ func execute_action(
 	# active time
 	try_dash(action, context, AttackDashData.DashPhase.ACTIVE)
 
-	await get_tree().create_timer(action.timing.active_time).timeout
+	await attack_component.get_tree().create_timer(action.timing.active_time).timeout
 
 	# backswing
 	try_dash(action, context, AttackDashData.DashPhase.BACKSWING)
 
-	await get_tree().create_timer(action.timing.backswing).timeout
+	await attack_component.get_tree().create_timer(action.timing.backswing).timeout
 	# unlock movement
 	if locked_movement:
 		movement_component.enable_movement()

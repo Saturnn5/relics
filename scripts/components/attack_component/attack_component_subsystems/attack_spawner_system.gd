@@ -1,14 +1,14 @@
-class_name AttackSpawnerSystem extends Node2D
+class_name AttackSpawnerSystem extends RefCounted
 
-var hitbox_scene: PackedScene
-var projectile_scene: PackedScene
+var attack_component: AttackComponent
+var executor: AttackExecutorSystem
 
-@onready var attack_component: AttackComponent = $".."
-@onready var executor: AttackExecutorSystem = $"../AttackExecutorSystem"
-
-func _ready() -> void:
-	hitbox_scene = attack_component.get_hitbox_scene()
-	projectile_scene = attack_component.get_projectile_scene()
+func _init(
+		atk_comp: AttackComponent,
+		exe_sys: AttackExecutorSystem
+) -> void:
+	attack_component = atk_comp
+	executor = exe_sys
 
 func spawn_hitbox(
 		action: AttackAction,
@@ -23,13 +23,13 @@ func _spawn_static_hitbox(
 		action: AttackAction,
 		context: AttackContextData
 ) -> HittingBox:
-	var hitbox: HittingBox = hitbox_scene.instantiate()
+	var hitbox: HittingBox = HittingBox.new(action, context)
 
 	hitbox.hit_target.connect(attack_component._on_hitbox_hit)
 	hitbox.chain_ended.connect(attack_component._on_chain_ended)
 
 	if action.hitbox.follow_mode == AttackHitboxData.FollowMode.NONE:
-		get_tree().current_scene.add_child(hitbox)
+		attack_component.get_tree().current_scene.add_child(hitbox)
 	elif action.hitbox.follow_mode == AttackHitboxData.FollowMode.INITIATOR:
 		context.initiator.add_child(hitbox)
 
@@ -42,11 +42,6 @@ func _spawn_static_hitbox(
 
 	hitbox.global_position += _rotate_offset(action.hitbox.offset, context.direction)
 
-	hitbox.initialize(
-			action,
-			context
-	)
-
 	if context.direction != Vector2.ZERO:
 		hitbox.rotation = context.direction.angle()
 
@@ -56,23 +51,21 @@ func _spawn_projectile(
 		action: AttackAction,
 		context: AttackContextData
 ) -> HittingBox:
-	var projectile: Projectile = projectile_scene.instantiate()
-
-	if action.hitbox.follow_mode == AttackHitboxData.FollowMode.INITIATOR:
-		context.initiator.add_child(projectile)
-	else:
-		get_tree().current_scene.add_child(projectile)
-
-	projectile.global_position = context.origin + _rotate_offset(action.hitbox.offset, context.direction)
-
-	projectile.initialize(
+	var projectile: Projectile = Projectile.new(
 			action,
 			context,
 			self
 	)
 
+	if action.hitbox.follow_mode == AttackHitboxData.FollowMode.INITIATOR:
+		context.initiator.add_child(projectile)
+	else:
+		attack_component.get_tree().current_scene.add_child(projectile)
+
+	projectile.global_position = context.origin + _rotate_offset(action.hitbox.offset, context.direction)
+
 	# configure hitbox
-	var hitbox: HittingBox = projectile.get_node("HittingBox")
+	var hitbox: HittingBox = projectile.hitbox
 
 	hitbox.hit_target.connect(attack_component._on_hitbox_hit)
 	hitbox.chain_ended.connect(attack_component._on_chain_ended)
@@ -122,7 +115,7 @@ func _spawn_child_attack_delayed(
 		spawn_data: AttackSpawnData,
 		context: AttackContextData
 ) -> void:
-	await get_tree().create_timer(spawn_data.delay).timeout
+	await attack_component.get_tree().create_timer(spawn_data.delay).timeout
 
 	executor.execute_move(
 			spawn_data.attack_move,

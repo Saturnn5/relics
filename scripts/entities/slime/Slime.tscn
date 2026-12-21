@@ -5,10 +5,9 @@
 [ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://scripts/state_machine/state_machine.gd" id="3_pidip"]
 [ext_resource type="Script" uid="uid://dpmq4vxwjwukn" path="res://scripts/state_machine/states/state_idle.gd" id="5_ysnbw"]
 [ext_resource type="Script" uid="uid://b5v1y8cg7o42k" path="res://scripts/state_machine/states/state_walk.gd" id="6_g7g2s"]
-[ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/hurt_box/hurt_box.tscn" id="6_pidip"]
+[ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/collision_boxes/hurt_box/hurt_box.tscn" id="6_pidip"]
 [ext_resource type="Script" uid="uid://cr580bxnyg2g" path="res://scripts/state_machine/states/state_attack.gd" id="7_rxsab"]
 [ext_resource type="Script" uid="uid://cyioyabg0jvwp" path="res://scripts/components/health_component.gd" id="8_fak1r"]
-[ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://scripts/components/attack_component/attack_component.tscn" id="9_ces4k"]
 [ext_resource type="Script" uid="uid://chfpfanywb54o" path="res://scripts/components/movement_component.gd" id="9_ohlww"]
 [ext_resource type="Script" uid="uid://crtudulpo5712" path="res://scripts/components/stats_component.gd" id="10_ohlww"]
 [ext_resource type="Resource" uid="uid://deeaqvf8vk0f6" path="res://data/stats/slime_stats.tres" id="11_c3gln"]
@@ -49,8 +48,6 @@ script = ExtResource("6_g7g2s")
 
 [node name="Attack" type="Node" parent="StateMachine" unique_id=1141885409]
 script = ExtResource("7_rxsab")
-
-[node name="AttackComponent" parent="." unique_id=586112353 instance=ExtResource("9_ces4k")]
 
 [node name="MovementComponent" type="Node" parent="." unique_id=1474839307]
 script = ExtResource("9_ohlww")

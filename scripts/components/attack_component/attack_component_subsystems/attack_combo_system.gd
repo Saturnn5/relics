@@ -1,15 +1,14 @@
-class_name AttackComboSystem extends Node
+class_name AttackComboSystem extends RefCounted
 
 var combo: int
-var moves: Array[AttackMove] = []
+var moves: Array[AttackMove]
 
-@onready var attack_component: AttackComponent = $".."
-
-func _ready() -> void:
-	attack_component.hitbox_hit.connect(_on_attack_hit)
-	attack_component.chain_ended.connect(_on_chain_ended)
-
+func _init(atk_comp: AttackComponent) -> void:	
 	combo = 0
+	moves = []
+
+	atk_comp.hitbox_hit.connect(_on_attack_hit)
+	atk_comp.chain_ended.connect(_on_chain_ended)
 
 func verify_combo() -> void:
 	if combo >= moves.size():

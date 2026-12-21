@@ -7,14 +7,13 @@
 [ext_resource type="Script" uid="uid://b5v1y8cg7o42k" path="res://scripts/state_machine/states/state_walk.gd" id="5_we0b7"]
 [ext_resource type="Script" uid="uid://cr580bxnyg2g" path="res://scripts/state_machine/states/state_attack.gd" id="6_mtric"]
 [ext_resource type="Script" uid="uid://dotfn7ye11w7e" path="res://scripts/state_machine/states/state_dash.gd" id="7_eyb6c"]
-[ext_resource type="PackedScene" uid="uid://c1o7mbtva1tm7" path="res://scripts/components/attack_component/attack_component.tscn" id="8_221hk"]
 [ext_resource type="Script" uid="uid://b51amclubdecy" path="res://scripts/state_machine/states/state_interact.gd" id="8_b2kln"]
 [ext_resource type="Script" uid="uid://dvtms735mhwbf" path="res://scripts/state_machine/state_machine_input_controller.gd" id="9_2bw0v"]
 [ext_resource type="Script" uid="uid://chfpfanywb54o" path="res://scripts/components/movement_component.gd" id="9_ghoj8"]
 [ext_resource type="Script" uid="uid://cyioyabg0jvwp" path="res://scripts/components/health_component.gd" id="10_t1t22"]
 [ext_resource type="Script" uid="uid://dex2djax7ih00" path="res://scripts/components/inventory_component/inventory_component.gd" id="11_50fht"]
 [ext_resource type="Script" uid="uid://7wtsk6x4a2sf" path="res://scripts/components/interaction_component.gd" id="12_wuv6x"]
-[ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/hurt_box/hurt_box.tscn" id="13_qpopc"]
+[ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/collision_boxes/hurt_box/hurt_box.tscn" id="13_qpopc"]
 [ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://scripts/components/action_buffer_component.gd" id="14_wq0jh"]
 [ext_resource type="Script" uid="uid://biq4gs10mckth" path="res://scripts/components/entity_controllers/player_controller_component.gd" id="15_gt4e4"]
 [ext_resource type="Script" uid="uid://d0lqmcspxodji" path="res://scripts/components/economy_component.gd" id="16_we0b7"]
@@ -64,8 +63,6 @@ script = ExtResource("7_eyb6c")
 
 [node name="Interact" type="Node" parent="StateMachine" unique_id=1576947800]
 script = ExtResource("8_b2kln")
-
-[node name="AttackComponent" parent="." unique_id=586112353 instance=ExtResource("8_221hk")]
 
 [node name="MovementComponent" type="Node" parent="." unique_id=1620574504]
 script = ExtResource("9_ghoj8")

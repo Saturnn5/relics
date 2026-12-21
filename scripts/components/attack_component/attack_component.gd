@@ -1,4 +1,4 @@
-class_name AttackComponent extends AttackSource
+class_name AttackComponent extends Component
 
 signal attack_ended
 signal hitbox_hit(victim: Entity, attack: Attack)
@@ -10,13 +10,15 @@ signal chain_ended
 var attacking: bool = false
 var player_damage: float
 
-@onready var owner_entity: Entity = $".."
+var combo: AttackComboSystem
+var executor: AttackExecutorSystem
+
 @onready var movement_component: MovementComponent = owner_entity.get_movement_component()
 @onready var stats_component: StatsComponent = owner_entity.get_stats_component()
 
-@onready var spawner: AttackSpawnerSystem = $AttackSpawnerSystem
-@onready var executor: AttackExecutorSystem = $AttackExecutorSystem
-@onready var combo: AttackComboSystem = $AttackComboSystem
+func _init() -> void:
+	combo = AttackComboSystem.new(self)
+	executor = AttackExecutorSystem.new(self, movement_component)
 
 func _ready() -> void:
 	await get_tree().process_frame

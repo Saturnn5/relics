@@ -21,7 +21,7 @@ var is_dead: bool = false
 @onready var movement_component: MovementComponent = get_movement_component()
 @onready var state_machine: StateMachine = get_state_machine()
 @onready var action_buffer: ActionBufferComponent = get_action_buffer()
-@onready var attack_component: AttackComponent = get_attack_component()
+var attack_component: AttackComponent
 @onready var inventory_component: InventoryComponent = get_inventory_component()
 @onready var health_component: HealthComponent = get_health_component()
 @onready var stats_component: StatsComponent = get_stats_component()
@@ -74,8 +74,6 @@ func get_economy_component() -> EconomyComponent:
 	return economy_component
 
 func get_attack_component() -> AttackComponent:
-	if attack_component == null:
-		attack_component = get_node_or_null("AttackComponent")
 	return attack_component
 
 func get_inventory_component() -> InventoryComponent:

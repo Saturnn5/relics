@@ -1,37 +1,30 @@
-class_name Projectile extends AttackSource
-
-@onready var hitbox: HittingBox = $HittingBox
-@onready var movement: ProjectileMovementComponent = $ProjectileMovementComponent
-@onready var lifetime: Node = hitbox.lifetime_component
+class_name Projectile extends Node2D
 
 var attack_action: AttackAction
 var context: AttackContextData
 var spawner: AttackSpawnerSystem
 
-func initialize(
+var hitbox: HittingBox
+
+var elapsed: float = 0.0
+
+func _init(
 		p_attack_action: AttackAction,
 		p_context: AttackContextData,
 		p_spawner: AttackSpawnerSystem
 ) -> void:
 	attack_action = p_attack_action
 	context = p_context
-
 	spawner = p_spawner
-
-	hitbox.initialize(
+	# make hitbox
+	hitbox = HittingBox.new(
 			attack_action,
 			context
 	)
+	add_child(hitbox)
+	hitbox.lifetime_ended.connect(queue_free)
 
-	lifetime.re_owner(self)
-	lifetime.on_expired.connect(_on_expired)
-
-	if attack_action.movement != null and attack_action.movement.movement_type != AttackMovementData.MovementType.NONE:
-		movement.setup(context.direction, attack_action.movement)
-	else:
-		movement.set_process(false)
-
-func _on_expired() -> void:
+func _exit_tree() -> void:
 	for spawn_data in attack_action.spawned_attacks:
 		if spawn_data.trigger == AttackSpawnData.SpawnTrigger.ON_EXPIRE:
 			spawner.spawn_child_attack(
@@ -48,3 +41,12 @@ func get_current_attack_context() -> AttackContextData:
 	out_context.chain = context.chain
 
 	return out_context
+
+func _process(delta: float) -> void:
+	elapsed += delta
+
+func _physics_process(delta: float) -> void:
+	if context.direction == Vector2.ZERO:
+		return
+	if (elapsed < attack_action.movement.duration):
+		global_position += context.direction * attack_action.movement.speed * delta

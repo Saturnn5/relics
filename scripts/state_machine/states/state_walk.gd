@@ -3,6 +3,7 @@ class_name StateWalk extends State
 @onready var movement_component: MovementComponent = $"../../MovementComponent"
 
 func _ready() -> void:
+	super()
 	state_type = StateType.Type.WALK
 
 func process(_delta: float) -> int:

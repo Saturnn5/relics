@@ -13,7 +13,12 @@ func _ready() -> void:
 
 	_spawn_test_items()
 	
-	_spawn_merchant_npc()
+	#_spawn_merchant_npc()
+	
+	var s: InventoryResource = InventoryResource.new()
+	s.items = []
+	s.size = 4
+	
 
 func _spawn_player() -> void:
 	player = player_scene.instantiate()
