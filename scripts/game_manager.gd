@@ -13,7 +13,7 @@ func _ready() -> void:
 
 	_spawn_test_items()
 	
-	#_spawn_merchant_npc()
+	_spawn_merchant_npc()
 	
 	var s: InventoryResource = InventoryResource.new()
 	s.items = []
@@ -41,10 +41,8 @@ func spawn_item_pickup(
 		quantity: int,
 		position: Vector2
 ) -> ItemPickup:
-	var pickup: ItemPickup = preload("res://scripts/interaction/interactables/pickups/item_pickup.tscn").instantiate()
-	pickup.global_position = position
-	world.add_child(pickup)
-	pickup.initialize(item, quantity)
+	var pickup: ItemPickup = ItemPickup.new(item, quantity, position)
+	world.add_child(pickup.get_interaction_area())
 	return pickup
 
 func _spawn_test_items() -> void:	

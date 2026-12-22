@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dxbqjpfsgk11u"]
+[gd_scene format=3 uid="uid://bxl5a2n8sh58f"]
 
 [ext_resource type="Script" uid="uid://cxkj2ay4gkab3" path="res://scripts/interaction/interactables/pickups/item_pickup.gd" id="1_yt7n0"]
 [ext_resource type="Texture2D" uid="uid://1rfbnyh71l57" path="res://data/sprites/scrap_temp.png" id="2_7dau4"]
@@ -20,16 +20,13 @@ texture = ExtResource("2_7dau4")
 
 [node name="Control" type="Control" parent="." unique_id=784856720]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
 
 [node name="Count" type="Label" parent="Control" unique_id=979629046]
 layout_mode = 1
-offset_top = -11.0
-offset_right = 10.0
-offset_bottom = 12.0
+offset_left = 3.0
+offset_top = -14.0
+offset_right = 13.0
+offset_bottom = -1.0
 theme = ExtResource("3_p16pl")
 text = "1"

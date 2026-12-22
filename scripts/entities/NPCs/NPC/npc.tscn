@@ -16,45 +16,13 @@
 [ext_resource type="Script" uid="uid://dex2djax7ih00" path="res://scripts/components/inventory_component/inventory_component.gd" id="14_eiuyb"]
 [ext_resource type="Script" uid="uid://b2r4rng2nkm2f" path="res://scripts/components/detection_component.gd" id="14_yvh3q"]
 [ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://scripts/components/action_buffer_component.gd" id="15_pgkkc"]
-[ext_resource type="PackedScene" uid="uid://2ga0wjmxo2m8" path="res://scripts/components/interactable_component/interactable_component.tscn" id="15_w0lia"]
-[ext_resource type="Script" uid="uid://ccrejl33uvalb" path="res://resources/interaction.gd" id="16_f1dn0"]
 [ext_resource type="Script" uid="uid://qmftucxavmy5" path="res://scripts/components/entity_controllers/npc_controller.gd" id="16_gcu8y"]
-[ext_resource type="Texture2D" uid="uid://du6nu2wrgwhx" path="res://data/sprites/coin.png" id="17_jjkjd"]
-[ext_resource type="Script" uid="uid://yios038yyyhj" path="res://scripts/interaction/interactions/shop_interaction.gd" id="17_krwqq"]
-[ext_resource type="Texture2D" uid="uid://cwex1h2acwut4" path="res://data/sprites/book.png" id="20_ddxid"]
-[ext_resource type="Texture2D" uid="uid://h00tsgyafwye" path="res://data/sprites/bracelet.png" id="21_47en2"]
-[ext_resource type="Texture2D" uid="uid://cfvfsr5skxqwl" path="res://data/sprites/sack.png" id="21_yvh3q"]
 [ext_resource type="Script" uid="uid://b2mvk6b5sh4pg" path="res://scripts/components/dialogue_component.gd" id="22_47en2"]
-[ext_resource type="Script" uid="uid://bdooww6xnoca7" path="res://scripts/interaction/interactions/dialogue_interaction.gd" id="22_pgkkc"]
 [ext_resource type="Script" uid="uid://bedr31xuwmmfb" path="res://resources/dialogue_option.gd" id="23_vcc4e"]
 [ext_resource type="Resource" uid="uid://cowvpugfy5xrl" path="res://data/dialogue/merchant_dialogue.tres" id="24_yvh3q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbk2"]
 size = Vector2(8, 8)
-
-[sub_resource type="Resource" id="Resource_qdfb5"]
-script = ExtResource("17_krwqq")
-display_name = "Open Shop"
-icon = ExtResource("17_jjkjd")
-metadata/_custom_type_script = "uid://yios038yyyhj"
-
-[sub_resource type="Resource" id="Resource_pndbj"]
-script = ExtResource("17_krwqq")
-display_name = "Shop3"
-icon = ExtResource("20_ddxid")
-metadata/_custom_type_script = "uid://yios038yyyhj"
-
-[sub_resource type="Resource" id="Resource_4g41a"]
-script = ExtResource("17_krwqq")
-display_name = "shop4"
-icon = ExtResource("21_47en2")
-metadata/_custom_type_script = "uid://yios038yyyhj"
-
-[sub_resource type="Resource" id="Resource_vcc4e"]
-script = ExtResource("22_pgkkc")
-display_name = "Talk"
-icon = ExtResource("21_yvh3q")
-metadata/_custom_type_script = "uid://bdooww6xnoca7"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pidip"]
 size = Vector2(5.30968, 10.671484)
@@ -105,10 +73,6 @@ metadata/_custom_type_script = "uid://d0lqmcspxodji"
 [node name="InventoryComponent" type="Node" parent="." unique_id=210373251]
 script = ExtResource("14_eiuyb")
 metadata/_custom_type_script = "uid://dex2djax7ih00"
-
-[node name="InteractableComponent" parent="." unique_id=1882238488 instance=ExtResource("15_w0lia")]
-position = Vector2(0, 4)
-interactions = Array[ExtResource("16_f1dn0")]([SubResource("Resource_qdfb5"), SubResource("Resource_pndbj"), SubResource("Resource_4g41a"), SubResource("Resource_vcc4e")])
 
 [node name="DialogueComponent" type="Node" parent="." unique_id=1207452940]
 script = ExtResource("22_47en2")

@@ -1,17 +1,25 @@
 class_name ShopInteraction extends Interaction
 
-func _init() -> void:
-	display_name = "Shop" 
+var shop_component: ShopComponent
 
-func can_interact(_entity: Entity, target: Entity) -> bool:
-	return target.has_node("ShopComponent")
+func _init(p_shop_component: ShopComponent) -> void:
+	display_name = "Shop"
+	shop_component = p_shop_component
+
+func has_shop_interaction(available_interactions: Dictionary[Interaction, bool]) -> bool:
+	for interaction in available_interactions.keys():
+		if interaction is ShopInteraction:
+			return true
+	return false
+
+func can_interact(
+		_interaction_component: InteractionComponent,
+		interactable_component: InteractableComponent
+) -> bool:
+	return interactable_component.has_interaction(self)
 
 func execute(
-		entity: Entity,
-		target: Entity
-) -> void:
-	var shop: ShopComponent = target.get_node_or_null("ShopComponent")
-	
-	if shop == null: return
-	
-	shop.open_shop(entity)
+		interaction_component: InteractionComponent,
+		_interactable_component: InteractableComponent
+) -> void:		
+	shop_component.open_shop(interaction_component.owner_entity)

@@ -8,7 +8,6 @@
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_qdfb5")
-metadata/_custom_type_script = "uid://tb80ow5vxbbe"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1363936807]
 shape = SubResource("CircleShape2D_oxj24")

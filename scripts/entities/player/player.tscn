@@ -12,7 +12,6 @@
 [ext_resource type="Script" uid="uid://chfpfanywb54o" path="res://scripts/components/movement_component.gd" id="9_ghoj8"]
 [ext_resource type="Script" uid="uid://cyioyabg0jvwp" path="res://scripts/components/health_component.gd" id="10_t1t22"]
 [ext_resource type="Script" uid="uid://dex2djax7ih00" path="res://scripts/components/inventory_component/inventory_component.gd" id="11_50fht"]
-[ext_resource type="Script" uid="uid://7wtsk6x4a2sf" path="res://scripts/components/interaction_component.gd" id="12_wuv6x"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/collision_boxes/hurt_box/hurt_box.tscn" id="13_qpopc"]
 [ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://scripts/components/action_buffer_component.gd" id="14_wq0jh"]
 [ext_resource type="Script" uid="uid://biq4gs10mckth" path="res://scripts/components/entity_controllers/player_controller_component.gd" id="15_gt4e4"]
@@ -25,9 +24,6 @@ size = Vector2(6, 7)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pgwtq"]
 size = Vector2(7.9963803, 8.003615)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_gx6sm"]
-radius = 6.0827627
 
 [node name="Player" type="CharacterBody2D" unique_id=1545965387]
 collision_mask = 272
@@ -73,10 +69,6 @@ script = ExtResource("10_t1t22")
 [node name="InventoryComponent" type="Node" parent="." unique_id=268479920]
 script = ExtResource("11_50fht")
 
-[node name="InteractionComponent" type="Node" parent="." unique_id=1316763184 node_paths=PackedStringArray("interact_area")]
-script = ExtResource("12_wuv6x")
-interact_area = NodePath("../InteractionRange")
-
 [node name="StatsComponent" type="Node" parent="." unique_id=1134657601]
 script = ExtResource("16_yqrof")
 base_stats = ExtResource("17_3wlsy")
@@ -91,15 +83,6 @@ health_component = NodePath("../HealthComponent")
 position = Vector2(-0.0018080232, 4.000002)
 scale = Vector2(1.0000005, 1.0000005)
 shape = SubResource("RectangleShape2D_pgwtq")
-
-[node name="InteractionRange" type="Area2D" parent="." unique_id=227929990]
-collision_layer = 0
-collision_mask = 4
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionRange" unique_id=809207979]
-position = Vector2(0, 4)
-shape = SubResource("CircleShape2D_gx6sm")
 
 [node name="ActionBufferComponent" type="Node" parent="." unique_id=382467885]
 script = ExtResource("14_wq0jh")

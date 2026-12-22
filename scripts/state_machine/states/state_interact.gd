@@ -10,7 +10,7 @@ func _ready() -> void:
 func enter() -> void:
 	queued_interaction = false
 
-	interaction_component.check_interact()
+	interaction_component.start_interaction()
 
 func process(_delta: float) -> int:
 	if action_buffer.consume(Action.Type.INTERACT):
@@ -22,7 +22,7 @@ func process(_delta: float) -> int:
 	if queued_interaction:
 		queued_interaction = false
 
-		interaction_component.check_interact()
+		interaction_component.start_interaction()
 
 		return StateType.Type.NULL
 

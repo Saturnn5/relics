@@ -26,7 +26,8 @@ var attack_component: AttackComponent
 @onready var health_component: HealthComponent = get_health_component()
 @onready var stats_component: StatsComponent = get_stats_component()
 @onready var economy_component: EconomyComponent = get_economy_component()
-@onready var interaction_component: InteractionComponent = get_interaction_component()
+var interaction_component: InteractionComponent
+var interactable_component: InteractableComponent
 
 func _ready() -> void:
 	if state_machine != null:
@@ -102,6 +103,7 @@ func get_action_buffer() -> ActionBufferComponent:
 	return action_buffer
 
 func get_interaction_component() -> InteractionComponent:
-	if interaction_component == null:
-		interaction_component = get_node_or_null("InteractionComponent")
 	return interaction_component
+
+func get_interactable_component() -> InteractableComponent:
+	return interactable_component

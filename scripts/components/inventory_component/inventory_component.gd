@@ -1,7 +1,5 @@
 class_name InventoryComponent extends Node
 
-var pickup: PackedScene = preload("res://scripts/interaction/interactables/pickups/item_pickup.tscn")
-
 var main_inventory: MainInventory = MainInventory.new(12, self)
 var rune_inventory: RuneInventory = RuneInventory.new(1, self)
 var equipment_inventory: EquipmentInventory = EquipmentInventory.new(1, self)
@@ -95,12 +93,13 @@ func spawn_item_pickup(
 		quantity: int,
 		world_position: Vector2
 ) -> void:
-	var drop: ItemPickup = pickup.instantiate()
+	var drop: ItemPickup = ItemPickup.new(
+			item,
+			quantity,
+			cap_drop_range(world_position)
+	)
 
-	get_tree().current_scene.add_child(drop)
-	
-	world_position = cap_drop_range(world_position)
-	drop.global_position = world_position
+	get_tree().current_scene.add_child(drop.get_interaction_area())
 	
 	drop.initialize(item, quantity)
 

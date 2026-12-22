@@ -1,27 +1,31 @@
-class_name AttackComponent extends Component
+class_name AttackComponent extends EntityComponent
 
 signal attack_ended
 signal hitbox_hit(victim: Entity, attack: Attack)
 signal chain_ended
 
-@export var hitbox_scene: PackedScene
-@export var projectile_scene: PackedScene
-
-var attacking: bool = false
+var attacking: bool
 var player_damage: float
 
 var combo: AttackComboSystem
 var executor: AttackExecutorSystem
 
-@onready var movement_component: MovementComponent = owner_entity.get_movement_component()
-@onready var stats_component: StatsComponent = owner_entity.get_stats_component()
+var movement_component: MovementComponent
+var stats_component: StatsComponent
 
-func _init() -> void:
+func _init(p_owner: Entity) -> void:
+	super(p_owner)
+	movement_component = owner_entity.get_movement_component()
+	stats_component = owner_entity.get_stats_component()
+	attacking = false
+	player_damage = 0
+
+	
 	combo = AttackComboSystem.new(self)
 	executor = AttackExecutorSystem.new(self, movement_component)
 
 func _ready() -> void:
-	await get_tree().process_frame
+	await owner_entity.get_tree().process_frame
 	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	_on_stats_refreshed()
 
@@ -49,12 +53,6 @@ func attack(
 	attacking = false
 	movement_component.unset_attacking()
 	attack_ended.emit()
-
-func get_hitbox_scene() -> PackedScene:
-	return hitbox_scene
-
-func get_projectile_scene() -> PackedScene:
-	return projectile_scene
 
 func get_current_attack_context(
 		direction: Vector2=Vector2.DOWN,

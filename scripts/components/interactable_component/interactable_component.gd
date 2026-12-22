@@ -1,59 +1,51 @@
-class_name InteractableComponent extends Interactable
+class_name InteractableComponent extends Component
 
-@export	var interactions: Array[Interaction] = []
-
-var interact_radius: float = 12.0
+var interaction_area: InteractionArea
+var available_interactions: Dictionary[Interaction, bool]
 
 var active_menu: InteractionMenu
-var interacting_entity: Entity
 
-@onready var collision_shape: CollisionShape2D = $CollisionShape2D
+var active_interaction_component: InteractionComponent
 
-func _ready() -> void:
-	set_radius(interact_radius)
-
-func _process(_delta: float) -> void:
-	if active_menu != null:
-		update_menu_position()
-
-func set_radius(in_radius: float) -> void:
-	interact_radius = in_radius
-	
-	var circle: CircleShape2D = collision_shape.shape as CircleShape2D
-	if circle != null:
-		circle.radius = in_radius
-
-func get_available_interactions(entity: Entity) -> Array[Interaction]:
-	var available_interactions: Array[Interaction] = []
-	var target_entity: Entity = get_parent() as Entity
-	
-	for interaction in interactions:
-		if interaction.can_interact(entity, target_entity):
-			available_interactions.append(interaction)
-	
-	return available_interactions
-
-func open_interaction_menu(
-		entity: Entity,
-		available_interactions: Array[Interaction]
+func _init(
+		p_interactions: Array[Interaction]
 ) -> void:
-	var player_interaction: InteractionComponent = entity.get_interaction_component()
-	if not player_interaction.begin_interaction(self):	return
+	for interaction in p_interactions:
+		available_interactions[interaction] = true
 	
-	interacting_entity = entity
+	active_menu = null
+# this needs to be called!
+func set_interaction_area(area: InteractionArea) -> void:
+	interaction_area = area
 
-	active_menu = await UiManager.open_interaction_menu(available_interactions, global_position)
+func has_interaction(interaction: Interaction) -> bool:
+	return available_interactions.has(interaction)
+
+func get_available_interactions() -> Array[Interaction]:
+	var common_interactions: Array[Interaction] = []
+	
+	for interaction in available_interactions.keys():
+		if active_interaction_component.available_interactions.has(interaction):
+			common_interactions.append(interaction)
+	
+	return common_interactions
+
+func open_interaction_menu(common_interactions: Array[Interaction]) -> void:
+	if not active_interaction_component.reserve_interactable(self):	return
+	
+	active_menu = await UiManager.open_interaction_menu(common_interactions, interaction_area.global_position)
 
 	active_menu.interaction_selected.connect(_on_interaction_selected)
 	active_menu.menu_closed.connect(_on_menu_closed)
-	
-func update_menu_position() -> void:
-	if active_menu == null:
-		return
 
-	var screen_position: Vector2 = get_viewport().get_canvas_transform() * global_position
-
-	active_menu.global_position = screen_position - active_menu.size / 2.0
+# TODO: move logic to ui manager	
+#func update_menu_position() -> void:
+#	if active_menu == null:
+#		return
+#
+#	var screen_position: Vector2 = get_viewport().get_canvas_transform() * global_position
+#
+#	active_menu.global_position = screen_position - active_menu.size / 2.0
 
 func close_interaction_menu() -> void:
 	if active_menu == null: return
@@ -61,38 +53,41 @@ func close_interaction_menu() -> void:
 	UiManager.close_interaction_menu()
 	active_menu = null
 	
-	interacting_entity.get_interaction_component().end_interaction(self)
-	interacting_entity = null
+	active_interaction_component.end_interaction(self)
+	active_interaction_component = null
 	
 func _on_interaction_selected(interaction: Interaction) -> void:
-	interaction.execute(interacting_entity, get_parent() as Entity)
+	interaction.execute(active_interaction_component, self)
 	close_interaction_menu()
 
 func _on_menu_closed() -> void:
 	close_interaction_menu()
 
-func interact(entity: Entity) -> void:
-	var available_interactions: Array[Interaction] = get_available_interactions(entity)
+func interact() -> void:
+	var common_interactions: Array[Interaction] = get_available_interactions()
 		
-	if available_interactions.is_empty(): return
-	
-	if available_interactions.size() == 1:
-		available_interactions[0].execute(entity, get_parent() as Entity)
+	if common_interactions.is_empty():
 		return
 	
-	open_interaction_menu(entity, available_interactions)
+	if common_interactions.size() == 1:
+		common_interactions[0].execute(active_interaction_component, self)
+		return
+	
+	open_interaction_menu(common_interactions)
 
-func try_reserve(entity: Entity) -> bool:
-	if interacting_entity != null or entity == null: return false
+func try_reserve(interaction_component: InteractionComponent) -> bool:
+	if is_reserved() or interaction_component == null: return false
 
-	interacting_entity = entity
+	active_interaction_component = interaction_component
 	return true
 
-func release(entity: Entity) -> void:
-	if interacting_entity != entity: return
+func release(interaction_component: InteractionComponent) -> void:
+	if active_interaction_component != interaction_component: return
 
 	close_interaction_menu()
 	
-	interacting_entity = null
+	active_interaction_component = null
+	
+func is_reserved() -> bool: return active_interaction_component != null
 
 	

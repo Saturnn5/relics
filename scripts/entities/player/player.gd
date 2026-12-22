@@ -3,8 +3,12 @@ class_name Player extends Entity
 var scrap_basic: ItemData = preload("res://data/items/scrap/scrap_basic.tres")
 
 func _ready() -> void:	
-	attack_component = AttackComponent.new()
-	add_child(attack_component)
+	attack_component = AttackComponent.new(self)
+	
+	interactable_component = InteractableComponent.new([])
+	var interaction_area: InteractionArea = InteractionArea.new(interactable_component, stats_component.get_interaction_range())
+	interactable_component.set_interaction_area(interaction_area)
+	interaction_component = InteractionComponent.new(self, interaction_area)
 
 	state_machine.initialize(StateType.Type.IDLE)
 

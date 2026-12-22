@@ -1,75 +1,90 @@
-class_name InteractionComponent extends Node
+class_name InteractionComponent extends EntityComponent
 
-@export var interact_area: Area2D
+@export var interaction_count: int = 1
+
+var action_buffer: ActionBufferComponent
+var stats_component: StatsComponent
+var interaction_area: InteractionArea
+
+var available_interactions: Dictionary[Interaction, bool]
 
 var interacting: bool = false
-var reserved_targets: Array[InteractableComponent] = []
+# interactables that are currently being interacted with
+var active_targets: Array[InteractableComponent]
 
 var interaction_range: float
 var interaction_speed: float
 
-@onready var collision_shape: CollisionShape2D = interact_area.get_node("CollisionShape2D")
-
-@onready var owner_entity: Entity = $".."
-@onready var action_buffer: ActionBufferComponent = $"../ActionBufferComponent" if owner_entity.has_node(
-		"ActionBufferComponent") else null
-@onready var stats_component: StatsComponent = owner_entity.get_stats_component()
+func _init(
+		p_owner: Entity,
+		p_interaction_area: InteractionArea
+) -> void:
+	super(p_owner)
+	action_buffer = owner_entity.get_action_buffer()
+	stats_component = owner_entity.get_stats_component()
+	interaction_area = p_interaction_area
+	
+	active_targets = []
+	
+	interaction_area.on_interactable_exited.connect(release_interactable)
 
 func _ready() -> void:
-	await get_tree().process_frame
+	# connect to stats and update stats
 	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	_on_stats_refreshed()
-
-func _process(_delta: float) -> void:
-	# ensure target(s) remains in range
-	for target in reserved_targets:
-		if target.global_position.distance_squared_to(owner.global_position) \
-					> interaction_range * interaction_range:
-			end_interaction(target)
-			break
-
-func find_closest_target() -> Interactable:
-	var closest_target: Interactable = null
-	var closest_distance: float = INF
-
-	for area in interact_area.get_overlapping_areas():
-		if area is not Interactable: continue
-		
-		var distance: float = area.global_position.distance_squared_to(
-				owner_entity.global_position)
-		
-		if distance < closest_distance:
-			closest_distance = distance
-			closest_target = area
 	
-	return closest_target
+	interaction_area.set_radius(interaction_range)
+		
+func find_closest_targets(count: int = 1) -> Array[InteractableComponent]:
+	var candidates: Array[InteractableComponent] = []
+	# append non-reserved interactables to candidates
+	for target: InteractableComponent in interaction_area.get_interactables():
+		if target.is_reserved(): continue
+		
+		candidates.append(target)
+	# sort candidates by distance to interaction area
+	candidates.sort_custom(
+		func(a: InteractableComponent, b: InteractableComponent) -> bool:
+			return (
+				a.global_position.distance_squared_to(interaction_area.global_position)
+					< b.global_position.distance_squared_to(interaction_area.global_position)
+			)	
+	)
+	# trim candidates to count & return
+	candidates.resize(mini(count, candidates.size()))
+	return candidates
 
-func check_interact() -> void:
+func start_interaction() -> void:
 	if interacting: return
 	interacting = true
 	
-	var target: Interactable = null
-
-	target = find_closest_target()
-	
-	if target == null:
+	var targets: Array[InteractableComponent] = find_closest_targets(interaction_count)
+	var invalid_targets: Array[InteractableComponent] = []
+	# reserve interactables and add to reserved. Add to invalid_targets if not reserved
+	for target: InteractableComponent in targets:
+		if not reserve_interactable(target):
+			invalid_targets.append(target)
+	# remove targets that couldn't be reserved
+	for target: InteractableComponent in invalid_targets:
+		targets.erase(target)
+	# if no targets are reserved, end interaction
+	if targets.is_empty():
 		interacting = false
 		return
-	
-	if not target.try_reserve(owner_entity):
-		interacting = false
-		return
-	
-	reserved_targets.append(target)
-	# /5 for debugging
-	await get_tree().create_timer(interaction_speed / 5).timeout
+	# make targets the active targets
+	active_targets = targets
+	# delegate completion to complete_interaction
+	# debug: /5 
+	owner_entity.get_tree().create_timer(interaction_speed / 5.0).timeout.connect(complete_interaction)
 
-	if is_instance_valid(target):
-		# after waiting, check if the interactable is still in range
-		if interact_area.get_overlapping_areas().has(target):
-			target.interact(owner)
-		else:
-			end_interaction(target)
+func complete_interaction() -> void:
+	var targets: Array[InteractableComponent] = active_targets.duplicate()
+	# for each target, interact and remove as an active target
+	for target in targets:
+		if is_instance_valid(target):
+			target.interact()
+		
+		release_interactable(target)
 
 	interacting = false
 
@@ -77,17 +92,22 @@ func _on_stats_refreshed() -> void:
 	interaction_range = stats_component.get_interaction_range()
 	interaction_speed = stats_component.get_interaction_speed()
 
-	collision_shape.shape.radius = interaction_range
+	interaction_area.set_radius(interaction_range)
 
-func begin_interaction(in_target: Interactable) -> bool:
-	# if in_target hasn't been reserved by check_interact, return false
-	if not reserved_targets.has(in_target): return false
+func reserve_interactable(in_target: InteractableComponent) -> bool:
+	# if in_target has been reserved, return false
+	if in_target.is_reserved(): return false
 	
-	reserved_targets.append(in_target)
+	if not in_target.try_reserve(self): return false
+	
 	return true
 
-func end_interaction(in_target: Interactable) -> void:
-	if not reserved_targets.has(in_target): return
-
-	in_target.release(owner_entity)
-	reserved_targets.erase(in_target)
+func release_interactable(in_target: InteractableComponent) -> void:
+	# remove from active targets
+	if active_targets.has(in_target):
+		active_targets.erase(in_target)
+	
+	if not in_target.is_reserved(): return
+	# if it is reserved, release it and remove
+	if is_instance_valid(in_target):
+		in_target.release(self)
