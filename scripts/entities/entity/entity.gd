@@ -1,26 +1,7 @@
 class_name Entity extends CharacterBody2D
 
-enum EntityType {
-	PLAYER,
-	ENEMY,
-	INTERACTIVE,
-}
-
-@export var entity_type: EntityType
-@export var entity_id: StringName
-
-signal direction_changed(new_direction: Vector2)
-
-signal died
-
-var cardinal_direction: Vector2 = Vector2.DOWN
-var direction: Vector2 = Vector2.ZERO
-
-var is_dead: bool = false
-
-@onready var movement_component: MovementComponent = get_movement_component()
-@onready var state_machine: StateMachine = get_state_machine()
-@onready var action_buffer: ActionBufferComponent = get_action_buffer()
+var movement_component: MovementComponent
+var action_buffer: ActionBufferComponent
 var attack_component: AttackComponent
 @onready var inventory_component: InventoryComponent = get_inventory_component()
 @onready var health_component: HealthComponent = get_health_component()
@@ -29,40 +10,15 @@ var attack_component: AttackComponent
 var interaction_component: InteractionComponent
 var interactable_component: InteractableComponent
 
-func _ready() -> void:
-	if state_machine != null:
-		state_machine.initialize(State.Type.IDLE)
+func _process(_delta):
+	if action_buffer == null: return
+	action_buffer.process()
 
 func _physics_process(_delta):
-	state_machine._physics_process(_delta)
 	# movement component is responsible for calculating velocity
 	# entity moves with the velocity
 	velocity = movement_component.update(_delta)
 	move_and_slide()
-
-func update_direction(new_direction: Vector2) -> bool:
-	if new_direction == Vector2.ZERO:
-		return false
-
-	if new_direction == cardinal_direction:
-		return false
-
-	cardinal_direction = new_direction
-	direction_changed.emit(new_direction)
-	return true
-
-func on_hit(_attack: Attack) -> void:
-	pass
-
-func interact(_source: Entity) -> void:
-	pass
-
-func die() -> void:
-	if is_dead:
-		return
-	is_dead = true
-	died.emit()
-	queue_free()
 
 func get_stats_component() -> StatsComponent:
 	if stats_component == null:
@@ -88,18 +44,9 @@ func get_health_component() -> HealthComponent:
 	return health_component
 
 func get_movement_component() -> MovementComponent:
-	if movement_component == null:
-		movement_component = get_node_or_null("MovementComponent")
 	return movement_component
 
-func get_state_machine() -> StateMachine:
-	if state_machine == null:
-		state_machine = get_node_or_null("StateMachine")
-	return state_machine
-
 func get_action_buffer() -> ActionBufferComponent:
-	if action_buffer == null:
-		action_buffer = get_node_or_null("ActionBufferComponent")
 	return action_buffer
 
 func get_interaction_component() -> InteractionComponent:

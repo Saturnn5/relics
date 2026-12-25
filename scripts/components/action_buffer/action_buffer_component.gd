@@ -18,34 +18,33 @@ var action_priority: Array[Action.Type] = [
 	Action.Type.IDLE
 ]
 
-var states: Dictionary
-
 var current_state: State
 
 var action_to_state: Dictionary = {
 	Action.Type.DASH: State.Type.DASH,
 	Action.Type.ATTACK: State.Type.ATTACK,
 	Action.Type.INTERACT: State.Type.INTERACT,
-	}
+}
 
 var input_controller: InputLayerHandler
 
 func _init(
 		p_owner_entity: Entity,
-		has_input_controller: bool,
-		p_states: Array[State]
+		has_input_controller: bool
 ) -> void:
 	super(p_owner_entity)
-	states = {}
 	current_state = null
 
 	if has_input_controller:
 		input_controller = InputLayerHandler.new(self)
 
-	for state in p_states:
-		register_state(state)
-
-	switch_state(p_states[0].state_type)
+	change_to(
+		ObjectFactory.make_state(
+			owner_entity,
+			BufferedAction.new(Action.Type.IDLE, Vector2.ZERO),
+			null
+		)
+	)
 
 func push(
 		action: Action.Type,
@@ -65,19 +64,11 @@ func push(
 func clear() -> void:
 	actions.clear()
 
-func register_state(state: State) -> void:
-	states[state.state_type] = state
-
 func takes_priority(a: Action.Type, b: Action.Type) -> bool:
 	return action_priority.find(a) < action_priority.find(b)
 
-func switch_state(next_type: State.Type) -> void:
-	var state: State = states.get(next_type, null)
-	if state == null: return
-
-	change_to(state)
-
 func change_to(next_state: State) -> void:
+	if next_state == null: return
 	if next_state == current_state: return
 
 	if not current_state.can_be_interupted_by(next_state): return
@@ -97,7 +88,7 @@ func change_to(next_state: State) -> void:
 func process_action(p_actions: Array[BufferedAction] = actions) -> void:
 	change_to(current_state.process_action(p_actions.pop_back()))
 
-func process(delta: float) -> void:
+func process() -> void:
 	# action processing
 	var current_time: float = Time.get_ticks_msec()
 	# remove any actions that have expired
@@ -109,8 +100,3 @@ func process(delta: float) -> void:
 	# consume actions and push them to the state
 	while actions.size() > 0:
 		process_action()
-	# if current state returns a state, switch to it
-	var next_type: int = current_state.process(delta)
-	if next_type != State.Type.NULL:
-		switch_state(next_type)
-		return
