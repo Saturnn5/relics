@@ -1,34 +1,59 @@
 class_name PlayerControllerComponent extends ControllerComponent
 
-func _process(_delta: float) -> void:
+var previous_direction: Vector2
+
+func _init(
+		p_owner: Entity,
+		p_action_buffer: ActionBufferComponent
+) -> void:
+	super(p_owner, p_action_buffer)
+	previous_direction = Vector2.ZERO
+
+func process(_delta: float) -> void:
+	var direction: Vector2
+	
 	if InputManager.can_process_input(InputManager.InputGroup.MOVEMENT):
-		action_buffer.move_direction = Input.get_vector(
+		direction = Input.get_vector(
 				"move left",
 				"move right",
 				"move up",
 				"move down"
 		)
 	else:
-		action_buffer.move_direction = Vector2.ZERO
+		direction = Vector2.ZERO
+	if direction != previous_direction:
+		action_buffer.push(
+				Action.Type.MOVE,
+				direction
+		)
+		previous_direction = direction
 
-	action_buffer.aim_direction = (
-			get_viewport().get_mouse_position()
-			- entity.global_position
-	).normalized()
-
-
-func _unhandled_input(event: InputEvent) -> void:
+func unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("lmb"):
 		if InputManager.can_process_input(
 				InputManager.InputGroup.COMBAT
 		):
-			action_buffer.push(Action.Type.ATTACK)
+			action_buffer.push(
+					Action.Type.ATTACK,
+					(
+							owner_entity.get_viewport().get_mouse_position()
+							- owner_entity.global_position
+					).normalized()
+			)
 
 	elif event.is_action_pressed("dash"):
 		if InputManager.can_process_input(
 				InputManager.InputGroup.MOVEMENT
 		):
-			action_buffer.push(Action.Type.DASH)
+			action_buffer.push(
+					Action.Type.DASH,
+					Input.get_vector(
+							"move left",
+							"move right",
+							"move up",
+							"move down"
+					)
+			)
 
 	elif event.is_action_pressed('interact'):
 		if InputManager.can_process_input(

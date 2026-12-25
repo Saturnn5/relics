@@ -7,12 +7,12 @@ func _ready() -> void:
 	
 	state_type = StateType.Type.ATTACK
 	
-	allowed_input_groups = [
+	input_layer_entry.allowed_input_groups = [
 		#InputManager.InputGroup.MOVEMENT,
 		InputManager.InputGroup.COMBAT
 	]
-	
-	consumed_input_groups = [
+
+	input_layer_entry.consumed_input_groups = [
 		InputManager.InputGroup.MOVEMENT,
 		InputManager.InputGroup.UI,
 		InputManager.InputGroup.INTERACTION

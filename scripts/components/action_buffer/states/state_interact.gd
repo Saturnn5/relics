@@ -1,11 +1,17 @@
 class_name StateInteract extends State
 
-var queued_interaction: bool = false
+var interaction_component: InteractionComponent
 
-@onready var interaction_component: InteractionComponent = $"../../InteractionComponent"
+var queued_interaction: bool
 
-func _ready() -> void:
-	state_type = StateType.Type.INTERACT
+func _init(
+		p_owner_entity: Entity,
+		p_state_type: StateType.Type,
+		p_input_layer_entry: InputLayerEntry
+) -> void:
+	super(p_owner_entity, p_state_type, p_input_layer_entry)
+	queued_interaction = false
+	interaction_component = owner_entity.get_component(InteractionComponent)
 
 func enter() -> void:
 	queued_interaction = false

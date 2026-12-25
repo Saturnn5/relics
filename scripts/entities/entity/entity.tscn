@@ -1,11 +1,91 @@
 [gd_scene format=3 uid="uid://d2mymcb382px1"]
 
 [ext_resource type="Script" uid="uid://dyhs2tllfqqxv" path="res://scripts/entities/entity/entity.gd" id="1_l30ss"]
-[ext_resource type="Script" uid="uid://conkktktmmvwj" path="res://scripts/state_machine/state_machine.gd" id="2_tfxal"]
 [ext_resource type="Script" uid="uid://chfpfanywb54o" path="res://scripts/components/movement_component.gd" id="3_8ftqj"]
-[ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://scripts/components/action_buffer_component.gd" id="4_1na3m"]
+[ext_resource type="Script" uid="uid://dkmerpuvkps40" path="res://scripts/components/action_buffer/action_buffer_component.gd" id="4_1na3m"]
 [ext_resource type="Script" uid="uid://crtudulpo5712" path="res://scripts/components/stats_component.gd" id="5_lkmdb"]
 [ext_resource type="Script" uid="uid://dy82b7rc8hm3b" path="res://resources/stats/entity_stats.gd" id="6_ckkl4"]
+
+[sub_resource type="GDScript" id="GDScript_o8aek"]
+script/source = "class_name StateMachine extends EntityComponent
+
+signal on_state_changed(State)
+
+var states: Dictionary
+
+var starting_state: StateType.Type
+var current_state: State
+
+var action_to_state: Dictionary = {
+	Action.Type.DASH: StateType.Type.DASH,
+	Action.Type.ATTACK: StateType.Type.ATTACK,
+	Action.Type.INTERACT: StateType.Type.INTERACT,
+}
+# ordered by action priority
+var action_priority: Array[Action.Type] = [
+	Action.Type.DASH,
+	Action.Type.ATTACK,
+	Action.Type.INTERACT
+]
+
+var input_controller: StateMachineInputController
+
+func _init(
+		p_owner_entity: Entity,
+		has_input_controller: bool,
+		p_states: Array[State]
+) -> void:
+	super(p_owner_entity)
+	states = {}
+	current_state = null
+	
+	if has_input_controller:
+		input_controller = StateMachineInputController.new(self)
+	
+	for state in p_states:
+		register_state(state)
+	
+	starting_state = p_states[0].state_type
+	switch_state(starting_state)
+
+func register_state(state: State) -> void:
+	states[state.state_type] = state
+
+func switch_state(next_type: StateType.Type) -> void:
+	if not states.has(next_type):
+		return
+	
+	change_to(states[next_type])
+
+func change_to(next_state: State) -> void:
+	if next_state == current_state: return
+
+	if not current_state.can_be_interupted_by(next_state): return
+
+	if current_state != null:
+		current_state.exit()
+	
+	current_state = next_state
+	current_state.enter()
+	on_state_changed.emit(current_state)
+
+func process(delta: float) -> void:
+	# if current state returns a state, switch to it
+	var next_type: int = current_state.process(delta)
+	if next_type != StateType.Type.NULL:
+		switch_state(next_type)
+		return
+	# check if state should be changed:
+	# Handles action states: dash, attack, interact in that order
+	for action in action_priority:
+		if action_buffer.consume(action):
+			switch_state(action_to_state[action])
+			return
+	# if no action is available, check for move
+	if action_buffer.move_direction != Vector2.ZERO:
+		switch_state(StateType.Type.WALK)
+		return
+"
 
 [sub_resource type="Resource" id="Resource_hfl8n"]
 script = ExtResource("6_ckkl4")
@@ -13,15 +93,18 @@ metadata/_custom_type_script = "uid://dy82b7rc8hm3b"
 
 [node name="Entity" type="Node2D" unique_id=666498363]
 script = ExtResource("1_l30ss")
+entity_type = null
+entity_id = null
 
 [node name="StateMachine" type="Node" parent="." unique_id=257995118]
-script = ExtResource("2_tfxal")
+script = SubResource("GDScript_o8aek")
 
 [node name="MovementComponent" type="Node" parent="." unique_id=1955018706]
 script = ExtResource("3_8ftqj")
 
 [node name="ActionBufferComponent" type="Node" parent="." unique_id=1435395016]
 script = ExtResource("4_1na3m")
+action_lifetime = null
 
 [node name="StatsComponent" type="Node" parent="." unique_id=1347259813]
 script = ExtResource("5_lkmdb")
