@@ -10,7 +10,7 @@ func _ready() -> void:
 	interactable_component.set_interaction_area(interaction_area)
 	interaction_component = InteractionComponent.new(self, interaction_area)
 
-	state_machine.initialize(StateType.Type.IDLE)
+	state_machine.initialize(State.Type.IDLE)
 
 	var split: AttackMove = create_triple_shot()
 	#add_bomb_chain(slash.actions[0])

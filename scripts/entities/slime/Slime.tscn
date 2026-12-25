@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dqdkejvubto8g" path="res://data/sprites/slime_temp.png" id="1_hsbk2"]
 [ext_resource type="Script" path="res://scripts/state_machine/state_machine.gd" id="3_pidip"]
 [ext_resource type="Script" uid="uid://dpmq4vxwjwukn" path="res://scripts/components/action_buffer/states/state_idle.gd" id="5_ysnbw"]
-[ext_resource type="Script" uid="uid://b5v1y8cg7o42k" path="res://scripts/components/action_buffer/states/state_walk.gd" id="6_g7g2s"]
+[ext_resource type="Script" uid="uid://b5v1y8cg7o42k" path="res://scripts/components/action_buffer/states/state_move.gd" id="6_g7g2s"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/collision_boxes/hurt_box/hurt_box.tscn" id="6_pidip"]
 [ext_resource type="Script" uid="uid://cr580bxnyg2g" path="res://scripts/components/action_buffer/states/state_attack.gd" id="7_rxsab"]
 [ext_resource type="Script" uid="uid://cyioyabg0jvwp" path="res://scripts/components/health_component.gd" id="8_fak1r"]

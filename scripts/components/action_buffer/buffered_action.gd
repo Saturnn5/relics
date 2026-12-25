@@ -1,11 +1,11 @@
 class_name BufferedAction extends RefCounted
 
-var action: int
+var action: Action.Type
 var direction: Vector2
 var birthday: float
 
 func _init(
-		p_command: int,
+		p_command: Action.Type,
 		p_direction: Vector2
 ) -> void:
 	action = p_command

@@ -1,7 +1,7 @@
 class_name Slime extends Entity
 
 func _ready() -> void:
-	state_machine.initialize(StateType.Type.IDLE)
+	state_machine.initialize(State.Type.IDLE)
 
 	var stomp: AttackMove = create_stomp_attack()
 	attack_component.combo.moves.append(stomp)

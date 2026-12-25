@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c4yelj3asf38u" path="res://data/sprites/merchant.png" id="2_jy054"]
 [ext_resource type="Script" path="res://scripts/state_machine/state_machine.gd" id="3_2xgwb"]
 [ext_resource type="Script" uid="uid://dpmq4vxwjwukn" path="res://scripts/components/action_buffer/states/state_idle.gd" id="4_eiuyb"]
-[ext_resource type="Script" uid="uid://b5v1y8cg7o42k" path="res://scripts/components/action_buffer/states/state_walk.gd" id="5_5clxl"]
+[ext_resource type="Script" uid="uid://b5v1y8cg7o42k" path="res://scripts/components/action_buffer/states/state_move.gd" id="5_5clxl"]
 [ext_resource type="Script" uid="uid://cr580bxnyg2g" path="res://scripts/components/action_buffer/states/state_attack.gd" id="6_w0lia"]
 [ext_resource type="Script" uid="uid://chfpfanywb54o" path="res://scripts/components/movement_component.gd" id="8_krwqq"]
 [ext_resource type="Script" uid="uid://cyioyabg0jvwp" path="res://scripts/components/health_component.gd" id="9_jjkjd"]

@@ -13,13 +13,13 @@ signal on_state_changed(State)
 
 var states: Dictionary
 
-var starting_state: StateType.Type
+var starting_state: State.Type
 var current_state: State
 
 var action_to_state: Dictionary = {
-	Action.Type.DASH: StateType.Type.DASH,
-	Action.Type.ATTACK: StateType.Type.ATTACK,
-	Action.Type.INTERACT: StateType.Type.INTERACT,
+	Action.Type.DASH: State.Type.DASH,
+	Action.Type.ATTACK: State.Type.ATTACK,
+	Action.Type.INTERACT: State.Type.INTERACT,
 }
 # ordered by action priority
 var action_priority: Array[Action.Type] = [
@@ -51,7 +51,7 @@ func _init(
 func register_state(state: State) -> void:
 	states[state.state_type] = state
 
-func switch_state(next_type: StateType.Type) -> void:
+func switch_state(next_type: State.Type) -> void:
 	if not states.has(next_type):
 		return
 	
@@ -72,7 +72,7 @@ func change_to(next_state: State) -> void:
 func process(delta: float) -> void:
 	# if current state returns a state, switch to it
 	var next_type: int = current_state.process(delta)
-	if next_type != StateType.Type.NULL:
+	if next_type != State.Type.NULL:
 		switch_state(next_type)
 		return
 	# check if state should be changed:
@@ -83,7 +83,7 @@ func process(delta: float) -> void:
 			return
 	# if no action is available, check for move
 	if action_buffer.move_direction != Vector2.ZERO:
-		switch_state(StateType.Type.WALK)
+		switch_state(State.Type.WALK)
 		return
 "
 

@@ -11,8 +11,11 @@ var actions: Array[BufferedAction] = []
 # ordered by action priority
 var action_priority: Array[Action.Type] = [
 	Action.Type.DASH,
+	Action.Type.SPELL,
 	Action.Type.ATTACK,
-	Action.Type.INTERACT
+	Action.Type.INTERACT,
+	Action.Type.MOVE,
+	Action.Type.IDLE
 ]
 
 var states: Dictionary
@@ -20,9 +23,9 @@ var states: Dictionary
 var current_state: State
 
 var action_to_state: Dictionary = {
-	Action.Type.DASH: StateType.Type.DASH,
-	Action.Type.ATTACK: StateType.Type.ATTACK,
-	Action.Type.INTERACT: StateType.Type.INTERACT,
+	Action.Type.DASH: State.Type.DASH,
+	Action.Type.ATTACK: State.Type.ATTACK,
+	Action.Type.INTERACT: State.Type.INTERACT,
 	}
 
 var input_controller: InputLayerHandler
@@ -65,7 +68,10 @@ func clear() -> void:
 func register_state(state: State) -> void:
 	states[state.state_type] = state
 
-func switch_state(next_type: StateType.Type) -> void:
+func takes_priority(a: Action.Type, b: Action.Type) -> bool:
+	return action_priority.find(a) < action_priority.find(b)
+
+func switch_state(next_type: State.Type) -> void:
 	var state: State = states.get(next_type, null)
 	if state == null: return
 
@@ -76,12 +82,20 @@ func change_to(next_state: State) -> void:
 
 	if not current_state.can_be_interupted_by(next_state): return
 
+	var next_actions: Array[BufferedAction] = []
+
 	if current_state != null:
-		current_state.exit()
+		next_actions = current_state.exit()
 
 	current_state = next_state
 	current_state.enter()
 	on_state_changed.emit(current_state)
+	
+	while next_actions.size() > 0:
+		process_action(next_actions)
+
+func process_action(p_actions: Array[BufferedAction] = actions) -> void:
+	change_to(current_state.process_action(p_actions.pop_back()))
 
 func process(delta: float) -> void:
 	# action processing
@@ -92,17 +106,11 @@ func process(delta: float) -> void:
 				return p_action.get_age(current_time) < action_lifetime
 	)
 	# state processing
+	# consume actions and push them to the state
+	while actions.size() > 0:
+		process_action()
 	# if current state returns a state, switch to it
 	var next_type: int = current_state.process(delta)
-	if next_type != StateType.Type.NULL:
+	if next_type != State.Type.NULL:
 		switch_state(next_type)
 		return
-	# check if state should be changed:
-	# Handles action states: dash, attack, interact in that order
-	var action: BufferedAction = actions.pop_back()
-	if action != null:
-		switch_state(action_to_state[action.action])
-		return
-	# if no action is available, check for move
-	if move_direction != Vector2.ZERO:
-		switch_state(StateType.Type.WALK)

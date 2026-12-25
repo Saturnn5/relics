@@ -1,7 +1,7 @@
 class_name NPC extends Entity
 
 func _ready() -> void:
-	state_machine.initialize(StateType.Type.IDLE)
+	state_machine.initialize(State.Type.IDLE)
 
 func initialize(
 		size: int,

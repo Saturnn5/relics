@@ -31,7 +31,7 @@ var interactable_component: InteractableComponent
 
 func _ready() -> void:
 	if state_machine != null:
-		state_machine.initialize(StateType.Type.IDLE)
+		state_machine.initialize(State.Type.IDLE)
 
 func _physics_process(_delta):
 	state_machine._physics_process(_delta)
