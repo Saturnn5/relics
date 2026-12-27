@@ -1,14 +1,21 @@
-class_name StatsComponent extends Node
+class_name StatsComponent extends EntityComponent
 
 signal on_stats_changed
 
-@export var base_stats: EntityStats
+var base_stats: EntityStats
 var current_stats: EntityStats
 
 var active_buffs: Array[ActiveBuff] = []
 var next_buff_id: int = 0
 
-func _ready() -> void:
+func _init(
+	p_owner_entity: Entity,
+	stats: EntityStats
+) -> void:
+	super(p_owner_entity)
+	owner_entity.register_for_process(self)
+	
+	base_stats = stats
 	refresh_stats()
 
 func add_buff(
@@ -72,7 +79,7 @@ func refresh_stats() -> void:
 		if buff.modifier.modifier == StatModifier.ModifierType.MULTIPLICATIVE:
 			current_stats.apply_modifier(buff.modifier)
 
-func _process(delta: float) -> void:
+func process_component(delta: float) -> void:
 	var expired_ids: Array[int] = []
 
 	for buff in active_buffs:

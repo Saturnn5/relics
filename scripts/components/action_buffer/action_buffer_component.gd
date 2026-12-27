@@ -33,11 +33,13 @@ func _init(
 		has_input_controller: bool
 ) -> void:
 	super(p_owner_entity)
+	owner_entity.register_for_process(self)
+	
 	current_state = null
 
 	if has_input_controller:
 		input_controller = InputLayerHandler.new(self)
-
+	
 	change_to(
 		ObjectFactory.make_state(
 			owner_entity,
@@ -88,7 +90,7 @@ func change_to(next_state: State) -> void:
 func process_action(p_actions: Array[BufferedAction] = actions) -> void:
 	change_to(current_state.process_action(p_actions.pop_back()))
 
-func process() -> void:
+func process_component(_delta: float) -> void:
 	# action processing
 	var current_time: float = Time.get_ticks_msec()
 	# remove any actions that have expired

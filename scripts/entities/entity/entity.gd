@@ -5,14 +5,20 @@ var action_buffer: ActionBufferComponent
 var attack_component: AttackComponent
 @onready var inventory_component: InventoryComponent = get_inventory_component()
 @onready var health_component: HealthComponent = get_health_component()
-@onready var stats_component: StatsComponent = get_stats_component()
+var stats_component: StatsComponent
 @onready var economy_component: EconomyComponent = get_economy_component()
 var interaction_component: InteractionComponent
 var interactable_component: InteractableComponent
 
+var processed_components: Array[EntityComponent]
+
+func register_for_process(component: Component) -> void:
+	if component != null:
+		processed_components.append(component)
+
 func _process(_delta):
-	if action_buffer == null: return
-	action_buffer.process()
+	for component in processed_components:
+		component.process_component()
 
 func _physics_process(_delta):
 	# movement component is responsible for calculating velocity
@@ -21,8 +27,6 @@ func _physics_process(_delta):
 	move_and_slide()
 
 func get_stats_component() -> StatsComponent:
-	if stats_component == null:
-		stats_component = get_node_or_null("StatsComponent")
 	return stats_component
 
 func get_economy_component() -> EconomyComponent:
