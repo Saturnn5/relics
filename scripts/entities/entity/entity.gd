@@ -4,26 +4,32 @@ var movement_component: MovementComponent
 var action_buffer: ActionBufferComponent
 var attack_component: AttackComponent
 @onready var inventory_component: InventoryComponent = get_inventory_component()
-@onready var health_component: HealthComponent = get_health_component()
+var health_component: HealthComponent
 var stats_component: StatsComponent
 @onready var economy_component: EconomyComponent = get_economy_component()
 var interaction_component: InteractionComponent
 var interactable_component: InteractableComponent
 
 var processed_components: Array[EntityComponent]
+var input_components: Array[ControllerComponent]
 
-func register_for_process(component: Component) -> void:
+func register_for_process(component: EntityComponent) -> void:
 	if component != null:
 		processed_components.append(component)
 
-func _process(_delta):
-	for component in processed_components:
-		component.process_component()
+func register_for_input(component: ControllerComponent) -> void:
+	if component != null:
+		input_components.append(component)
+		
 
-func _physics_process(_delta):
+func _process(delta):
+	for component in processed_components:
+		component.process_component(delta)
+
+func _physics_process(delta):
 	# movement component is responsible for calculating velocity
 	# entity moves with the velocity
-	velocity = movement_component.update(_delta)
+	velocity = movement_component.update(delta)
 	move_and_slide()
 
 func get_stats_component() -> StatsComponent:
@@ -43,8 +49,6 @@ func get_inventory_component() -> InventoryComponent:
 	return inventory_component
 
 func get_health_component() -> HealthComponent:
-	if health_component == null:
-		health_component = get_node_or_null("HealthComponent")
 	return health_component
 
 func get_movement_component() -> MovementComponent:

@@ -1,4 +1,11 @@
-class_name HealthComponent extends Node
+class_name HealthComponent extends EntityComponent
+
+signal take_damage(damage: float)
+signal death()
+signal health_changed()
+
+var stats_component: StatsComponent
+var attack_component: AttackComponent
 
 var max_health: float
 var health: float
@@ -9,27 +16,28 @@ var damage_reduction: float
 var immunity_time: float
 var dodge_chance: float
 
-var health_regen_rate: float = 1.0
+@export var health_regen_rate: float = 1.0
 
-var health_regen_start_timer: float = 0.0
-var health_regen_timer: float = 0.0
-var immunity_timer: float = 0.0
+var health_regen_start_timer: float
+var health_regen_timer: float
+var immunity_timer: float
 
-signal take_damage(damage: float)
-signal death()
-signal health_changed()
+func _init(p_owner_entity: Entity) -> void:
+	super(p_owner_entity)
+	owner_entity.register_for_process(self)
+	stats_component = owner_entity.get_stats_component()
+	attack_component = owner_entity.get_attack_component()
 
-@onready var stats_component: StatsComponent = $"..".get_stats_component()
-@onready var attack_component: AttackComponent = $"..".get_attack_component()
-
-func _ready() -> void:
-	await get_tree().process_frame
 	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	if attack_component:
 		attack_component.attack_ended.connect(_on_attack_ended)
 	_on_stats_refreshed()
+	
+	health_regen_start_timer = 0.0
+	health_regen_timer = 0.0
+	immunity_timer = 0.0
+	
 	health = max_health
-	pass
 
 func attacked(attack: Attack) -> void:
 
@@ -45,10 +53,10 @@ func attacked(attack: Attack) -> void:
 
 	if health <= 0:
 		death.emit()
-		get_parent().queue_free()
+		owner_entity.queue_free()
 	pass
 
-func _process(delta: float) -> void:
+func process_component(delta: float) -> void:
 	if health < max_health:
 		# health regen begins after health_regen_start seconds
 		# and heals for health_regen every health_regen_rate seconds
