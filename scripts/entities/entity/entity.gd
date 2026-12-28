@@ -6,7 +6,7 @@ var attack_component: AttackComponent
 var inventory_component: InventoryComponent
 var health_component: HealthComponent
 var stats_component: StatsComponent
-@onready var economy_component: EconomyComponent = get_economy_component()
+var economy_component: EconomyComponent
 var interaction_component: InteractionComponent
 var interactable_component: InteractableComponent
 
@@ -41,8 +41,6 @@ func get_stats_component() -> StatsComponent:
 	return stats_component
 
 func get_economy_component() -> EconomyComponent:
-	if economy_component == null:
-		economy_component = get_node_or_null("EconomyComponent")
 	return economy_component
 
 func get_attack_component() -> AttackComponent:
