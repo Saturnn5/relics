@@ -1,4 +1,4 @@
-class_name EconomyComponent extends Node
+class_name EconomyComponent extends Component
 
 var coins: int
 var coin_mult: float

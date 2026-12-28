@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bgmqubk55ot0f" path="res://scripts/entities/player/player.gd" id="1_gx6sm"]
 [ext_resource type="Texture2D" uid="uid://c33k1hlf1nf03" path="res://data/sprites/nator_temp.png" id="2_yqrof"]
-[ext_resource type="Script" uid="uid://dex2djax7ih00" path="res://scripts/components/inventory_component/inventory_component.gd" id="11_50fht"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/collision_boxes/hurt_box/hurt_box.tscn" id="13_qpopc"]
-[ext_resource type="Script" uid="uid://d0lqmcspxodji" path="res://scripts/components/economy_component.gd" id="16_we0b7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vtle1"]
 size = Vector2(6, 7)
@@ -24,12 +22,6 @@ texture = ExtResource("2_yqrof")
 position = Vector2(0, 4.5)
 shape = SubResource("RectangleShape2D_vtle1")
 debug_color = Color(0.65882355, 0.003921569, 0.9882353, 0.41960785)
-
-[node name="InventoryComponent" type="Node" parent="." unique_id=268479920]
-script = ExtResource("11_50fht")
-
-[node name="EconomyComponent" type="Node" parent="." unique_id=1746201593]
-script = ExtResource("16_we0b7")
 
 [node name="HurtBox" parent="." unique_id=518887654 node_paths=PackedStringArray("health_component") instance=ExtResource("13_qpopc")]
 health_component = NodePath("")

@@ -1,52 +1,32 @@
-class_name InventoryComponent extends Node
+class_name InventoryComponent extends EntityComponent
 
-var main_inventory: MainInventory = MainInventory.new(12, self)
-var rune_inventory: RuneInventory = RuneInventory.new(1, self)
-var equipment_inventory: EquipmentInventory = EquipmentInventory.new(1, self)
+var main_inventory: MainInventory
+var rune_inventory: RuneInventory
+var equipment_inventory: EquipmentInventory
 
 # stat buff ids for all items from each inventory
-var equipment_buff_ids: Dictionary = {}
-var relic_buff_ids: Dictionary = {}
-var rune_buff_ids: Dictionary = {}
+var equipment_buff_ids: Dictionary
+var relic_buff_ids: Dictionary
+var rune_buff_ids: Dictionary
 
 var inventory_size: float
 var equipment_size: float
 var rune_size: float
 
-@onready var owner_entity: Entity = $".."
-@onready var stats_component: StatsComponent = owner_entity.get_stats_component()
+var stats_component: StatsComponent
 
-func _ready() -> void:
+func _init(p_owner: Entity) -> void:
+	super(p_owner)
+	stats_component = owner_entity.get_stats_component()
 	stats_component.on_stats_changed.connect(_on_stats_refreshed)
-
-func _on_stats_refreshed() -> void:
-	inventory_size = stats_component.get_inventory_size()
-	equipment_size = stats_component.get_equipment_inventory_size()
-	rune_size = stats_component.get_rune_inventory_size()
-
-	var i_size: int = (int)(inventory_size)
-	while main_inventory.slots.size() != i_size:
-		if main_inventory.slots.size() < i_size:
-			main_inventory.add_slot(InventorySlot.SlotType.GENERIC)
-		else:
-			main_inventory.remove_slot(InventorySlot.SlotType.GENERIC)
-
-	var ei_size: int = (int)(equipment_size)
-	while equipment_inventory.slots.size() != ei_size:
-		if equipment_inventory.slots.size() < ei_size:
-			equipment_inventory.add_slot(InventorySlot.SlotType.ARTIFACT)
-		else:
-			if equipment_inventory.slots.size() > 4:
-				equipment_inventory.remove_slot(InventorySlot.SlotType.ARTIFACT)
-			else:
-				break
-
-	var ri_size: int = (int)(rune_size)
-	while rune_inventory.slots.size() != ri_size:
-		if rune_inventory.slots.size() < ri_size:
-			rune_inventory.add_slot(InventorySlot.SlotType.RUNE)
-		else:
-			rune_inventory.remove_slot(InventorySlot.SlotType.RUNE)
+	
+	main_inventory = MainInventory.new(0, self)
+	rune_inventory = RuneInventory.new(0, self)
+	equipment_inventory = EquipmentInventory.new(0, self)
+	
+	equipment_buff_ids = {}
+	relic_buff_ids = {}
+	rune_buff_ids = {}
 
 # returns true if the entire item stack was added
 func add_item(
@@ -99,7 +79,7 @@ func spawn_item_pickup(
 			cap_drop_range(world_position)
 	)
 
-	get_tree().current_scene.add_child(drop.get_interaction_area())
+	owner_entity.get_tree().current_scene.add_child(drop.get_interaction_area())
 	
 	drop.initialize(item, quantity)
 
@@ -210,7 +190,6 @@ func apply_modifiers(
 
 	buff_ids_by_item[item.id] = buff_ids
 
-
 func remove_modifiers(
 		item: ItemData,
 		quantity: int,
@@ -237,3 +216,32 @@ func remove_modifiers(
 
 	if buff_ids.is_empty():
 		buff_ids_by_item.erase(item.id)
+
+func _on_stats_refreshed() -> void:
+	inventory_size = stats_component.get_inventory_size()
+	equipment_size = stats_component.get_equipment_inventory_size()
+	rune_size = stats_component.get_rune_inventory_size()
+
+	var i_size: int = (int)(inventory_size)
+	while main_inventory.slots.size() != i_size:
+		if main_inventory.slots.size() < i_size:
+			main_inventory.add_slot(InventorySlot.SlotType.GENERIC)
+		else:
+			main_inventory.remove_slot(InventorySlot.SlotType.GENERIC)
+
+	var ei_size: int = (int)(equipment_size)
+	while equipment_inventory.slots.size() != ei_size:
+		if equipment_inventory.slots.size() < ei_size:
+			equipment_inventory.add_slot(InventorySlot.SlotType.ARTIFACT)
+		else:
+			if equipment_inventory.slots.size() > 4:
+				equipment_inventory.remove_slot(InventorySlot.SlotType.ARTIFACT)
+			else:
+				break
+
+	var ri_size: int = (int)(rune_size)
+	while rune_inventory.slots.size() != ri_size:
+		if rune_inventory.slots.size() < ri_size:
+			rune_inventory.add_slot(InventorySlot.SlotType.RUNE)
+		else:
+			rune_inventory.remove_slot(InventorySlot.SlotType.RUNE)

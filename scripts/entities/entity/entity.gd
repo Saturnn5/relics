@@ -3,7 +3,7 @@ class_name Entity extends CharacterBody2D
 var movement_component: MovementComponent
 var action_buffer: ActionBufferComponent
 var attack_component: AttackComponent
-@onready var inventory_component: InventoryComponent = get_inventory_component()
+var inventory_component: InventoryComponent
 var health_component: HealthComponent
 var stats_component: StatsComponent
 @onready var economy_component: EconomyComponent = get_economy_component()
@@ -49,8 +49,6 @@ func get_attack_component() -> AttackComponent:
 	return attack_component
 
 func get_inventory_component() -> InventoryComponent:
-	if inventory_component == null:
-		inventory_component = get_node_or_null("InventoryComponent")
 	return inventory_component
 
 func get_health_component() -> HealthComponent:
