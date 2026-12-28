@@ -12,7 +12,7 @@ class_name EntityStats extends Resource
 @export var damage_reduction: float = 1.0
 # time in seconds that the entity will be immune to damage after taking damage
 @export var immunity_time: float = 0.5
-# multiplier for size of the entity's hurtbox (1.0 = normal size)
+# multiplier for size of the entity's hurtbox (1.0 = normal size = 8px by 8px)
 @export var hurtbox_size: float = 1.0
 
 @export var melee_damage: float = 1.0

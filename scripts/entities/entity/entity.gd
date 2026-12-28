@@ -9,6 +9,7 @@ var stats_component: StatsComponent
 var economy_component: EconomyComponent
 var interaction_component: InteractionComponent
 var interactable_component: InteractableComponent
+var hurtbox_component: HurtboxComponent
 
 var processed_components: Array[EntityComponent]
 var input_components: Array[ControllerComponent]
@@ -28,7 +29,7 @@ func _process(delta):
 func _physics_process(delta):
 	# movement component is responsible for calculating velocity
 	# entity moves with the velocity
-	velocity = movement_component.update(delta)
+	velocity = movement_component.find_velocity(delta)
 	move_and_slide()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -63,3 +64,6 @@ func get_interaction_component() -> InteractionComponent:
 
 func get_interactable_component() -> InteractableComponent:
 	return interactable_component
+
+func get_hurtbox_component() -> HurtboxComponent:
+	return hurtbox_component

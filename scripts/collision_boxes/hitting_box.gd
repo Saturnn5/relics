@@ -52,16 +52,18 @@ func _build_shape(shape_data: HitboxShapeData) -> void:
 	add_child(collider)
 
 func _area_entered(a: Area2D) -> void:
-	if a is HurtingBox:
-		# Check to disable entities' attacks from damaging the initiator
-		if a.owner != context.initiator:
-			a.apply_attack(attack)
-
-			hit_target.emit(
-					a.owner,
-					attack,
-					context
-			)
+	if not a is HurtboxArea: return
+	if a.owner == context.initiator: return
+	
+	var hurtbox_area: HurtboxArea = a as HurtboxArea
+	var hurtbox: HurtboxComponent = hurtbox_area.hurtbox_component
+	
+	hurtbox.apply_attack(attack)
+	hit_target.emit(
+			hurtbox.owner_entity,
+			attack,
+			context
+	)
 
 func _exit_tree():
 	lifetime = null

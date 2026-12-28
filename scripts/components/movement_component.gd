@@ -43,7 +43,7 @@ func _init(p_owner: Entity) -> void:
 	
 	_on_stats_refreshed()
 
-func update(delta: float) -> Vector2:
+func find_velocity(delta: float) -> Vector2:
 	# dash cooldown
 	if dash_cooldown_timer > 0.0:
 		dash_cooldown_timer -= delta

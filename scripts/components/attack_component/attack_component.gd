@@ -5,6 +5,7 @@ signal hitbox_hit(victim: Entity, attack: Attack)
 signal chain_ended
 
 var attacking: bool
+
 var player_damage: float
 
 var combo: AttackComboSystem
@@ -20,12 +21,9 @@ func _init(p_owner: Entity) -> void:
 	attacking = false
 	player_damage = 0
 
-	
 	combo = AttackComboSystem.new(self)
 	executor = AttackExecutorSystem.new(self, movement_component)
 
-func _ready() -> void:
-	await owner_entity.get_tree().process_frame
 	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	_on_stats_refreshed()
 

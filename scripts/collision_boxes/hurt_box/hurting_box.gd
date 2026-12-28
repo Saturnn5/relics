@@ -1,6 +1,6 @@
 class_name HurtingBox extends Area2D
 
-@export var health_component: HealthComponent
+var health_component: HealthComponent
 
 signal hit_received(attack: Attack)
 
