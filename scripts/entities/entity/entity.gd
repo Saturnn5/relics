@@ -20,7 +20,6 @@ func register_for_process(component: EntityComponent) -> void:
 func register_for_input(component: ControllerComponent) -> void:
 	if component != null:
 		input_components.append(component)
-		
 
 func _process(delta):
 	for component in processed_components:
@@ -31,6 +30,12 @@ func _physics_process(delta):
 	# entity moves with the velocity
 	velocity = movement_component.update(delta)
 	move_and_slide()
+
+func _unhandled_input(event: InputEvent) -> void:
+	for component in input_components:
+		if component.process_input(event):
+			get_viewport().set_input_as_handled()
+			return
 
 func get_stats_component() -> StatsComponent:
 	return stats_component

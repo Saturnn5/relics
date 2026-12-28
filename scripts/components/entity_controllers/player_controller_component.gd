@@ -7,9 +7,11 @@ func _init(
 		p_action_buffer: ActionBufferComponent
 ) -> void:
 	super(p_owner, p_action_buffer)
+	owner_entity.register_for_process(self)
+	
 	previous_direction = Vector2.ZERO
 
-func process(_delta: float) -> void:
+func process_component(_delta: float) -> void:
 	var direction: Vector2
 	
 	if InputManager.can_process_input(InputManager.InputGroup.MOVEMENT):
@@ -28,19 +30,16 @@ func process(_delta: float) -> void:
 		)
 		previous_direction = direction
 
-func unhandled_input(event: InputEvent) -> void:
+func process_input(event: InputEvent) -> bool:
 	if event.is_action_pressed("lmb"):
 		if InputManager.can_process_input(
 				InputManager.InputGroup.COMBAT
 		):
 			action_buffer.push(
 					Action.Type.ATTACK,
-					(
-							owner_entity.get_viewport().get_mouse_position()
-							- owner_entity.global_position
-					).normalized()
+					(owner_entity.get_global_mouse_position()).normalized()
 			)
-
+			return true
 	elif event.is_action_pressed("dash"):
 		if InputManager.can_process_input(
 				InputManager.InputGroup.MOVEMENT
@@ -54,9 +53,11 @@ func unhandled_input(event: InputEvent) -> void:
 							"move down"
 					)
 			)
-
+			return true
 	elif event.is_action_pressed('interact'):
 		if InputManager.can_process_input(
 				InputManager.InputGroup.INTERACTION
 		):
 			action_buffer.push(Action.Type.INTERACT)
+			return true
+	return false

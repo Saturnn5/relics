@@ -8,3 +8,6 @@ func _init(
 ) -> void:
 	super(p_owner)
 	action_buffer = p_action_buffer
+# returns whether the input event was handled
+func process_input(_event: InputEvent) -> bool:
+	return false

@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://c33k1hlf1nf03" path="res://data/sprites/nator_temp.png" id="2_yqrof"]
 [ext_resource type="Script" uid="uid://dex2djax7ih00" path="res://scripts/components/inventory_component/inventory_component.gd" id="11_50fht"]
 [ext_resource type="PackedScene" uid="uid://867usui8fyxl" path="res://scripts/collision_boxes/hurt_box/hurt_box.tscn" id="13_qpopc"]
-[ext_resource type="Script" uid="uid://biq4gs10mckth" path="res://scripts/components/entity_controllers/player_controller_component.gd" id="15_gt4e4"]
 [ext_resource type="Script" uid="uid://d0lqmcspxodji" path="res://scripts/components/economy_component.gd" id="16_we0b7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vtle1"]
@@ -39,6 +38,3 @@ health_component = NodePath("")
 position = Vector2(-0.0018080232, 4.000002)
 scale = Vector2(1.0000005, 1.0000005)
 shape = SubResource("RectangleShape2D_pgwtq")
-
-[node name="PlayerController" type="Node" parent="." unique_id=548545435]
-script = ExtResource("15_gt4e4")
