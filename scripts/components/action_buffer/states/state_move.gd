@@ -14,8 +14,22 @@ func enter() -> void:
 	movement_component.set_direction(buffered_action.direction)
 
 func process_action(action: BufferedAction) -> State:
-	if action.action == Action.Type.MOVE or can_be_interrupted_by(action.action):
-		return ObjectFactory.make_state(owner_entity, action, input_layer_entry)
-	# update movement direction if action is a move action
-	movement_component.set_direction(action.direction)
+	if can_be_interrupted_by(action.action):
+		return ObjectFactory.make_state(
+			owner_entity,
+			action,
+			input_layer_entry
+		)
+	
+	if action.action == Action.Type.MOVE:
+		if action.direction == Vector2.ZERO:
+			movement_component.set_direction(Vector2.ZERO)
+			return ObjectFactory.make_state(
+					owner_entity,
+					BufferedAction.new(Action.Type.IDLE, Vector2.ZERO),
+					input_layer_entry
+			)
+		else:
+			# update movement direction if action is a move action
+			movement_component.set_direction(action.direction)
 	return null
