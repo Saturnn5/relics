@@ -10,11 +10,10 @@ var texture: Texture2D
 var flash_tween: Tween
 
 func _init(
-		p_owner: Entity,
-		p_texture: Texture2D
+		p_owner: Entity
 ) -> void:
 	super(p_owner)
-	texture = p_texture
+	texture = p_owner.get_sprite()
 
 	_create_sprite()
 

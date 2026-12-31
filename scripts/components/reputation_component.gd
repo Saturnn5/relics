@@ -1,14 +1,18 @@
-class_name ReputationComponent extends Node
+class_name ReputationComponent extends EntityComponent
 
 signal became_enemy(Entity)
 signal became_neutral(Entity)
 signal became_ally(Entity)
 
-var relationships: Dictionary[Entity, float] = {}
-var enemies: Array[Entity] = []
-var allies: Array[Entity] = []
+var relationships: Dictionary[Entity, float]
+var enemies: Array[Entity]
+var allies: Array[Entity]
 
-@onready var owner_entity: Entity = $".."
+func _init(p_owner: Entity) -> void:
+	super(p_owner)
+	relationships = {}
+	enemies = []
+	allies = []
 
 func add_relationship(entity: Entity) -> void:
 	relationships.set(entity, 1)

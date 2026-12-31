@@ -1,40 +1,34 @@
 class_name GameManager extends Node
 
-@export var player_scene: PackedScene
-
-var player: Node
-
 @onready var world: Node = $"../World"
 
 func _ready() -> void:
-	_spawn_player()
+	#_spawn_player()
 
-	_setup_ui()
+	#_setup_ui()
 
-	_spawn_test_items()
+	#_spawn_test_items()
 	
 	#_spawn_merchant_npc()
 	
-	var s: InventoryResource = InventoryResource.new()
-	s.items = []
-	s.size = 4
-	
-
-func _spawn_player() -> void:
-	player = player_scene.instantiate()
-
-	world.add_child(player)
-
-	player.global_position = Vector2(100, 100)
-
+	#var s: InventoryResource = InventoryResource.new()
+	#s.items = []
+	#s.size = 4
+	var entity := Player.new()
+	world.add_child(entity)
+	entity.set_global_position(Vector2(100, 100))
+	var comps: Array[Component] = ObjectFactory.make_components(entity, [SpriteComponent, PlayerControllerComponent, ActionBufferComponent, MovementComponent])
+	for comp in comps:
+		entity.register(comp)
 
 func _setup_ui() -> void:
-	UiManager.initialize(
-			player.inventory_component,
-			player.health_component,
-			player.stats_component,
-			player.economy_component
-	)
+	#UiManager.initialize(
+	#		player.inventory_component,
+	#		player.health_component,
+	#		player.stats_component,
+	#		player.economy_component
+	#)
+	pass
 
 func spawn_item_pickup(
 		item: ItemData,
@@ -101,41 +95,35 @@ func _spawn_test_items() -> void:
 	pickup3.item.max_stack = 16
 
 func _spawn_merchant_npc() -> void:
-	var npc: NPC = preload("res://scripts/entities/NPCs/NPC/npc.tscn").instantiate()
-
-	var size: int = 5
-	var initial_items: Array[ItemData] = [
-		preload("res://data/items/scrap/scrap_basic.tres"),
-		preload("res://data/items/scrap/scrap_basic_2.tres"),
-		preload("res://data/items/scrap/scrap_basic_3.tres"),
-		preload("res://data/items/relics/relic1.tres"),
-		preload("res://data/items/scrap/scrap_basic_3.tres"),
-		]
-	var item_quantities: Array[int] = [
-		10,
-		10,
-		1,
-		1,
-		1
-	]
-	var custom_prices: Array[int] = [
-	#	1,
-	#	1,
+	#var npc: NPC = preload("res://scripts/entities/NPCs/NPC/npc.tscn").instantiate()
+#
+	#var size: int = 5
+	#var initial_items: Array[ItemData] = [
+	#	preload("res://data/items/scrap/scrap_basic.tres"),
+	#	preload("res://data/items/scrap/scrap_basic_2.tres"),
+	#	preload("res://data/items/scrap/scrap_basic_3.tres"),
+	#	preload("res://data/items/relics/relic1.tres"),
+	#	preload("res://data/items/scrap/scrap_basic_3.tres"),
+	#	]
+	#var item_quantities: Array[int] = [
+	#	10,
+	#	10,
 	#	1,
 	#	1,
 	#	1
-	]
-	var shop_economy: EconomyComponent = EconomyComponent.new()
-	shop_economy.add_coins(50)
-	
-	npc.global_position = Vector2(150, 100)
-	world.add_child(npc)
-	
-	npc.initialize(size, initial_items, item_quantities, custom_prices, shop_economy)
-	
-	
-	
-
-	
-
-	
+	#]
+	#var custom_prices: Array[int] = [
+	##	1,
+	##	1,
+	##	1,
+	##	1,
+	##	1
+	#]
+	#var shop_economy: EconomyComponent = EconomyComponent.new()
+	#shop_economy.add_coins(50)
+	#
+	#npc.global_position = Vector2(150, 100)
+	#world.add_child(npc)
+	#
+	#npc.initialize(size, initial_items, item_quantities, custom_prices, shop_economy)
+	pass

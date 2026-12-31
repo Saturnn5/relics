@@ -52,3 +52,34 @@ func make_state(
 
 func free_state(state: State) -> void:
 	state_to_pool[state.state_type].push_back(state)
+
+func _make_dependencies(
+		p_owner: Entity,
+		script: GDScript,
+		dependencies: Dictionary[GDScript, Component]
+) -> void:
+	if not dependencies.has(script):
+		dependencies[script] = script.new(p_owner)
+		
+		for dependency in script.get_dependencies():
+			_make_dependencies(p_owner, dependency, dependencies)
+
+func make_components(
+		owner_entity: Entity,
+		scripts: Array[GDScript]
+) -> Array[Component]:
+	# fills components with initialized scripts
+	var components: Dictionary[GDScript, Component] = {}
+	
+	for script in scripts:
+		_make_dependencies(owner_entity, script, components)
+	
+	for component in components.values():
+		var setup_components: Array[Component] = []
+
+		for script in component.get_dependencies():
+			setup_components.append(components[script])
+		
+		component.setup(setup_components)
+	
+	return components.values()

@@ -8,13 +8,13 @@ func _init(
 		p_input_layer_entry: InputLayerEntry,
 ) -> void:
 	super(p_owner_entity, p_buffered_action, p_input_layer_entry)
-	movement_component = owner_entity.get_movement_component()
+	movement_component = owner_entity.get_component(MovementComponent)
 
 func enter() -> void:
 	movement_component.set_direction(buffered_action.direction)
 
 func process_action(action: BufferedAction) -> State:
-	if can_be_interupdted_by(action.action):
+	if action.action == Action.Type.MOVE or can_be_interrupted_by(action.action):
 		return ObjectFactory.make_state(owner_entity, action, input_layer_entry)
 	# update movement direction if action is a move action
 	movement_component.set_direction(action.direction)

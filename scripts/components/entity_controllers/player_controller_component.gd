@@ -3,13 +3,18 @@ class_name PlayerControllerComponent extends ControllerComponent
 var previous_direction: Vector2
 
 func _init(
-		p_owner: Entity,
-		p_action_buffer: ActionBufferComponent
+		p_owner: Entity
 ) -> void:
-	super(p_owner, p_action_buffer)
+	super(p_owner)
 	owner_entity.register_for_process(self)
 	
 	previous_direction = Vector2.ZERO
+
+static func get_dependencies() -> Array[GDScript]:
+	return super()
+
+func setup(dependencies: Array[Component]) -> void:
+	super(dependencies)
 
 func process_component(_delta: float) -> void:
 	var direction: Vector2

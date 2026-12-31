@@ -12,7 +12,11 @@ var hitbox_scale: float = 1.0
 func _init(p_owner: Entity) -> void:
 	super(p_owner)
 
-	stats_component = owner_entity.get_stats_component()
+static func get_dependencies() -> Array[GDScript]:
+	return [StatsComponent]
+
+func setup(dependencies: Array[Component]) -> void:
+	stats_component = dependencies[StatsComponent]
 
 	_create_hitbox()
 

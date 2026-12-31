@@ -25,8 +25,6 @@ var stats_component: StatsComponent
 
 func _init(p_owner: Entity) -> void:
 	super(p_owner)
-	stats_component = owner_entity.get_stats_component()
-	stats_component.on_stats_changed.connect(_on_stats_refreshed)
 	
 	acceleration = 12.0
 	friction = 18.0
@@ -40,7 +38,14 @@ func _init(p_owner: Entity) -> void:
 	
 	dash_cooldown_timer = 0.0
 	dash_timer = 0.0
-	
+
+static func get_dependencies() -> Array[GDScript]:
+	return [StatsComponent]
+
+func setup(dependencies: Array[Component]) -> void:
+	stats_component = dependencies[0] as StatsComponent
+	stats_component.on_stats_changed.connect(_on_stats_refreshed)
+
 	_on_stats_refreshed()
 
 func find_velocity(delta: float) -> Vector2:
@@ -66,8 +71,13 @@ func find_velocity(delta: float) -> Vector2:
 		)
 		return velocity
 
+	if not direction == Vector2.ZERO:
+		velocity = velocity.lerp(
+				direction * move_speed,
+				clamp(acceleration * delta, 0.0, 1.0)
+		)
 	# only apply friction if no input
-	if direction != Vector2.ZERO:
+	else:
 		velocity = velocity.move_toward(
 				Vector2.ZERO,
 				friction * move_speed * delta

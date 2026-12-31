@@ -8,14 +8,11 @@ var current_stats: EntityStats
 var active_buffs: Array[ActiveBuff] = []
 var next_buff_id: int = 0
 
-func _init(
-	p_owner_entity: Entity,
-	stats: EntityStats
-) -> void:
+func _init(p_owner_entity: Entity) -> void:
 	super(p_owner_entity)
 	owner_entity.register_for_process(self)
 	
-	base_stats = stats
+	base_stats = owner_entity.get_stats_resource()
 	refresh_stats()
 
 func add_buff(
