@@ -37,7 +37,7 @@ func process_input(event: InputEvent) -> bool:
 		):
 			action_buffer.push(
 					Action.Type.ATTACK,
-					(owner_entity.get_global_mouse_position()).normalized()
+					(owner_entity.get_global_mouse_position() - owner_entity.get_global_position()).normalized()
 			)
 			return true
 	elif event.is_action_pressed("dash"):
