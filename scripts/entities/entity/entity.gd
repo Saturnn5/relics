@@ -43,6 +43,9 @@ func get_stats_resource() -> EntityStats:
 func get_sprite() -> Texture2D:
 	return null
 
+func get_attacks() -> Array[AttackMove]:
+	return []
+
 func get_component(script: GDScript) -> Component:
 	if components.has(script):
 		return components[script]

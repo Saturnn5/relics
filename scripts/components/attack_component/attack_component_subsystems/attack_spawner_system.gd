@@ -29,7 +29,7 @@ func _spawn_static_hitbox(
 	hitbox.chain_ended.connect(attack_component._on_chain_ended)
 
 	if action.hitbox.follow_mode == AttackHitboxData.FollowMode.NONE:
-		attack_component.get_tree().current_scene.add_child(hitbox)
+		attack_component.owner_entity.get_tree().current_scene.add_child(hitbox)
 	elif action.hitbox.follow_mode == AttackHitboxData.FollowMode.INITIATOR:
 		context.initiator.add_child(hitbox)
 

@@ -34,7 +34,7 @@ func execute_action(
 	try_dash(action, context, AttackDashData.DashPhase.FORESWING)
 
 	# foreswing
-	await attack_component.get_tree().create_timer(action.timing.foreswing).timeout
+	await attack_component.owner_entity.get_tree().create_timer(action.timing.foreswing).timeout
 
 	# create hitbox
 	spawner_system.spawn_hitbox(action, context)
@@ -49,12 +49,12 @@ func execute_action(
 	# active time
 	try_dash(action, context, AttackDashData.DashPhase.ACTIVE)
 
-	await attack_component.get_tree().create_timer(action.timing.active_time).timeout
+	await attack_component.owner_entity.get_tree().create_timer(action.timing.active_time).timeout
 
 	# backswing
 	try_dash(action, context, AttackDashData.DashPhase.BACKSWING)
 
-	await attack_component.get_tree().create_timer(action.timing.backswing).timeout
+	await attack_component.owner_entity.get_tree().create_timer(action.timing.backswing).timeout
 	# unlock movement
 	if locked_movement:
 		movement_component.enable_movement()

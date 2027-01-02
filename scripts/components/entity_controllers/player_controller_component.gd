@@ -7,14 +7,9 @@ func _init(
 ) -> void:
 	super(p_owner)
 	owner_entity.register_for_process(self)
+	owner_entity.register_for_input(self)
 	
 	previous_direction = Vector2.ZERO
-
-static func get_dependencies() -> Array[GDScript]:
-	return super()
-
-func setup(dependencies: Array[Component]) -> void:
-	super(dependencies)
 
 func process_component(_delta: float) -> void:
 	var direction: Vector2

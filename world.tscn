@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dd67ro0xhvsik" path="res://scripts/game_manager.gd" id="1_f3sb7"]
 
-[sub_resource type="Resource" id="Resource_f3sb7"]
-metadata/__load_path__ = "res://scripts/entities/player/player.tscn"
-
 [node name="Game" type="Node2D" unique_id=1653628631]
 y_sort_enabled = true
 
@@ -12,5 +9,4 @@ y_sort_enabled = true
 
 [node name="GameManager" type="Node" parent="." unique_id=1569480357]
 script = ExtResource("1_f3sb7")
-player_scene = SubResource("Resource_f3sb7")
 metadata/_custom_type_script = "uid://dd67ro0xhvsik"

@@ -16,12 +16,19 @@ var stats_component: StatsComponent
 
 func _init(p_owner: Entity) -> void:
 	super(p_owner)
-	movement_component = owner_entity.get_movement_component()
-	stats_component = owner_entity.get_stats_component()
+
 	attacking = false
 	player_damage = 0
 
+static func get_dependencies() -> Array[GDScript]:
+	return [StatsComponent, MovementComponent]
+
+func setup(dependencies: Array[Component]) -> void:
+	stats_component = dependencies[0]
+	movement_component = dependencies[1]
+	
 	combo = AttackComboSystem.new(self)
+	combo.moves.append(owner_entity.get_attacks()[0])
 	executor = AttackExecutorSystem.new(self, movement_component)
 
 	stats_component.on_stats_changed.connect(_on_stats_refreshed)

@@ -60,7 +60,7 @@ func process_action(action: BufferedAction) -> State:
 func has_input_restrictions() -> bool:
 	if input_layer_entry == null: return false
 	return (
-		not input_layer_entry.allowed_input_groups.is_empty()
-		or not input_layer_entry.consumed_input_groups.is_empty()
+		not input_layer_entry.allowed_groups.is_empty()
+		or not input_layer_entry.consumed_groups.is_empty()
 		or input_layer_entry.blocks_lower_layers
 	)

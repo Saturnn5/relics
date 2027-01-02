@@ -17,7 +17,16 @@ func _ready() -> void:
 	var entity := Player.new()
 	world.add_child(entity)
 	entity.set_global_position(Vector2(100, 100))
-	var comps: Array[Component] = ObjectFactory.make_components(entity, [SpriteComponent, PlayerControllerComponent, ActionBufferComponent, MovementComponent])
+	var comps: Array[Component] = ObjectFactory.make_components(
+			entity, 
+			[
+				SpriteComponent,
+				PlayerControllerComponent,
+				ActionBufferComponent,
+				MovementComponent,
+				AttackComponent
+			]
+	)
 	for comp in comps:
 		entity.register(comp)
 

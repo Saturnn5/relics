@@ -82,9 +82,9 @@ func change_to(next_state: State) -> void:
 	if next_state == null: return
 	if next_state == current_state: return
 
-	if current_state != null:
-		if not current_state.can_be_interrupted_by(next_state.buffered_action.action):
-			return
+	#if current_state != null:
+	#	if not current_state.can_be_interrupted_by(next_state.buffered_action.action):
+	#		return
 
 	var next_actions: Array[BufferedAction] = []
 
@@ -106,10 +106,23 @@ func process_component(_delta: float) -> void:
 	var current_time: float = Time.get_ticks_msec()
 	# remove any actions that have expired
 	actions = actions.filter(
-			func(p_action: BufferedAction):
-				return p_action.get_age(current_time) < action_lifetime
+		func(p_action: BufferedAction):
+			return p_action.get_age(current_time) < action_lifetime
 	)
 	# state processing
 	# consume actions and push them to the state
 	while actions.size() > 0:
 		process_action()
+
+func end_state() -> void:
+	change_to(
+		StateIdle.new(
+		owner_entity,
+		BufferedAction.new(
+			Action.Type.IDLE,
+			Vector2.ZERO
+		),
+		InputLayerEntry.new(self)
+		)
+	)
+	

@@ -1,36 +1,13 @@
 class_name Player extends Entity
 
-func _ready() -> void:	
-	#attack_component = AttackComponent.new(self)
-	#action_buffer = ActionBufferComponent.new(self, true)
-	#movement_component = MovementComponent.new(self)
-	#
-	#interactable_component = InteractableComponent.new([])
-	#var interaction_area: InteractionArea = InteractionArea.new(interactable_component, stats_component.get_interaction_range())
-	#interactable_component.set_interaction_area(interaction_area)
-	#interaction_component = InteractionComponent.new(self, interaction_area)
-
-	#var split: AttackMove = create_triple_shot()
-	##add_bomb_chain(slash.actions[0])
-	##add_shockwave_to(slash.actions[0])
-
-	#var lunge: AttackMove = create_lunge_attack()
-	##add_delayed_explosion(lunge.actions[0])
-
-	#var stomp: AttackMove = create_stomp_attack()
-	##add_triple_shockwave(stomp.actions[0])
-
-	#await get_tree().process_frame
-	#attack_component.combo.moves.append(split)
-	#attack_component.combo.moves.append(lunge)
-	#attack_component.combo.moves.append(stomp)
-	pass
-
 func get_stats_resource() -> EntityStats:
 	return preload("res://data/stats/player_stats.tres")
 
 func get_sprite() -> Texture2D:
 	return preload("res://data/sprites/nator_temp.png")
+
+func get_attacks() -> Array[AttackMove]:
+	return [create_slash_attack()]
 
 func create_slash_attack() -> AttackMove:
 	# gameplay effect
